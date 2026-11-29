@@ -15,6 +15,7 @@ class AgentState(TypedDict, total=False):
     finish_reason: str
     tool_calls: list[dict[str, Any]]
     tool_call_counts: dict[str, int]
+    tool_success_counts: dict[str, int]
     tool_rounds: int
     tool_log: list[dict[str, Any]]
     usage: dict[str, int]

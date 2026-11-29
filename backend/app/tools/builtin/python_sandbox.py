@@ -109,6 +109,19 @@ def validate_code(source: str) -> None:
                 raise SandboxValidationError(f"不允许调用：{node.func.id}")
 
 
+def _read_output(path: Path) -> str:
+    """按 UTF-8 → GBK → 替换解码读取子进程输出，避免 Windows 中文乱码。"""
+    if not path.exists():
+        return ""
+    raw = path.read_bytes()
+    for encoding in ("utf-8", "gbk"):
+        try:
+            return raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
 def _execute_in_subprocess(code_path: Path, tmp: str) -> tuple[str, str]:
     """在独立进程中执行代码，并限制耗时、内存与并发。
 
@@ -119,6 +132,8 @@ def _execute_in_subprocess(code_path: Path, tmp: str) -> tuple[str, str]:
     err_path = Path(tmp) / "stderr.txt"
     env = {
         "PYTHONIOENCODING": "utf-8",
+        "PYTHONUTF8": "1",
+        "PYTHONLEGACYWINDOWSSTDIO": "0",
         "PYTHONPATH": "",
         "PYTHONNOUSERSITE": "1",
         "PATH": os.environ.get("PATH", ""),
@@ -159,8 +174,8 @@ def _execute_in_subprocess(code_path: Path, tmp: str) -> tuple[str, str]:
                 process.kill()
                 process.wait()
     return (
-        out_path.read_text(encoding="utf-8", errors="replace"),
-        err_path.read_text(encoding="utf-8", errors="replace"),
+        _read_output(out_path),
+        _read_output(err_path),
     )
 
 
@@ -181,22 +196,42 @@ async def run_python(arguments: dict[str, Any]) -> Any:
                 detail = stderr_text[:300]
                 raise RuntimeError(f"沙箱未返回结果：{detail}")
             payload = json.loads(text)
-            output = (payload.get("output") or "")[:MAX_OUTPUT_CHARS]
-            if not payload.get("ok"):
-                raise RuntimeError(payload.get("error") or "执行失败")
+            raw_output = payload.get("output") or ""
+            process_stderr = stderr_text.strip()
+            sandbox_stderr = payload.get("stderr") or process_stderr
+            status = "success" if payload.get("ok") else "error"
+            error = payload.get("error")
+            if error and process_stderr and process_stderr not in error:
+                error = f"{error}\nstderr: {process_stderr[:300]}"
             return {
-                "output": output,
-                "truncated": len(payload.get("output") or "") > MAX_OUTPUT_CHARS,
+                "status": status,
+                "output": raw_output[:MAX_OUTPUT_CHARS],
+                "stderr": sandbox_stderr[:MAX_OUTPUT_CHARS],
+                "error": error,
+                "truncated": len(raw_output) > MAX_OUTPUT_CHARS,
                 "timeout_seconds": MAX_SECONDS,
                 "memory_limit_mb": MAX_MEMORY_MB,
             }
+
+
+async def _sandbox_handler(arguments: dict[str, Any]) -> Any:
+    """把沙箱执行失败转换成结构化 ToolResult(ok=False)，不伪装成功。"""
+    payload = await run_python(arguments)
+    if payload.get("status") == "error":
+        return ToolResult(
+            ok=False,
+            result=payload,
+            error=str(payload.get("error") or "Python 代码执行失败"),
+            error_type="execution",
+        )
+    return payload
 
 
 def build_tool() -> ToolDefinition:
     return ToolDefinition(
         name="python_sandbox",
         description=(
-            "在独立隔离进程中执行 Python 代码并返回标准输出。"
+            "在独立隔离进程中执行 Python 代码，返回执行状态、标准输出与错误输出。"
             "仅允许数学/统计/JSON 等白名单模块，禁止文件、网络与系统调用。"
         ),
         parameters={
@@ -210,10 +245,13 @@ def build_tool() -> ToolDefinition:
             "required": ["code"],
             "additionalProperties": False,
         },
-        handler=run_python,
+        handler=_sandbox_handler,
         timeout_seconds=MAX_SECONDS + 2,
+        category="data",
         risk_level="medium",
         requires_isolation=True,
+        security_level="isolated",
+        tags=["python", "analysis", "sandbox"],
     )
 
 

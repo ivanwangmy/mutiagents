@@ -13,7 +13,9 @@ const STATUS_LABEL: Record<string, string> = {
 
 const REASON_LABEL: Record<string, string> = {
   finish: '正常结束',
+  budget_wrap_up: '预算收尾',
   token_budget: 'Token 预算耗尽',
+  participant_violation: '参与者越权拦截',
   max_turns: '达到轮次上限',
   max_model_calls: '达到调用次数上限',
   max_seconds: '达到时间上限',

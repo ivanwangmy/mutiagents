@@ -21,6 +21,8 @@ class ToolCallRequest:
     id: str
     name: str
     arguments: dict[str, Any]
+    # native=模型原生 tool_calls；dsml_compat=兼容适配器解析的非原生调用
+    protocol: str = "native"
 
 
 @dataclass(slots=True)
@@ -66,6 +68,9 @@ class ModelError(RuntimeError):
 
 class ModelProvider(Protocol):
     name: str
+    # 是否支持模型原生 Tool Calling / Function Calling。
+    # 不支持时由调用方降级到明确的兼容协议，不得伪装成原生调用。
+    supports_native_tools: bool
 
     async def complete(
         self,

@@ -1,4 +1,4 @@
-﻿r"""真实探测 DeepSeek 模型能力：模型列表、文本、流式、原生 Tool Calling、JSON 输出。
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿r"""真实探测 DeepSeek 模型能力：模型列表、文本、流式、原生 Tool Calling、JSON 输出。
 
 用法：backend\.venv\Scripts\python.exe scripts\probe_model.py
 只输出能力结果，不输出 API Key；同时写入 data\model_capabilities.json 供 /api/system/config-status 使用。

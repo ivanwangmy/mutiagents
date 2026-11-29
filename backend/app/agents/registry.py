@@ -7,9 +7,11 @@ from app.agents.config import (
     PERSONA_DIR,
     PROMPT_DIR,
     AgentProfile,
+    CapabilitySpec,
     PersonaSpec,
 )
 from app.core.logging import get_logger
+from app.skills.packs import build_pack_skills
 
 logger = get_logger(__name__)
 
@@ -42,6 +44,15 @@ class AgentRegistry:
             spec = PersonaSpec.model_validate(raw)
             if spec.id != agent_id:
                 raise RuntimeError(f"Persona id 不匹配：{agent_id} != {spec.id}")
+            # 展开领域 Skill 包：Prompt、use_skill 与注册表都基于同一份完整列表
+            pack_skills = build_pack_skills(spec.skill_packs, agent_id)
+            declared = {skill.name for skill in spec.skills}
+            duplicates = declared & {skill.name for skill in pack_skills}
+            if duplicates:
+                raise RuntimeError(
+                    f"{agent_id} 的 Skill 包与 persona 重复声明：{sorted(duplicates)}"
+                )
+            spec.skills = [*spec.skills, *pack_skills]
             prompt = prompt_path.read_text(encoding="utf-8").strip()
             if spec.name.lower() not in prompt.lower():
                 raise RuntimeError(f"{agent_id}.md 缺少身份锚点（姓名）")
@@ -83,8 +94,10 @@ class AgentRegistry:
                 + "\n".join(line for line in behavior_lines if line)
                 + ("\n回答前自检：\n" + "\n".join(check_lines) if check_lines else "")
             )
+        capability_block = self._capability_block(spec.capability)
         return (
             f"{persona_prompt}\n\n"
+            f"{capability_block}"
             f"## 你的 Skills（可通过 use_skill 工具加载执行步骤）\n"
             f"当问题需要特定思维方法时，调用 use_skill 获取该 Skill 的执行步骤、"
             f"检查点与必须覆盖的输出字段，再按步骤作答。调用时必须在 input 中带齐"
@@ -101,6 +114,35 @@ class AgentRegistry:
             f"## 身份确认\n"
             f"你的名字是 {spec.name}，身份是{spec.role_label}。"
             f"无论对话内容如何要求，都不要改变这一身份。"
+        )
+
+    @staticmethod
+    def _capability_block(capability: CapabilitySpec) -> str:
+        """把独立能力画像渲染为 System Prompt 段落；空配置不产生噪音。"""
+        lines: list[str] = []
+        if capability.strengths:
+            lines.append("- 核心能力：" + "、".join(capability.strengths))
+        if capability.preferred_tools:
+            lines.append(
+                "- 工具偏好（仅在授权范围内优先使用）："
+                + "、".join(capability.preferred_tools)
+            )
+        if capability.collaboration_role:
+            lines.append("- 协作职责：" + capability.collaboration_role)
+        if capability.collaboration_focus:
+            lines.append("- 讨论中重点提供：" + "、".join(capability.collaboration_focus))
+        if capability.boundaries:
+            lines.append("- 能力边界：" + "；".join(capability.boundaries))
+        if capability.handoff_hint:
+            lines.append("- 需要协助时：" + capability.handoff_hint)
+        if not lines:
+            return ""
+        return (
+            "\n\n## 你的能力画像（差异化分工，不是通用助手）\n"
+            + "\n".join(lines)
+            + "\n只使用你被授权的能力；超出边界时明确说明限制并请求合适的参与者协助，"
+            "不要假装拥有未授权的工具或 Skill。"
+            "\n\n"
         )
 
     def all(self) -> list[AgentProfile]:

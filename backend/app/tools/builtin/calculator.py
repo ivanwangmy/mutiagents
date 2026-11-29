@@ -3,12 +3,16 @@ from __future__ import annotations
 import ast
 import math
 import operator
+import re
 from typing import Any
 
 from app.tools.base import ToolDefinition, ToolResult
 
 MAX_EXPRESSION_LENGTH = 300
 MAX_POWER = 12
+
+# 把 15% 这类百分比字面量改写为 (15/100)，同时避开 10%3 这种取模表达式
+_PERCENT = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)%(?![\d.])")
 
 _BINOPS = {
     ast.Add: operator.add,
@@ -25,9 +29,17 @@ _FUNCS = {
     "sin": math.sin,
     "cos": math.cos,
     "tan": math.tan,
+    "asin": math.asin,
+    "acos": math.acos,
+    "atan": math.atan,
     "log": math.log,
+    "log2": math.log2,
     "log10": math.log10,
     "exp": math.exp,
+    "pow": pow,
+    "hypot": math.hypot,
+    "degrees": math.degrees,
+    "radians": math.radians,
     "abs": abs,
     "round": round,
     "floor": math.floor,
@@ -60,6 +72,10 @@ def _eval_node(node: ast.AST) -> float:
         if node.keywords:
             raise ValueError("函数不支持关键字参数")
         args = [_eval_node(arg) for arg in node.args]
+        if node.func.id == "pow" and len(args) >= 2 and abs(args[1]) > MAX_POWER:
+            raise ValueError(f"指数绝对值不能超过 {MAX_POWER}")
+        if node.func.id == "factorial" and args and args[0] > 1000:
+            raise ValueError("factorial 参数不能超过 1000")
         return _FUNCS[node.func.id](*args)
     raise ValueError("表达式包含不支持的语法")
 
@@ -70,7 +86,8 @@ async def calculate(arguments: dict[str, Any]) -> Any:
         raise ValueError("expression 不能为空")
     if len(expression) > MAX_EXPRESSION_LENGTH:
         raise ValueError("表达式过长")
-    tree = ast.parse(expression, mode="eval")
+    normalized = _PERCENT.sub(r"(\1/100)", expression)
+    tree = ast.parse(normalized, mode="eval")
     value = _eval_node(tree)
     if isinstance(value, float) and (math.isinf(value) or math.isnan(value)):
         raise ValueError("计算结果不是有限数值")
@@ -82,13 +99,19 @@ async def calculate(arguments: dict[str, Any]) -> Any:
 def build_tool() -> ToolDefinition:
     return ToolDefinition(
         name="calculator",
-        description="执行精确的数学表达式计算，支持四则运算、幂、取模与常用数学函数。",
+        description=(
+            "执行数学表达式计算：四则运算、幂、取模、百分比（如 200*15%）、"
+            "根号、指数、对数与常用三角函数。"
+        ),
         parameters={
             "type": "object",
             "properties": {
                 "expression": {
                     "type": "string",
-                    "description": "数学表达式，例如 (12*7+5)/3 或 sqrt(2)",
+                    "maxLength": MAX_EXPRESSION_LENGTH,
+                    "description": (
+                        "数学表达式，例如 (12*7+5)/3、sqrt(2)、log(8,2)、200*15%"
+                    ),
                 }
             },
             "required": ["expression"],
@@ -96,6 +119,10 @@ def build_tool() -> ToolDefinition:
         },
         handler=calculate,
         timeout_seconds=3.0,
+        category="math",
+        risk_level="low",
+        security_level="safe",
+        tags=["arithmetic", "math"],
     )
 
 

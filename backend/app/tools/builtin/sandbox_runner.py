@@ -82,6 +82,12 @@ def _safe_import(name, globals=None, locals=None, fromlist=(), level=0):  # noqa
 
 
 def main() -> None:
+    # 强制 UTF-8 输出，避免 Windows 中文错误信息乱码
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     code_path = sys.argv[1]
     with open(code_path, encoding="utf-8") as handle:
         source = handle.read()
@@ -94,17 +100,23 @@ def main() -> None:
         "__name__": "__sandbox__",
     }
     output = io.StringIO()
+    error_output = io.StringIO()
     payload: dict
     try:
         compiled = compile(source, "<sandbox>", "exec")
-        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(error_output):
             exec(compiled, namespace)  # noqa: S102 - 已由父进程 AST 校验 + 子进程隔离
-        payload = {"ok": True, "output": output.getvalue()}
+        payload = {
+            "ok": True,
+            "output": output.getvalue(),
+            "stderr": error_output.getvalue(),
+        }
     except BaseException as exc:  # noqa: BLE001
         payload = {
             "ok": False,
             "error": f"{type(exc).__name__}: {exc}",
             "output": output.getvalue(),
+            "stderr": error_output.getvalue(),
         }
     sys.stdout.write(json.dumps(payload, ensure_ascii=False))
 

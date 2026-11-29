@@ -108,6 +108,7 @@ export const STREAM_EVENT_TYPES = [
   'tool_call_failed',
   'skill_selected',
   'skill_loaded',
+  'skill_evaluated',
   'skill_completed',
   'skill_failed',
   'agent_waiting',

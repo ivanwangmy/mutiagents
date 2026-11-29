@@ -21,6 +21,8 @@ class SkillExecution:
     version: str = "1.0.0"
     category: str = "method"
     required_inputs: list[str] = field(default_factory=list)
+    required_tools: list[str] = field(default_factory=list)
+    quality_rules: list[dict[str, Any]] = field(default_factory=list)
     error_handling: str = ""
     limitations: list[str] = field(default_factory=list)
 
@@ -33,9 +35,11 @@ class SkillExecution:
             "description": self.description,
             "inputs": self.inputs,
             "required_inputs": self.required_inputs,
+            "required_tools": self.required_tools,
             "steps": self.steps,
             "checks": self.checks,
             "output_fields": self.output_fields,
+            "quality_rules": self.quality_rules,
             "error_handling": self.error_handling,
             "limitations": self.limitations,
         }
@@ -59,9 +63,11 @@ def build_execution(
         description=skill.description,
         inputs=inputs,
         required_inputs=skill.required_inputs,
+        required_tools=list(skill.required_tools),
         steps=steps or list(skill.execution_steps),
         checks=checks,
         output_fields=list((skill.output_schema.get("properties") or {}).keys()),
+        quality_rules=[dict(rule) for rule in skill.quality_rules],
         error_handling=skill.error_handling,
         limitations=list(skill.limitations),
     )

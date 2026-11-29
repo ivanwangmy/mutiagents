@@ -7,6 +7,7 @@ from collections.abc import AsyncIterator
 from app.agents.config import AgentProfile
 from app.agents.graph import MAX_TOOL_ROUNDS, agent_graph_factory, ensure_content
 from app.agents.registry import registry
+from app.core.budget import plan_model_call
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.events.broker import event_broker
@@ -14,15 +15,66 @@ from app.memory.experience import experience_manager
 from app.memory.manager import memory_manager
 from app.memory.runtime import memory_runtime
 from app.model.base import ModelError, ModelResponse, ModelStreamChunk, ModelUsage, ToolCallRequest
+from app.model.dsml import (
+    TOOL_PROTOCOL_MARKERS,
+    detect_tool_protocol_leak,
+    parse_dsml_tool_calls,
+)
 from app.model.registry import model_registry
 from app.models import Message
 from app.skills.registry import skills_registry
 from app.tools.base import ToolContext
 from app.tools.executor import tool_executor
 from app.tools.permissions import tool_permission_manager
-from app.utils.tokens import estimate_tokens
+from app.utils.tokens import estimate_messages_tokens, estimate_tokens
 
 logger = get_logger(__name__)
+
+# 协议泄漏检测与 DSML 兼容适配统一放在 app.model.dsml，供 run/stream 两条路径复用。
+_TOOL_MARKER_TAIL = max(len(marker) for marker in TOOL_PROTOCOL_MARKERS) - 1
+
+
+def _leak_snippet(text: str, limit: int = 800) -> str:
+    """截取泄漏标记附近的片段用于排障，避免把完整文本写进日志。"""
+    positions = [text.find(marker) for marker in TOOL_PROTOCOL_MARKERS if marker in text]
+    if not positions:
+        return ""
+    start = max(min(positions) - 40, 0)
+    return text[start : start + limit]
+
+
+class _StreamLeakGuard:
+    """过滤流式文本中泄漏的工具调用标记，保留标记之前的正常回答。"""
+
+    def __init__(self) -> None:
+        self._pending = ""
+        self.leaked = False
+
+    def feed(self, text: str) -> str:
+        if self.leaked:
+            return ""
+        data = self._pending + text
+        positions = [
+            data.find(marker) for marker in TOOL_PROTOCOL_MARKERS if marker in data
+        ]
+        if positions:
+            self.leaked = True
+            safe = data[: min(positions)]
+            self._pending = ""
+            return safe
+        if len(data) <= _TOOL_MARKER_TAIL:
+            self._pending = data
+            return ""
+        # 保留可能的半个标记，等待下一个分片拼接后再判断
+        self._pending = data[-_TOOL_MARKER_TAIL:]
+        return data[:-_TOOL_MARKER_TAIL]
+
+    def flush(self) -> str:
+        if self.leaked:
+            self._pending = ""
+            return ""
+        data, self._pending = self._pending, ""
+        return data
 
 
 def _memory_block(memories: list[dict] | None) -> str:
@@ -145,6 +197,7 @@ class AgentExecutor:
             "question": question,
             "chat_messages": messages,
             "tool_call_counts": {},
+            "tool_success_counts": {},
             "tool_rounds": 0,
             "iterations": 0,
             "content": "",
@@ -171,6 +224,10 @@ class AgentExecutor:
             raise ModelError("模型调用超时", kind="timeout") from exc
 
         content = ensure_content(state)
+        if detect_tool_protocol_leak(content):
+            raise ModelError(
+                "模型输出了未解析的工具调用标记，工具未执行，已拒绝把该文本当作最终回答"
+            )
         usage = state.get("usage") or {}
         response = ModelResponse(
             content=content,
@@ -192,6 +249,7 @@ class AgentExecutor:
             "model_calls": state.get("iterations", 1),
             "tool_rounds": state.get("tool_rounds", 0),
             "tool_call_counts": state.get("tool_call_counts") or {},
+            "tool_success_counts": state.get("tool_success_counts") or {},
             "tool_log": state.get("tool_log") or [],
             "memory_keys": [item["key"] for item in memories],
             "experience_ids": [item["id"] for item in experiences],
@@ -219,35 +277,58 @@ class AgentExecutor:
             profile, question, history, memories=memories, experiences=experiences
         )
         provider = self._provider(profile)
-        tools = tool_permission_manager.tools_for(profile)
-        schemas = [tool.to_openai_tool() for tool in tools.values()] if tools else None
         context = ToolContext(
             agent_id=profile.id,
             task_id=task_id,
             conversation_id=conversation_id,
             max_calls=tool_permission_manager.max_calls_for(profile),
+            total_max_calls=settings.task_max_tool_calls,
         )
+        tools = tool_permission_manager.tools_for(profile, context)
+        schemas = [tool.to_openai_tool() for tool in tools.values()] if tools else None
         usage = ModelUsage()
         model_calls = 0
         tool_rounds = 0
+        protocol_retries = 0
+        budget_limited = False
         tool_log: list[dict] = []
         finish_reason: str | None = None
         max_model_calls = int(getattr(settings, "max_model_calls", 8) or 8)
         output_limit = max_tokens or profile.runtime.max_output_tokens
 
         while True:
+            planned = plan_model_call(
+                spent_tokens=usage.total_tokens,
+                prompt_tokens=estimate_messages_tokens(messages),
+                requested_tokens=output_limit,
+                budget=settings.task_token_budget,
+            )
+            if not planned.allowed:
+                logger.warning(
+                    "预算不足，停止生成：agent=%s spent=%s %s",
+                    profile.id,
+                    usage.total_tokens,
+                    planned.reason,
+                )
+                budget_limited = True
+                break
             model_calls += 1
-            text_parts: list[str] = []
+            raw_parts: list[str] = []
+            safe_parts: list[str] = []
+            leak_guard = _StreamLeakGuard()
             pending_calls: list[ToolCallRequest] = []
             round_error: str | None = None
             async for chunk in provider.stream(
                 messages,
                 tools=schemas if tool_rounds < MAX_TOOL_ROUNDS else None,
-                max_tokens=output_limit,
+                max_tokens=planned.max_tokens,
             ):
                 if chunk.type == "text" and chunk.text:
-                    text_parts.append(chunk.text)
-                    yield chunk
+                    raw_parts.append(chunk.text)
+                    safe = leak_guard.feed(chunk.text)
+                    if safe:
+                        safe_parts.append(safe)
+                        yield ModelStreamChunk(type="text", text=safe)
                 elif chunk.type == "tool_calls":
                     pending_calls = chunk.tool_calls
                 elif chunk.type == "done":
@@ -258,6 +339,58 @@ class AgentExecutor:
                         usage.reasoning_tokens += chunk.usage.reasoning_tokens
                 elif chunk.type == "error":
                     yield chunk
+                    return
+
+            tail = leak_guard.flush()
+            if tail:
+                safe_parts.append(tail)
+                yield ModelStreamChunk(type="text", text=tail)
+
+            if not pending_calls and leak_guard.leaked:
+                # 优先尝试显式兼容适配器：解析 DSML 并标记为非原生调用
+                parsed = parse_dsml_tool_calls("".join(raw_parts))
+                allowed = parsed and all(call.name in tools for call in parsed)
+                if allowed:
+                    logger.warning(
+                        "DSML 兼容适配器解析到非原生工具调用：agent=%s tools=%s",
+                        profile.id,
+                        [call.name for call in parsed],
+                    )
+                    pending_calls = parsed
+                    notice = "\n（本次工具调用由 DSML 兼容适配器解析，属于非原生调用，已记录能力差异。）\n"
+                    yield ModelStreamChunk(type="text", text=notice)
+                elif protocol_retries < 1 and model_calls < max_model_calls:
+                    protocol_retries += 1
+                    logger.warning(
+                        "模型输出了无法解析的工具调用标记，重试一次：agent=%s parsed=%s "
+                        "allowed=%s snippet=%r",
+                        profile.id,
+                        [call.name for call in parsed],
+                        allowed,
+                        _leak_snippet("".join(raw_parts)),
+                    )
+                    messages.append(
+                        {"role": "assistant", "content": "".join(safe_parts)}
+                    )
+                    messages.append(
+                        {
+                            "role": "system",
+                            "content": (
+                                "你刚才的回答包含未解析的工具调用标记，系统没有执行任何工具。"
+                                "请改用原生 tools 接口发起调用；如果不需要工具，请直接给出最终回答，"
+                                "不要输出任何工具调用标记，也不要声称执行了未真实执行的工具。"
+                            ),
+                        }
+                    )
+                    continue
+                else:
+                    yield ModelStreamChunk(
+                        type="error",
+                        error=(
+                            "模型输出了未解析的工具调用标记，工具未执行，"
+                            "已拒绝把该文本当作最终回答"
+                        ),
+                    )
                     return
 
             if not pending_calls:
@@ -277,7 +410,7 @@ class AgentExecutor:
             messages.append(
                 {
                     "role": "assistant",
-                    "content": "".join(text_parts) or None,
+                    "content": "".join(safe_parts) or None,
                     "tool_calls": [
                         {
                             "id": call.id,
@@ -292,7 +425,18 @@ class AgentExecutor:
                 }
             )
             for call in pending_calls:
-                tool = tools.get(call.name)
+                await self._emit(
+                    "agent_tool_call",
+                    profile,
+                    conversation_id,
+                    task_id,
+                    {
+                        "call_id": call.id,
+                        "tool": call.name,
+                        "arguments": call.arguments,
+                        "mode": call.protocol,
+                    },
+                )
                 if call.name == "use_skill":
                     await self._emit(
                         "skill_selected",
@@ -305,17 +449,17 @@ class AgentExecutor:
                             "inputs": call.arguments.get("input"),
                         },
                     )
-                result = await tool_executor.execute(
-                    name=call.name,
-                    arguments=call.arguments,
-                    tool=tool,
-                    context=context,
-                    task_id=task_id or None,
-                    conversation_id=conversation_id or None,
-                    call_id=call.id,
-                )
+            results = await tool_executor.execute_batch(
+                calls=pending_calls,
+                tools=tools,
+                context=context,
+                task_id=task_id or None,
+                conversation_id=conversation_id or None,
+            )
+            for call, result in zip(pending_calls, results):
                 if call.name == "use_skill" and result.ok:
                     payload = result.result if isinstance(result.result, dict) else {}
+                    evaluation = payload.get("evaluation") or {}
                     await self._emit(
                         "skill_loaded",
                         profile,
@@ -324,20 +468,36 @@ class AgentExecutor:
                         {
                             "call_id": call.id,
                             "skill": payload.get("skill"),
+                            "status": payload.get("status"),
                             "steps": payload.get("steps") or [],
                             "required_inputs": payload.get("required_inputs") or [],
+                            "required_tools": payload.get("required_tools") or [],
                         },
                     )
-                    await self._emit(
-                        "skill_completed",
-                        profile,
-                        conversation_id,
-                        task_id,
-                        {
-                            "call_id": call.id,
-                            "skill": payload.get("skill"),
-                        },
-                    )
+                    if evaluation:
+                        await self._emit(
+                            "skill_evaluated",
+                            profile,
+                            conversation_id,
+                            task_id,
+                            {
+                                "call_id": call.id,
+                                "skill": payload.get("skill"),
+                                "status": evaluation.get("status"),
+                                "issues": evaluation.get("issues") or [],
+                            },
+                        )
+                    if evaluation.get("status") == "passed":
+                        await self._emit(
+                            "skill_completed",
+                            profile,
+                            conversation_id,
+                            task_id,
+                            {
+                                "call_id": call.id,
+                                "skill": payload.get("skill"),
+                            },
+                        )
                 elif call.name == "use_skill":
                     await self._emit(
                         "skill_failed",
@@ -371,7 +531,9 @@ class AgentExecutor:
             meta={
                 "model_calls": model_calls,
                 "tool_rounds": tool_rounds,
+                "budget_limited": budget_limited,
                 "tool_call_counts": dict(context.call_counts),
+                "tool_success_counts": dict(context.success_counts),
                 "tool_log": tool_log,
                 "memory_keys": [item["key"] for item in memories],
                 "experience_ids": [item["id"] for item in experiences],

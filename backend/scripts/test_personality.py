@@ -1,4 +1,4 @@
-﻿r"""人格差异测试：用相同问题分别询问 Alex / Mia / Ethan，输出真实模型结果与差异指标。
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿r"""人格差异测试：用相同问题分别询问 Alex / Mia / Ethan，输出真实模型结果与差异指标。
 
 用法：backend\.venv\Scripts\python.exe scripts\test_personality.py
 结果写入 docs\PERSONALITY_TEST_REPORT.md

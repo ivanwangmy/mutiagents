@@ -30,6 +30,8 @@ class DeepSeekProvider:
     """
 
     name = "deepseek"
+    # DeepSeek 通过 OpenAI 兼容接口提供原生 function calling
+    supports_native_tools = True
 
     def __init__(self, config: ModelConfig) -> None:
         if not config.api_key:

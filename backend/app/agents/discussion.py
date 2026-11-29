@@ -12,6 +12,7 @@ from langgraph.types import Command
 
 from app.agents.config import AgentProfile
 from app.agents.registry import registry
+from app.core.budget import needs_wrap_up, plan_model_call
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.db.session import SessionLocal
@@ -20,14 +21,14 @@ from app.memory.experience import experience_manager
 from app.memory.manager import memory_manager
 from app.memory.runtime import memory_runtime
 from app.messaging.bus import message_bus
-from app.model.base import ModelError
+from app.model.base import ModelError, ToolCallRequest
 from app.model.registry import model_registry
 from app.models import TaskEvent
 from app.skills.registry import skills_registry
-from app.tools.base import ToolContext
+from app.tools.base import ToolContext, ToolResult
 from app.tools.executor import tool_executor
 from app.tools.permissions import tool_permission_manager
-from app.utils.tokens import estimate_messages_tokens
+from app.utils.tokens import estimate_messages_tokens, estimate_tokens
 
 logger = get_logger(__name__)
 
@@ -45,9 +46,8 @@ DIRECTED_ACTIONS = {"MESSAGE_AGENT", "REQUEST_HELP", "CHALLENGE", "HANDOFF"}
 SPEAKING_ACTIONS = {"RESPOND", "MESSAGE_AGENT", "REQUEST_HELP", "CHALLENGE", "HANDOFF"}
 
 MAX_CONTENT_CHARS = 1600
-MAX_TRANSCRIPT_MESSAGES = 12
-# 预算预检的固定余量，覆盖消息封装等未计入估算的开销
-BUDGET_SAFETY_TOKENS = 200
+MAX_TRANSCRIPT_MESSAGES = 8
+MAX_NATIVE_TOOL_ROUNDS = 4
 
 PROTOCOL = """## 多人课堂协作协议
 你是本次课堂的参与者之一，参与者只有：{participants}。
@@ -76,7 +76,17 @@ PROTOCOL = """## 多人课堂协作协议
 4. USE_TOOL 时 tool 填写 {{"name":"工具名","arguments":{{...}}}}，content 可以为空。
 5. reply_to 填写你要回应的消息编号（如 m3），没有就填 null。
 6. next_speaker 可填写你认为最适合接话的参与者 id；没有明确判断时填 null，由调度器按参与度选择。不要机械轮流。
-7. 保持你固定的人格与身份，不要冒充其他参与者。"""
+7. 保持你固定的人格与身份，不要冒充其他参与者。
+8. 需要工具时优先直接发起原生工具调用，可在一轮内调用多个互不依赖的工具；
+   只有在原生工具不可用的兼容模式下，才用 USE_TOOL JSON。工具返回结果后再给出发言。
+9. 分工优先于轮流出场：先看「当前分工」与「尚未解决的分歧」，只补充他人未覆盖的部分；
+   不要重复已经充分表达的结论。没有新增价值就用 WAIT 或 FINISH。
+10. 你是第 2 位及以后发言者时，先用一句话点明你回应谁、哪一点，再给出新信息或明确的反对理由。
+11. 质疑就是分歧归属：用 CHALLENGE 时必须填写 receiver；被质疑者回应时，应把 reply_to
+    指向该质疑的编号（如 m3），系统会据此标记分歧是否已被回应。
+12. 讨论进入多轮后，擅长归纳的参与者应主动收束：分别列出「已达成共识 / 仍有分歧 /
+    待解决问题」，并保留观点归属；不要为了和气而抹平分歧。
+13. 若问题超出你的能力画像边界，不要硬答：说明限制，并用 REQUEST_HELP 请求最合适的参与者。"""
 
 
 class DiscussionState(TypedDict, total=False):
@@ -91,7 +101,10 @@ class DiscussionState(TypedDict, total=False):
     spoken_counts: dict[str, int]
     finished_agents: list[str]
     tool_call_counts: dict[str, int]
+    tool_success_counts: dict[str, int]
     consecutive_waits: int
+    open_disputes: list[dict[str, Any]]
+    resolved_disputes: int
     active_agent: str
     stop_reason: str
     started_at: float
@@ -106,6 +119,8 @@ class DiscussionResult:
     completion_tokens: int
     stop_reason: str
     actions: list[dict[str, Any]] = field(default_factory=list)
+    open_disputes: int = 0
+    resolved_disputes: int = 0
 
 
 def _extract_json(text: str) -> dict[str, Any] | None:
@@ -242,11 +257,16 @@ class DiscussionRunner:
         self.conversation_id = conversation_id
         self.task_id = task_id
         self.question = question
-        self.participants = participants
-        self._names = {agent_id: registry.get(agent_id).name for agent_id in participants}
+        # 只有被选中的参与者才进入调度；去重与未知 Agent 在此统一拦截
+        self.participants = registry.validate_participants(participants)
+        if len(self.participants) != len(participants):
+            logger.warning("参与者去重：%s -> %s", participants, self.participants)
+        self._names = {
+            agent_id: registry.get(agent_id).name for agent_id in self.participants
+        }
         self._tool_max_calls = {
             agent_id: tool_permission_manager.max_calls_for(registry.get(agent_id))
-            for agent_id in participants
+            for agent_id in self.participants
         }
 
     # ---------- manager ----------
@@ -344,6 +364,42 @@ class DiscussionRunner:
             + PROTOCOL.format(participants=participants, tools=tool_lines)
         )
 
+    def _turn_brief(self, state: DiscussionState, profile: AgentProfile) -> str:
+        """按讨论状态生成每轮协作提示：分工、未决分歧、收束与能力重点。"""
+        spoken = state.get("spoken_counts") or {}
+        counts = "、".join(
+            f"{self._names.get(agent_id, agent_id)} {spoken.get(agent_id, 0)} 次"
+            for agent_id in self.participants
+        )
+        blocks = [f"## 当前分工\n已发言次数：{counts}。"]
+        disputes = list(state.get("open_disputes") or [])
+        if disputes:
+            rows = "\n".join(
+                f"- {item['id']}："
+                f"{self._names.get(item.get('challenger'), item.get('challenger'))}"
+                f" 质疑 {self._names.get(item.get('target'), item.get('target'))}"
+                f"「{item.get('claim', '')}」"
+                for item in disputes[-4:]
+            )
+            blocks.append("## 尚未解决的分歧（回应时把 reply_to 指向编号）\n" + rows)
+        else:
+            blocks.append("## 尚未解决的分歧\n暂无。")
+        turn = state.get("turn", 0)
+        if turn >= 2 or any(value >= 2 for value in spoken.values()):
+            blocks.append(
+                "## 收束提示\n讨论已进行多轮。若你负责归纳，请用 information_summarization / "
+                "discussion_moderation / collaborative_synthesis 输出「已达成共识 / "
+                "仍有分歧 / 待解决问题」，并保留观点归属；否则只补充新信息，"
+                "没有新信息就 WAIT 或 FINISH。"
+            )
+        if profile.capability.collaboration_focus:
+            blocks.append(
+                "## 你的分工重点\n"
+                + "、".join(profile.capability.collaboration_focus)
+                + "。请优先贡献他人没有覆盖的部分，不要重复已有结论。"
+            )
+        return "\n\n".join(blocks)
+
     def _request_messages(
         self,
         profile: AgentProfile,
@@ -356,6 +412,7 @@ class DiscussionRunner:
         user = (
             f"## 用户当前问题\n{self.question}\n\n"
             f"## 公开讨论记录\n{transcript}\n\n"
+            f"{self._turn_brief(state, profile)}\n\n"
             f"## 你的状态\n你已经发言 {spoken} 次。"
             f"本轮请自主选择 action；记住只输出 JSON。"
         )
@@ -520,6 +577,12 @@ class DiscussionRunner:
         reason = self.check_budget(state)
         if reason:
             return Command(goto=END, update={"stop_reason": reason})
+        if agent_id not in self.participants:
+            # 断点恢复可能引用了已不在课堂中的 Agent；直接终止，绝不越权发言
+            logger.warning(
+                "非参与者被调度：%s（当前参与者：%s）", agent_id, self.participants
+            )
+            return Command(goto=END, update={"stop_reason": "participant_violation"})
 
         profile = registry.get(agent_id)
         await self._emit_agent_started(profile)
@@ -537,45 +600,197 @@ class DiscussionRunner:
             profile, state, memories, experiences
         )
         max_tokens = min(profile.runtime.max_output_tokens, settings.max_output_tokens)
-        spent = state.get("prompt_tokens", 0) + state.get("completion_tokens", 0)
-        projected = estimate_messages_tokens(messages) + max_tokens + BUDGET_SAFETY_TOKENS
-        if spent + projected > settings.task_token_budget:
-            return Command(goto=END, update={"stop_reason": "token_budget"})
-        try:
-            response = await provider.complete(
-                messages,
-                response_format={"type": "json_object"},
-                max_tokens=max_tokens,
-                temperature=profile.runtime.temperature,
+        context = ToolContext(
+            agent_id=agent_id,
+            task_id=self.task_id,
+            conversation_id=self.conversation_id,
+            call_counts=dict(state.get("tool_call_counts") or {}),
+            success_counts=dict(state.get("tool_success_counts") or {}),
+            max_calls=self._tool_max_calls.get(agent_id, {}),
+            total_max_calls=settings.task_max_tool_calls,
+        )
+        tools = tool_permission_manager.tools_for(profile, context)
+        schemas = [tool.to_openai_tool() for tool in tools.values()] or None
+        native_tools = bool(schemas) and bool(
+            getattr(provider, "supports_native_tools", False)
+        )
+
+        # 本轮真实模型调用：原生 Tool Calling 多轮循环 → JSON 决策
+        spent_prompt = state.get("prompt_tokens", 0)
+        spent_completion = state.get("completion_tokens", 0)
+        model_calls = state.get("model_calls", 0)
+        working = list(messages)
+        tool_rounds = 0
+        tool_meta: dict[str, Any] | None = None
+        response = None
+
+        # 工具 schema 也占用真实 prompt token，预算估算必须计入
+        schema_tokens = (
+            estimate_tokens(json.dumps(schemas, ensure_ascii=False)) if schemas else 0
+        )
+        prompt_estimate = estimate_messages_tokens(messages) + schema_tokens
+        if model_calls:
+            prompt_estimate = max(
+                prompt_estimate, int(spent_prompt / model_calls)
             )
-        except ModelError as exc:
-            if exc.kind != "api_error":
-                raise
-            response = await provider.complete(
-                messages,
-                max_tokens=max_tokens,
-                temperature=profile.runtime.temperature,
+        if needs_wrap_up(
+            remaining_tokens=settings.task_token_budget
+            - (spent_prompt + spent_completion),
+            prompt_tokens=prompt_estimate,
+            reserve_tokens=settings.task_final_reserve_tokens,
+        ):
+            # 继续正常讨论会挤占收尾预算，先让当前 Agent 给出最终结论
+            return await self._wrap_up_turn(
+                profile=profile,
+                agent_id=agent_id,
+                state=state,
+                spent_tokens=spent_prompt + spent_completion,
             )
+
+        while True:
+            allow_tools = native_tools and tool_rounds < MAX_NATIVE_TOOL_ROUNDS
+            plan = plan_model_call(
+                spent_tokens=spent_prompt + spent_completion,
+                prompt_tokens=estimate_messages_tokens(working)
+                + (schema_tokens if allow_tools else 0),
+                requested_tokens=max_tokens,
+                budget=settings.task_token_budget,
+            )
+            if not plan.allowed:
+                # 单轮内工具结果撑大上下文时，用紧凑 prompt 收尾，而不是硬截断
+                return await self._wrap_up_turn(
+                    profile=profile,
+                    agent_id=agent_id,
+                    state=state,
+                    spent_tokens=spent_prompt + spent_completion,
+                )
+            try:
+                response = await provider.complete(
+                    working,
+                    tools=schemas if allow_tools else None,
+                    tool_choice="auto" if allow_tools else None,
+                    response_format=None if allow_tools else {"type": "json_object"},
+                    max_tokens=plan.max_tokens,
+                    temperature=profile.runtime.temperature,
+                )
+            except ModelError as exc:
+                if exc.kind != "api_error":
+                    raise
+                # 兼容不支持 response_format / tools 组合的模型
+                response = await provider.complete(
+                    working,
+                    tools=schemas if allow_tools else None,
+                    tool_choice="auto" if allow_tools else None,
+                    max_tokens=plan.max_tokens,
+                    temperature=profile.runtime.temperature,
+                )
+            model_calls += 1
+            spent_prompt += response.usage.prompt_tokens
+            spent_completion += response.usage.completion_tokens
+
+            if not allow_tools or not response.tool_calls:
+                break
+
+            tool_rounds += 1
+            working.append(
+                {
+                    "role": "assistant",
+                    "content": response.content or None,
+                    "tool_calls": [
+                        {
+                            "id": call.id,
+                            "type": "function",
+                            "function": {
+                                "name": call.name,
+                                "arguments": json.dumps(call.arguments, ensure_ascii=False),
+                            },
+                        }
+                        for call in response.tool_calls
+                    ],
+                }
+            )
+            await self._announce_tool_calls(profile, response.tool_calls)
+            results = await tool_executor.execute_batch(
+                calls=response.tool_calls,
+                tools=tools,
+                context=context,
+                task_id=self.task_id,
+                conversation_id=self.conversation_id,
+            )
+            for call, result in zip(response.tool_calls, results):
+                await self._publish_tool_result(profile, call, result)
+                working.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": call.id,
+                        "name": call.name,
+                        "content": json.dumps(result.to_payload(), ensure_ascii=False)[:1500],
+                    }
+                )
+                tool_meta = {
+                    "tool": call.name,
+                    "ok": result.ok,
+                    "error": result.error,
+                    "duration_ms": result.duration_ms,
+                }
+
+        assert response is not None
+        # 原生工具循环结束后，若最后一条不是 JSON 决策，再补一次纯 JSON 决策调用
+        if native_tools and tool_rounds > 0 and _extract_json(response.content) is None:
+            plan = plan_model_call(
+                spent_tokens=spent_prompt + spent_completion,
+                prompt_tokens=estimate_messages_tokens(working),
+                requested_tokens=max_tokens,
+                budget=settings.task_token_budget,
+            )
+            if plan.allowed:
+                try:
+                    final = await provider.complete(
+                        working,
+                        response_format={"type": "json_object"},
+                        max_tokens=plan.max_tokens,
+                        temperature=profile.runtime.temperature,
+                    )
+                except ModelError as exc:
+                    if exc.kind != "api_error":
+                        raise
+                    final = await provider.complete(
+                        working,
+                        max_tokens=plan.max_tokens,
+                        temperature=profile.runtime.temperature,
+                    )
+                model_calls += 1
+                spent_prompt += final.usage.prompt_tokens
+                spent_completion += final.usage.completion_tokens
+                response = final
+            else:
+                return await self._wrap_up_turn(
+                    profile=profile,
+                    agent_id=agent_id,
+                    state=state,
+                    spent_tokens=spent_prompt + spent_completion,
+                )
 
         turn = state.get("turn", 0) + 1
         update: dict[str, Any] = {
             "turn": turn,
-            "model_calls": state.get("model_calls", 0) + 1,
-            "prompt_tokens": state.get("prompt_tokens", 0) + response.usage.prompt_tokens,
-            "completion_tokens": state.get("completion_tokens", 0)
-            + response.usage.completion_tokens,
-            "tool_call_counts": dict(state.get("tool_call_counts") or {}),
+            "model_calls": model_calls,
+            "prompt_tokens": spent_prompt,
+            "completion_tokens": spent_completion,
+            "tool_call_counts": dict(context.call_counts),
+            "tool_success_counts": dict(context.success_counts),
         }
         decision = parse_decision(response.content, agent_id, self.participants)
 
-        tool_meta: dict[str, Any] | None = None
+        decision_meta: dict[str, Any] | None = None
         if decision["action"] == "USE_TOOL":
-            decision, followup_usage, tool_meta = await self._run_tool(
-                profile, state, messages, response.content, decision, update
+            decision, followup_usage, decision_meta = await self._run_tool(
+                profile, messages, response.content, decision, update, context
             )
             update["model_calls"] += 1
             update["prompt_tokens"] += followup_usage[0]
             update["completion_tokens"] += followup_usage[1]
+            tool_meta = decision_meta or tool_meta
 
         await self._record_decision(agent_id, decision, turn)
         update["actions"] = [
@@ -594,6 +809,16 @@ class DiscussionRunner:
         consecutive_waits = state.get("consecutive_waits", 0)
         reply_to = aliases.get(decision.get("reply_to") or "", decision.get("reply_to"))
         action = decision["action"]
+
+        # 分歧归属：回应某条质疑即视为该分歧已被处理
+        disputes = list(state.get("open_disputes") or [])
+        resolved = state.get("resolved_disputes", 0)
+        if reply_to:
+            before = len(disputes)
+            disputes = [item for item in disputes if item.get("id") != reply_to]
+            resolved += before - len(disputes)
+        update["open_disputes"] = disputes
+        update["resolved_disputes"] = resolved
 
         if action == "WAIT":
             await self._emit_status(agent_id, "waiting", "本轮不发言，等待其他参与者")
@@ -682,6 +907,18 @@ class DiscussionRunner:
         update["sent_count"] = sent_count + 1
         update["spoken_counts"] = {**spoken, agent_id: spoken.get(agent_id, 0) + 1}
         update["consecutive_waits"] = 0
+        if action == "CHALLENGE" and decision.get("receiver"):
+            # 记录未决分歧，供后续轮次定向回应与收束
+            update["open_disputes"] = [
+                *disputes,
+                {
+                    "id": published["id"],
+                    "challenger": agent_id,
+                    "target": decision.get("receiver"),
+                    "claim": (decision.get("content") or "")[:80],
+                    "turn": turn,
+                },
+            ]
         await self._emit_message_event(agent_id, message_type, published)
         await self._emit_status(agent_id, "waiting", "等待其他 Agent 发言")
 
@@ -694,33 +931,104 @@ class DiscussionRunner:
         update["active_agent"] = nxt
         return Command(goto="agent_turn", update=update)
 
+    # ---------- native tool events ----------
+    async def _announce_tool_calls(
+        self, profile: AgentProfile, calls: list[ToolCallRequest]
+    ) -> None:
+        for call in calls:
+            await event_broker.emit(
+                "agent_tool_call",
+                conversation_id=self.conversation_id,
+                task_id=self.task_id,
+                agent_id=profile.id,
+                payload={
+                    "call_id": call.id,
+                    "tool": call.name,
+                    "arguments": call.arguments,
+                    "mode": "native",
+                },
+            )
+            await self._emit_status(profile.id, "tool_calling", f"调用工具 {call.name}")
+            if call.name == "use_skill":
+                await event_broker.emit(
+                    "skill_selected",
+                    conversation_id=self.conversation_id,
+                    task_id=self.task_id,
+                    agent_id=profile.id,
+                    payload={
+                        "call_id": call.id,
+                        "skill": call.arguments.get("skill"),
+                        "inputs": call.arguments.get("input"),
+                    },
+                )
+
+    async def _publish_tool_result(
+        self, profile: AgentProfile, call: ToolCallRequest, result: ToolResult
+    ) -> None:
+        if call.name == "use_skill":
+            skill_payload = result.result if isinstance(result.result, dict) else {}
+            await event_broker.emit(
+                "skill_loaded" if result.ok else "skill_failed",
+                conversation_id=self.conversation_id,
+                task_id=self.task_id,
+                agent_id=profile.id,
+                payload={
+                    "call_id": call.id,
+                    "skill": skill_payload.get("skill") or call.arguments.get("skill"),
+                    "steps": skill_payload.get("steps") or [],
+                    "required_inputs": skill_payload.get("required_inputs") or [],
+                    "error": result.error,
+                },
+            )
+            if result.ok:
+                await event_broker.emit(
+                    "skill_completed",
+                    conversation_id=self.conversation_id,
+                    task_id=self.task_id,
+                    agent_id=profile.id,
+                    payload={"call_id": call.id, "skill": skill_payload.get("skill")},
+                )
+        await event_broker.emit(
+            "tool_completed" if result.ok else "tool_failed",
+            conversation_id=self.conversation_id,
+            task_id=self.task_id,
+            agent_id=profile.id,
+            payload={
+                "call_id": call.id,
+                "tool": call.name,
+                "ok": result.ok,
+                "duration_ms": result.duration_ms,
+                "error": result.error,
+                "result": json.dumps(result.to_payload(), ensure_ascii=False)[:500],
+            },
+        )
+        await self._emit_status(profile.id, "thinking", "正在整理工具结果")
+
     async def _run_tool(
         self,
         profile: AgentProfile,
-        state: DiscussionState,
         messages: list[dict[str, Any]],
         raw_decision: str,
         decision: dict[str, Any],
         update: dict[str, Any],
+        context: ToolContext,
     ) -> tuple[dict[str, Any], tuple[int, int], dict[str, Any]]:
         tool_spec = decision.get("tool") or {}
         name = str(tool_spec.get("name", ""))
         arguments = tool_spec.get("arguments") or {}
         call_id = f"{self.task_id}:{profile.id}:{update.get('turn', 0)}:{name}"
-        tools = tool_permission_manager.tools_for(profile)
-        context = ToolContext(
-            agent_id=profile.id,
-            task_id=self.task_id,
-            conversation_id=self.conversation_id,
-            call_counts=dict(state.get("tool_call_counts") or {}),
-            max_calls=self._tool_max_calls.get(profile.id, {}),
-        )
+        tools = tool_permission_manager.tools_for(profile, context)
         await event_broker.emit(
             "agent_tool_call",
             conversation_id=self.conversation_id,
             task_id=self.task_id,
             agent_id=profile.id,
-            payload={"call_id": call_id, "tool": name, "arguments": arguments},
+            payload={
+                "call_id": call_id,
+                "tool": name,
+                "arguments": arguments,
+                "mode": "decision",
+            },
         )
         await self._emit_status(profile.id, "tool_calling", f"调用工具 {name}")
         await event_broker.emit(
@@ -753,6 +1061,10 @@ class DiscussionRunner:
         )
         if name == "use_skill":
             skill_payload = result.result if isinstance(result.result, dict) else {}
+            evaluation = skill_payload.get("evaluation") or {}
+            skill_name = skill_payload.get("skill") or (
+                (arguments or {}).get("skill") if isinstance(arguments, dict) else None
+            )
             await event_broker.emit(
                 "skill_loaded" if result.ok else "skill_failed",
                 conversation_id=self.conversation_id,
@@ -760,20 +1072,34 @@ class DiscussionRunner:
                 agent_id=profile.id,
                 payload={
                     "call_id": call_id,
-                    "skill": skill_payload.get("skill")
-                    or ((arguments or {}).get("skill") if isinstance(arguments, dict) else None),
+                    "skill": skill_name,
+                    "status": skill_payload.get("status"),
                     "steps": skill_payload.get("steps") or [],
                     "required_inputs": skill_payload.get("required_inputs") or [],
+                    "required_tools": skill_payload.get("required_tools") or [],
                     "error": result.error,
                 },
             )
-            if result.ok:
+            if evaluation:
+                await event_broker.emit(
+                    "skill_evaluated",
+                    conversation_id=self.conversation_id,
+                    task_id=self.task_id,
+                    agent_id=profile.id,
+                    payload={
+                        "call_id": call_id,
+                        "skill": skill_name,
+                        "status": evaluation.get("status"),
+                        "issues": evaluation.get("issues") or [],
+                    },
+                )
+            if result.ok and evaluation.get("status") == "passed":
                 await event_broker.emit(
                     "skill_completed",
                     conversation_id=self.conversation_id,
                     task_id=self.task_id,
                     agent_id=profile.id,
-                    payload={"call_id": call_id, "skill": skill_payload.get("skill")},
+                    payload={"call_id": call_id, "skill": skill_name},
                 )
         result_summary = json.dumps(result.to_payload(), ensure_ascii=False)[:500]
         await event_broker.emit(
@@ -792,6 +1118,7 @@ class DiscussionRunner:
         )
         await self._emit_status(profile.id, "thinking", "正在整理工具结果")
         update["tool_call_counts"] = context.call_counts
+        update["tool_success_counts"] = context.success_counts
         followup = [
             *messages,
             {"role": "assistant", "content": raw_decision},
@@ -812,9 +1139,13 @@ class DiscussionRunner:
             "duration_ms": result.duration_ms,
         }
         max_tokens = min(profile.runtime.max_output_tokens, settings.max_output_tokens)
-        spent = update["prompt_tokens"] + update["completion_tokens"]
-        projected = estimate_messages_tokens(followup) + max_tokens + BUDGET_SAFETY_TOKENS
-        if spent + projected > settings.task_token_budget:
+        plan = plan_model_call(
+            spent_tokens=update["prompt_tokens"] + update["completion_tokens"],
+            prompt_tokens=estimate_messages_tokens(followup),
+            requested_tokens=max_tokens,
+            budget=settings.task_token_budget,
+        )
+        if not plan.allowed:
             # 预算不足时不再发起模型调用，直接回传真实工具结果，避免编造
             content = (
                 f"工具 {name} 的真实返回："
@@ -837,7 +1168,7 @@ class DiscussionRunner:
         )
         response = await provider.complete(
             followup,
-            max_tokens=max_tokens,
+            max_tokens=plan.max_tokens,
             temperature=profile.runtime.temperature,
         )
         content = response.content.strip()
@@ -854,6 +1185,121 @@ class DiscussionRunner:
             response.usage.completion_tokens,
         ), tool_meta
 
+    async def _wrap_up_turn(
+        self,
+        *,
+        profile: AgentProfile,
+        agent_id: str,
+        state: DiscussionState,
+        spent_tokens: int,
+    ) -> Command:
+        """预算收尾：用紧凑 prompt 生成最终结论，而不是让讨论被硬截断。"""
+        max_tokens = min(profile.runtime.max_output_tokens, settings.max_output_tokens)
+        # 收尾只带最近讨论与本人分工，避免完整 System Prompt 与工具 schema 挤占预算
+        transcript, _aliases = self._transcript((state.get("messages") or [])[-6:])
+        focus = "、".join(profile.capability.collaboration_focus) or "最终结论"
+        wrap_messages = [
+            {
+                "role": "system",
+                "content": (
+                    f"你是{profile.name}（{profile.role_label}）。"
+                    "现在只需收尾，不调用工具，不冒充其他参与者。"
+                ),
+            },
+            {
+                "role": "user",
+                "content": (
+                    f"## 用户问题\n{self.question}\n\n"
+                    f"## 近期讨论\n{transcript}\n\n"
+                    f"## 你的分工\n{focus}\n\n"
+                    "预算即将用尽，请只输出一个 JSON 对象："
+                    '{"action":"FINISH","content":"..."}。'
+                    "content 概括你负责部分的最终结论，区分「已达成共识 / 仍有分歧」，"
+                    "并保留观点归属。"
+                ),
+            },
+        ]
+        plan = plan_model_call(
+            spent_tokens=spent_tokens,
+            prompt_tokens=estimate_messages_tokens(wrap_messages),
+            requested_tokens=max_tokens,
+            budget=settings.task_token_budget,
+        )
+        if not plan.allowed:
+            return Command(goto=END, update={"stop_reason": "token_budget"})
+        provider = model_registry.get(
+            model=profile.runtime.model,
+            temperature=profile.runtime.temperature,
+            max_tokens=max_tokens,
+        )
+        try:
+            response = await provider.complete(
+                wrap_messages,
+                response_format={"type": "json_object"},
+                max_tokens=plan.max_tokens,
+                temperature=profile.runtime.temperature,
+            )
+        except ModelError as exc:
+            if exc.kind != "api_error":
+                raise
+            response = await provider.complete(
+                wrap_messages,
+                max_tokens=plan.max_tokens,
+                temperature=profile.runtime.temperature,
+            )
+        decision = parse_decision(response.content, agent_id, self.participants)
+        content = (decision.get("content") or response.content or "").strip()
+        content = content[:MAX_CONTENT_CHARS]
+        turn = state.get("turn", 0) + 1
+        update: dict[str, Any] = {
+            "turn": turn,
+            "model_calls": state.get("model_calls", 0) + 1,
+            "prompt_tokens": state.get("prompt_tokens", 0) + response.usage.prompt_tokens,
+            "completion_tokens": state.get("completion_tokens", 0)
+            + response.usage.completion_tokens,
+            "stop_reason": "budget_wrap_up",
+        }
+        finished = list(state.get("finished_agents") or [])
+        if agent_id not in finished:
+            finished.append(agent_id)
+        update["finished_agents"] = finished
+        if content:
+            wrapped = {
+                **decision,
+                "action": "FINISH",
+                "receiver": None,
+                "content": content,
+            }
+            published = await self._publish(
+                agent_id=agent_id,
+                message_type="conclusion",
+                content=content,
+                receiver=None,
+                decision=wrapped,
+                reply_to=None,
+                extra={"budget_wrap_up": True, "model": response.model},
+            )
+            update["messages"] = [published]
+            update["sent_count"] = state.get("sent_count", 0) + 1
+        update["actions"] = [
+            {
+                "agent": agent_id,
+                "turn": turn,
+                "action": "FINISH",
+                "receiver": None,
+                "reason": "预算收尾：生成最终结论",
+            }
+        ]
+        await self._emit_status(agent_id, "completed", "已完成预算收尾")
+        await event_broker.emit(
+            "agent_completed",
+            conversation_id=self.conversation_id,
+            task_id=self.task_id,
+            agent_id=agent_id,
+            payload={"status": "completed", "budget_wrap_up": True},
+        )
+        return Command(goto=END, update=update)
+
     async def run(self, resume: bool = False) -> DiscussionResult:
         history = await message_bus.history(self.conversation_id, limit=30)
         initial: DiscussionState = {
@@ -868,7 +1314,10 @@ class DiscussionRunner:
             "spoken_counts": {},
             "finished_agents": [],
             "tool_call_counts": {},
+            "tool_success_counts": {},
             "consecutive_waits": 0,
+            "open_disputes": [],
+            "resolved_disputes": 0,
             "active_agent": "",
             "stop_reason": "",
             "started_at": time.monotonic(),
@@ -890,4 +1339,6 @@ class DiscussionRunner:
             completion_tokens=final.get("completion_tokens", 0),
             stop_reason=final.get("stop_reason") or "finish",
             actions=final.get("actions") or [],
+            open_disputes=len(final.get("open_disputes") or []),
+            resolved_disputes=final.get("resolved_disputes", 0),
         )

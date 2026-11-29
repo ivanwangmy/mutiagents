@@ -270,8 +270,7 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
         }))
         return
       }
-      case 'skill_loaded':
-      case 'skill_completed': {
+      case 'skill_loaded': {
         const callId = typeof payload.call_id === 'string' ? payload.call_id : ''
         if (!callId) return
         const steps = Array.isArray(payload.steps) ? payload.steps.length : 0
@@ -281,8 +280,52 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
             call_id: callId,
             agent_id: event.agent_id ?? '',
             tool: typeof payload.skill === 'string' ? `Skill · ${payload.skill}` : 'Skill',
+            status: 'running',
+            result:
+              steps > 0
+                ? `已加载 ${steps} 个执行步骤，等待结果校验`
+                : '已加载方法论，等待结果校验',
+          }),
+        }))
+        return
+      }
+      case 'skill_evaluated': {
+        const callId = typeof payload.call_id === 'string' ? payload.call_id : ''
+        if (!callId) return
+        const passed = payload.status === 'passed'
+        const issues = Array.isArray(payload.issues)
+          ? payload.issues
+              .map((item) =>
+                item && typeof item === 'object' && 'message' in item
+                  ? String((item as { message?: unknown }).message ?? '')
+                  : '',
+              )
+              .filter(Boolean)
+          : []
+        set((state) => ({
+          connection: 'live',
+          liveToolCalls: upsertTool(state.liveToolCalls, {
+            call_id: callId,
+            agent_id: event.agent_id ?? '',
+            tool: typeof payload.skill === 'string' ? `Skill · ${payload.skill}` : 'Skill',
+            status: passed ? 'success' : 'failed',
+            result: passed ? '结构化结果校验通过' : undefined,
+            error: passed ? null : issues.join('；') || '结构化结果未通过校验',
+          }),
+        }))
+        return
+      }
+      case 'skill_completed': {
+        const callId = typeof payload.call_id === 'string' ? payload.call_id : ''
+        if (!callId) return
+        set((state) => ({
+          connection: 'live',
+          liveToolCalls: upsertTool(state.liveToolCalls, {
+            call_id: callId,
+            agent_id: event.agent_id ?? '',
+            tool: typeof payload.skill === 'string' ? `Skill · ${payload.skill}` : 'Skill',
             status: 'success',
-            result: steps > 0 ? `已加载 ${steps} 个执行步骤` : undefined,
+            result: 'Skill 结果已通过机器校验',
           }),
         }))
         return

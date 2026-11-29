@@ -33,6 +33,10 @@ class SkillSpec(BaseModel):
     input_schema: dict = Field(default_factory=dict)
     output_schema: dict = Field(default_factory=dict)
     execution_steps: list[str] = Field(default_factory=list)
+    # Skill 执行工作流真正需要的 Tool 名称；为空表示纯方法论型 Skill
+    required_tools: list[str] = Field(default_factory=list)
+    # 机器可校验的质量规则，结构见 app/skills/evaluator.py
+    quality_rules: list[dict] = Field(default_factory=list)
     error_handling: str = ""
     limitations: list[str] = Field(default_factory=list)
     enabled: bool = True
@@ -76,6 +80,22 @@ class BehaviorSpec(BaseModel):
     answer_checks: list[str] = Field(default_factory=list)
 
 
+class CapabilitySpec(BaseModel):
+    """Agent 的独立能力画像：三 Agent 差异化的机器可读声明。
+
+    - strengths/boundaries 直接进入 System Prompt，约束「能做什么、不做什么」；
+    - preferred_tools 必须是该 Agent tool_permissions 的子集，避免画像与真实权限脱节；
+    - collaboration_role/collaboration_focus/handoff_hint 用于讨论中的分工与主动求助。
+    """
+
+    strengths: list[str] = Field(default_factory=list)
+    preferred_tools: list[str] = Field(default_factory=list)
+    boundaries: list[str] = Field(default_factory=list)
+    collaboration_role: str = ""
+    collaboration_focus: list[str] = Field(default_factory=list)
+    handoff_hint: str = ""
+
+
 class ToolPermissionSpec(BaseModel):
     name: str
     max_calls_per_task: int = 3
@@ -100,8 +120,24 @@ class PersonaSpec(BaseModel):
     personality_tags: list[str]
     runtime: RuntimeSpec = Field(default_factory=RuntimeSpec)
     behavior: BehaviorSpec = Field(default_factory=BehaviorSpec)
+    capability: CapabilitySpec = Field(default_factory=CapabilitySpec)
     skills: list[SkillSpec] = Field(default_factory=list)
+    # 领域 Skill 包名称；加载时展开为完整 SkillSpec 并并入 skills
+    skill_packs: list[str] = Field(default_factory=list)
     tool_permissions: list[ToolPermissionSpec] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _capability_must_match_permissions(self) -> "PersonaSpec":
+        """工具偏好必须落在真实授权内，防止能力画像与运行时权限不一致。"""
+        allowed = {item.name for item in self.tool_permissions}
+        undeclared = [
+            name for name in self.capability.preferred_tools if name not in allowed
+        ]
+        if undeclared:
+            raise ValueError(
+                f"{self.id} 的工具偏好未包含在 tool_permissions 中：{undeclared}"
+            )
+        return self
 
     @field_validator("avatar")
     @classmethod

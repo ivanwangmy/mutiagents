@@ -1,0 +1,190 @@
+{
+  "base": "http://localhost:8000",
+  "passed": false,
+  "checks": [
+    {
+      "name": "health",
+      "passed": true,
+      "detail": {
+        "status": "ok",
+        "database": "ok",
+        "events": "memory",
+        "model_configured": true,
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "tool_registry_audit",
+      "passed": true,
+      "detail": {
+        "tool_count": 18,
+        "problems": [],
+        "categories": [
+          "data",
+          "datetime",
+          "file",
+          "math",
+          "web"
+        ]
+      }
+    },
+    {
+      "name": "skill_registry_audit",
+      "passed": true,
+      "detail": {
+        "total": 49,
+        "issues": []
+      }
+    },
+    {
+      "name": "agent_capability_audit",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "name": "participant_scope",
+      "passed": true,
+      "detail": {
+        "excluded": [
+          "mia",
+          "ethan"
+        ]
+      }
+    },
+    {
+      "name": "s4_completed",
+      "passed": true,
+      "detail": {
+        "status": "completed",
+        "chars": 1318
+      }
+    },
+    {
+      "name": "s4_search_real",
+      "passed": true,
+      "detail": {
+        "count": 10,
+        "by_source": {
+          "blog.csdn.net": 6,
+          "word.baidu.com": 1,
+          "arxiv.org": 3
+        }
+      }
+    },
+    {
+      "name": "s4_page_read_real",
+      "passed": true,
+      "detail": {
+        "url": "https://arxiv.org/abs/2312.10997",
+        "chars": 4750
+      }
+    },
+    {
+      "name": "s4_links_verifiable",
+      "passed": false,
+      "detail": {
+        "cited": [
+          "https://arxiv.org/abs/2312.10997",
+          "https://www.x-mol.com/paper/1737216600973217792）"
+        ],
+        "unknown": [
+          "https://www.x-mol.com/paper/1737216600973217792）"
+        ]
+      }
+    },
+    {
+      "name": "s4_viewpoint_comparison",
+      "passed": true,
+      "detail": {
+        "head": "## 检索结果与说明\n\n**先说明工具限制**：web_search 在本任务中最多只能调用 2 次，我已用完；两次检索返回的结果大多来自 CSDN 博客，以及一个 x-mol 的论文索引页。因此，我**只**用 web_page_reader 验证了其中一条真正可读的论文原始页面，并基于它作答。下面不会出现任何我未从工具返回值中拿到的链接。\n\n### 一、已验证可读的来源（核心依据）\n\n**Gao et al., *Retrieval-Augmented Generation for Large Language Models: A Survey***（arXiv:2312.10997，20"
+      }
+    }
+  ],
+  "evidence": {
+    "s4": {
+      "task_id": "52fb80d6-52e9-42ff-a6ce-2ae180c1d023",
+      "conversation_id": "5483866a-b792-457b-b4d0-99ae21ff88bf",
+      "status": "completed",
+      "stop_reason": "finish",
+      "tokens": {
+        "prompt": 40351,
+        "completion": 1074
+      },
+      "agent_ids": [
+        "mia"
+      ],
+      "tool_calls": [
+        {
+          "agent": "mia",
+          "tool": "web_search",
+          "status": "success",
+          "skill": null,
+          "error": null
+        },
+        {
+          "agent": "mia",
+          "tool": "web_search",
+          "status": "success",
+          "skill": null,
+          "error": null
+        },
+        {
+          "agent": "mia",
+          "tool": "web_search",
+          "status": "error",
+          "skill": null,
+          "error": "工具 web_search 本任务调用次数已达上限（2 次）"
+        },
+        {
+          "agent": "mia",
+          "tool": "web_page_reader",
+          "status": "success",
+          "skill": null,
+          "error": null
+        }
+      ],
+      "assistant_chars": 1318,
+      "search_count": 10,
+      "first_results": [
+        {
+          "title": "了解大模型 RAG (Retrieval-Augmented Generation):大模型外挂知识库 (检索增强技术)-CSDN博客",
+          "url": "https://blog.csdn.net/qq_15071263/article/details/134769901",
+          "source": "blog.csdn.net"
+        },
+        {
+          "title": "【浅学】RAG检索增强生成(Retrieval Augmented Generation)理论_sft和rag 对比-CSDN博客",
+          "url": "https://blog.csdn.net/qq_44894943/article/details/136879588",
+          "source": "blog.csdn.net"
+        },
+        {
+          "title": "一文读懂「RAG,Retrieval-Augmented Generation」检索增强生成-CSDN博客",
+          "url": "https://blog.csdn.net/Julialove102123/article/details/135714213",
+          "source": "blog.csdn.net"
+        }
+      ],
+      "page": {
+        "url": "https://arxiv.org/abs/2312.10997",
+        "chars": 4750
+      },
+      "cited": [
+        "https://arxiv.org/abs/2312.10997",
+        "https://www.x-mol.com/paper/1737216600973217792）"
+      ],
+      "unknown": [
+        "https://www.x-mol.com/paper/1737216600973217792）"
+      ],
+      "title": "网络资料检索",
+      "seconds": 68.5
+    }
+  },
+  "summary": {
+    "total": 10,
+    "passed": 9,
+    "failed": [
+      "s4_links_verifiable"
+    ]
+  }
+}

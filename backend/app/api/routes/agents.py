@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException
 
+from app.agents.audit import audit_capability_profiles, audit_participants
 from app.agents.config import AgentProfile
 from app.agents.registry import registry
 from app.schemas.agent import AgentSummary, RuntimeInfo, SkillInfo
@@ -48,6 +49,22 @@ def _to_summary(profile: AgentProfile) -> AgentSummary:
 @router.get("/agents", response_model=list[AgentSummary])
 async def list_agents() -> list[AgentSummary]:
     return [_to_summary(profile) for profile in registry.all()]
+
+
+@router.get("/agents/audit/capability")
+async def audit_capability() -> dict:
+    """P6：检查三 Agent 能力画像是否独立、工具偏好是否真实可用。"""
+    return audit_capability_profiles()
+
+
+@router.get("/agents/audit/participants")
+async def audit_participant_scope(participants: str) -> dict:
+    """P6：检查指定参与者集合的能力隔离，非参与者能力不可触达。"""
+    agent_ids = [item.strip() for item in participants.split(",") if item.strip()]
+    try:
+        return audit_participants(agent_ids)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @router.get("/agents/{agent_id}", response_model=AgentSummary)

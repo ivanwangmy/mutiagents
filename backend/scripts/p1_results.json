@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-11-23 18:41:57",
+  "base": "http://127.0.0.1:8000",
+  "checks": [
+    {
+      "name": "health",
+      "passed": true,
+      "detail": {
+        "status": "ok",
+        "database": "ok",
+        "events": "memory",
+        "model_configured": true,
+        "version": "0.1.0"
+      }
+    },
+    {
+      "name": "skill_audit",
+      "passed": true,
+      "detail": {
+        "total": 18,
+        "issues": []
+      }
+    },
+    {
+      "name": "skill_plan_multi",
+      "passed": true,
+      "detail": {
+        "steps": [
+          {
+            "skill": "concept_explanation",
+            "order": 2,
+            "reason": "属于该 Agent 的人格偏好技能；问题意图匹配类别：concept"
+          },
+          {
+            "skill": "theory_analysis",
+            "order": 3,
+            "reason": "共享关键词：否成、成立、是否、边际；属于该 Agent 的人格偏好技能；问题意图匹配类别：theory"
+          },
+          {
+            "skill": "logical_reasoning",
+            "order": 4,
+            "reason": "共享关键词：查论、检查、论证；属于该 Agent 的人格偏好技能；问题意图匹配类别：logic"
+          }
+        ],
+        "missing_inputs": [
+          "concept",
+          "question",
+          "argument"
+        ]
+      }
+    },
+    {
+      "name": "skill_loader_contract",
+      "passed": true,
+      "detail": {
+        "status": "methodology_ready",
+        "steps": 4,
+        "required_fields": [
+          "definition",
+          "boundaries",
+          "confusions"
+        ]
+      }
+    },
+    {
+      "name": "evaluator_rejects_invalid",
+      "passed": true,
+      "detail": {
+        "skill": "concept_explanation",
+        "status": "failed",
+        "issues": [
+          {
+            "kind": "required_field",
+            "field": "boundaries",
+            "message": "缺少必要字段或内容为空：boundaries"
+          },
+          {
+            "kind": "required_field",
+            "field": "confusions",
+            "message": "缺少必要字段或内容为空：confusions"
+          },
+          {
+            "kind": "quality_rule",
+            "field": "definition",
+            "message": "定义需要具体到可检验，不能只有同义反复"
+          },
+          {
+            "kind": "quality_rule",
+            "field": "boundaries",
+            "message": "至少说明一条适用边界"
+          },
+          {
+            "kind": "quality_rule",
+            "field": "confusions",
+            "message": "至少对比一个容易混淆的邻近概念"
+          }
+        ],
+        "checked_fields": [
+          "definition",
+          "boundaries",
+          "confusions"
+        ],
+        "evidence_ok": true,
+        "repair_attempts": 0,
+        "retry_allowed": true,
+        "note": "未通过机器校验，请按 issues 修复后再提交。"
+      }
+    },
+    {
+      "name": "evaluator_accepts_valid",
+      "passed": true,
+      "detail": {
+        "skill": "concept_explanation",
+        "status": "passed",
+        "issues": [],
+        "checked_fields": [
+          "definition",
+          "boundaries",
+          "confusions"
+        ],
+        "evidence_ok": true,
+        "repair_attempts": 0,
+        "retry_allowed": true,
+        "note": "结构校验通过，但不代表事实正确；事实仍需来源或工具证据支持。"
+      }
+    },
+    {
+      "name": "model_task_created",
+      "passed": true,
+      "detail": {
+        "task_id": "aa369edc-9115-4487-8ec5-1a8364e2a78d"
+      }
+    },
+    {
+      "name": "model_task_completed",
+      "passed": true,
+      "detail": {
+        "status": "completed",
+        "model_calls": 3,
+        "turn_count": 1
+      }
+    },
+    {
+      "name": "model_used_skill",
+      "passed": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "model_submitted_structured_result",
+      "passed": true,
+      "detail": {
+        "statuses": [
+          "passed"
+        ],
+        "issues": [
+          []
+        ]
+      }
+    },
+    {
+      "name": "no_fake_success",
+      "passed": true,
+      "detail": {
+        "raw_statuses": [
+          "methodology_ready",
+          "passed"
+        ],
+        "call_statuses": [
+          "success",
+          "success"
+        ]
+      }
+    },
+    {
+      "name": "model_final_answer",
+      "passed": true,
+      "detail": {
+        "chars": 319
+      }
+    }
+  ],
+  "passed": 12,
+  "total": 12
+}
