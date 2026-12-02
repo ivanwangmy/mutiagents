@@ -24,6 +24,7 @@ from app.messaging.bus import message_bus
 from app.model.base import ModelError, ToolCallRequest
 from app.model.registry import model_registry
 from app.models import TaskEvent
+from app.services.citation import verify_citation
 from app.skills.registry import skills_registry
 from app.tools.base import ToolContext, ToolResult
 from app.tools.executor import tool_executor
@@ -253,10 +254,18 @@ class DiscussionRunner:
         task_id: str,
         question: str,
         participants: list[str],
+        classroom_context_block: str | None = None,
+        classroom_available_pages: set[int] | None = None,
     ) -> None:
         self.conversation_id = conversation_id
         self.task_id = task_id
         self.question = question
+        # 课堂上下文：注入每个 Agent 的提问消息，并作为引用校验的白名单。
+        # 为 None 表示非课堂会话，不注入也不做引用门控。
+        self.classroom_context_block = classroom_context_block
+        self.classroom_available_pages: set[int] | None = (
+            set(classroom_available_pages) if classroom_available_pages is not None else None
+        )
         # 只有被选中的参与者才进入调度；去重与未知 Agent 在此统一拦截
         self.participants = registry.validate_participants(participants)
         if len(self.participants) != len(participants):
@@ -416,6 +425,8 @@ class DiscussionRunner:
             f"## 你的状态\n你已经发言 {spoken} 次。"
             f"本轮请自主选择 action；记住只输出 JSON。"
         )
+        if self.classroom_context_block:
+            user += "\n\n" + self.classroom_context_block
         return [
             {
                 "role": "system",
@@ -459,7 +470,32 @@ class DiscussionRunner:
         decision: dict[str, Any],
         reply_to: str | None,
         extra: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
+    ) -> dict[str, Any] | None:
+        # 课堂引用门控：仅当会话绑定课堂上下文（available_pages 非 None）时生效。
+        # 命中非法页码则拒绝发布：不落库、不推送，仅发 citation_rejected 事件。
+        if self.classroom_available_pages is not None:
+            verdict = verify_citation(content, self.classroom_available_pages)
+            if not verdict.ok:
+                await event_broker.emit(
+                    "citation_rejected",
+                    conversation_id=self.conversation_id,
+                    task_id=self.task_id,
+                    agent_id=agent_id,
+                    payload={
+                        "attempted_citations": verdict.attempted,
+                        "available_pages": verdict.available,
+                        "invalid_citations": verdict.invalid,
+                        "reason": verdict.reason,
+                        "message_type": message_type,
+                    },
+                )
+                logger.info(
+                    "引用校验失败，拒绝发布：agent=%s attempted=%s available=%s",
+                    agent_id,
+                    verdict.attempted,
+                    verdict.available,
+                )
+                return None
         metadata = {
             "action": decision["action"],
             "reason": decision.get("reason", ""),
@@ -849,9 +885,10 @@ class DiscussionRunner:
                     decision=decision,
                     reply_to=reply_to,
                 )
-                update["messages"] = [published]
-                sent_count += 1
-                update["sent_count"] = sent_count
+                if published is not None:
+                    update["messages"] = [published]
+                    sent_count += 1
+                    update["sent_count"] = sent_count
             await self._emit_status(agent_id, "completed", "已结束本轮参与")
             await event_broker.emit(
                 "agent_completed",
@@ -879,6 +916,14 @@ class DiscussionRunner:
                 decision=decision,
                 reply_to=reply_to,
             )
+            if published is None:
+                # 引用被拒：不进入等待用户状态，流转给下一位 Agent
+                nxt = self.next_agent(state, agent_id, decision.get("next_speaker"))
+                if nxt is None:
+                    update["stop_reason"] = "finish"
+                    return Command(goto=END, update=update)
+                update["active_agent"] = nxt
+                return Command(goto="agent_turn", update=update)
             update["messages"] = [published]
             update["sent_count"] = sent_count + 1
             update["spoken_counts"] = {**spoken, agent_id: spoken.get(agent_id, 0) + 1}
@@ -903,23 +948,24 @@ class DiscussionRunner:
             reply_to=reply_to,
             extra=extra,
         )
-        update["messages"] = [published]
-        update["sent_count"] = sent_count + 1
-        update["spoken_counts"] = {**spoken, agent_id: spoken.get(agent_id, 0) + 1}
-        update["consecutive_waits"] = 0
-        if action == "CHALLENGE" and decision.get("receiver"):
-            # 记录未决分歧，供后续轮次定向回应与收束
-            update["open_disputes"] = [
-                *disputes,
-                {
-                    "id": published["id"],
-                    "challenger": agent_id,
-                    "target": decision.get("receiver"),
-                    "claim": (decision.get("content") or "")[:80],
-                    "turn": turn,
-                },
-            ]
-        await self._emit_message_event(agent_id, message_type, published)
+        if published is not None:
+            update["messages"] = [published]
+            update["sent_count"] = sent_count + 1
+            update["spoken_counts"] = {**spoken, agent_id: spoken.get(agent_id, 0) + 1}
+            update["consecutive_waits"] = 0
+            if action == "CHALLENGE" and decision.get("receiver"):
+                # 记录未决分歧，供后续轮次定向回应与收束
+                update["open_disputes"] = [
+                    *disputes,
+                    {
+                        "id": published["id"],
+                        "challenger": agent_id,
+                        "target": decision.get("receiver"),
+                        "claim": (decision.get("content") or "")[:80],
+                        "turn": turn,
+                    },
+                ]
+            await self._emit_message_event(agent_id, message_type, published)
         await self._emit_status(agent_id, "waiting", "等待其他 Agent 发言")
 
         nxt = self.next_agent(
@@ -1279,8 +1325,9 @@ class DiscussionRunner:
                 reply_to=None,
                 extra={"budget_wrap_up": True, "model": response.model},
             )
-            update["messages"] = [published]
-            update["sent_count"] = state.get("sent_count", 0) + 1
+            if published is not None:
+                update["messages"] = [published]
+                update["sent_count"] = state.get("sent_count", 0) + 1
         update["actions"] = [
             {
                 "agent": agent_id,

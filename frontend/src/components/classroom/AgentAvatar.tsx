@@ -30,8 +30,8 @@ export function AgentAvatar({
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white',
-        ring && 'ring-2 ring-white',
+        'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-background',
+        ring && 'ring-2 ring-background',
         className,
       )}
       style={{

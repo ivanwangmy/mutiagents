@@ -72,6 +72,8 @@ def test_tool_registry_has_real_tools() -> None:
         "document_reader",
         "file_search",
         "knowledge_retrieval",
+        "learning_analytics_query",
+        "major_knowledge_search",
         "pdf_reader",
         "python_sandbox",
         "source_comparison",
@@ -199,6 +201,8 @@ def test_tool_permissions_match_personas() -> None:
         "web_page_reader",
         "web_search",
         "knowledge_retrieval",
+        "learning_analytics_query",
+        "major_knowledge_search",
         "text_file_reader",
         "pdf_reader",
         "document_reader",
@@ -417,7 +421,7 @@ def test_live_tool_audit_has_no_problems() -> None:
             usage.setdefault(permission.name, []).append(profile.id)
     result = tool_registry.audit(usage)
     assert result["ok"] is True
-    assert result["tool_count"] == 18
+    assert result["tool_count"] == 20
     assert set(result["by_category"]) >= {"math", "datetime", "data", "web", "file"}
     assert result["warnings"] == []
 
@@ -732,6 +736,15 @@ def test_skills_load_execute_and_are_permission_scoped() -> None:
         "discussion_moderation",
         "collaborative_synthesis",
         "knowledge_synthesis",
+        # 第 6 轮：Mia 接入专业知识中心新增的 8 个专业 Skill
+        "cross_course_knowledge_linking",
+        "learning_state_visualization",
+        "learning_difficulty_prediction",
+        "major_concept_explanation",
+        "personalized_learning_path",
+        "teaching_reflection_assistant",
+        "knowledge_point_relation_query",
+        "course_structure_analysis",
     }
     with pytest.raises(SkillPermissionError):
         skills_registry.execute(_profile("mia"), "concept_explanation", {"concept": "x"})

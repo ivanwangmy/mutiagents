@@ -8,13 +8,13 @@ import { Markdown } from './Markdown'
 import { MessageFeedback } from './MessageFeedback'
 
 const TYPE_META: Record<string, { label: string; className: string }> = {
-  question: { label: '提问', className: 'bg-amber-50 text-amber-700' },
+  question: { label: '提问', className: 'bg-warning/10 text-warning' },
   response: { label: '发言', className: 'bg-muted text-muted-foreground' },
   message: { label: '发言', className: 'bg-muted text-muted-foreground' },
-  challenge: { label: '质疑', className: 'bg-red-50 text-red-700' },
-  request_help: { label: '求助', className: 'bg-sky-50 text-sky-700' },
-  handoff: { label: '转交', className: 'bg-violet-50 text-violet-700' },
-  conclusion: { label: '结论', className: 'bg-emerald-50 text-emerald-700' },
+  challenge: { label: '质疑', className: 'bg-danger/10 text-danger' },
+  request_help: { label: '求助', className: 'bg-info/10 text-info' },
+  handoff: { label: '转交', className: 'bg-primary-soft text-primary' },
+  conclusion: { label: '结论', className: 'bg-success/10 text-success' },
 }
 
 interface ToolBadge {
@@ -68,7 +68,7 @@ export function MessageBubble({
             <span>你</span>
             <span>{formatClock(message.created_at)}</span>
           </div>
-          <div className="rounded-xl rounded-tr-sm border border-primary/15 bg-primary-soft px-4 py-3">
+          <div className="rounded-2xl rounded-tr-md border border-primary/15 bg-primary-soft/75 px-4 py-3">
             <Markdown content={message.content} />
           </div>
         </div>
@@ -115,18 +115,16 @@ export function MessageBubble({
           <span className="text-[11px] text-muted-foreground">{formatClock(message.created_at)}</span>
         </div>
 
-        <div className="rounded-xl rounded-tl-sm border border-border bg-card px-4 py-3">
+        <div className="rounded-lg bg-muted/40 px-4 py-3">
           <Markdown content={message.content} />
           {tools.length > 0 ? (
-            <div className="mt-2 flex flex-wrap gap-1.5 border-t border-border/70 pt-2">
+            <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-border/70 pt-2">
               {tools.map((item, index) => (
                 <span
                   key={`${item.tool}-${index}`}
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px]',
-                    item.ok
-                      ? 'bg-emerald-50 text-emerald-700'
-                      : 'bg-red-50 text-red-700',
+                    'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px]',
+                    item.ok ? 'bg-success/10 text-success' : 'bg-danger/10 text-danger',
                   )}
                 >
                   <Wrench className="h-2.5 w-2.5" />

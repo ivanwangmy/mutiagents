@@ -112,6 +112,7 @@ def build_chat_messages(
     max_context_tokens: int | None = None,
     memories: list[dict] | None = None,
     experiences: list[dict] | None = None,
+    context_block: str | None = None,
 ) -> list[dict]:
     """组装模型消息：系统人格 + 候选 Skill + 记忆/经验 + 近期讨论 + 当前问题。"""
     skill_block = skills_registry.render_candidates(profile, question)
@@ -121,6 +122,8 @@ def build_chat_messages(
         + _memory_block(memories)
         + _experience_block(experiences)
     )
+    if context_block:
+        system_prompt += "\n\n" + context_block
     budget = (max_context_tokens or profile.runtime.max_context_tokens) - estimate_tokens(
         system_prompt
     ) - estimate_tokens(question) - 64
@@ -181,11 +184,17 @@ class AgentExecutor:
         conversation_id: str = "",
         max_tokens: int | None = None,
         resume: bool = False,
+        classroom_context_block: str | None = None,
     ) -> tuple[ModelResponse, list[dict], dict]:
         memories = await memory_manager.retrieve(profile.id, question)
         experiences = await experience_manager.retrieve(profile.id, question)
         messages = build_chat_messages(
-            profile, question, history, memories=memories, experiences=experiences
+            profile,
+            question,
+            history,
+            memories=memories,
+            experiences=experiences,
+            context_block=classroom_context_block,
         )
         graph = agent_graph_factory.create(profile)
         thread_id = f"task:{task_id or 'adhoc'}:{profile.id}"

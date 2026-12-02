@@ -19,6 +19,16 @@ from app.memory.manager import memory_manager
 from app.model.base import ModelError
 from app.models import Conversation, Message, TaskExecution
 from app.services import conversation_service
+from app.services.classroom_context import (
+    ClassroomContext,
+    build_classroom_context,
+    render_context_block,
+)
+from app.services.citation import verify_citation
+from app.services.design_context import (
+    build_course_design_context,
+    render_design_context_block,
+)
 from app.utils.tokens import estimate_tokens
 
 logger = get_logger(__name__)
@@ -32,9 +42,14 @@ class TaskConflictError(RuntimeError):
 
 
 async def create_task_and_message(
-    conversation: Conversation, content: str
+    conversation: Conversation,
+    content: str,
+    context_user_id: str | None = None,
 ) -> tuple[TaskExecution, Message]:
-    """创建用户消息与任务记录，支持 1–3 个 Agent 参与者。"""
+    """创建用户消息与任务记录，支持 1–3 个 Agent 参与者。
+
+    context_user_id 记录提问者，课堂自由翻页模式下用于确定 Agent 读取谁的个人阅读页。
+    """
     agent_ids = registry.validate_participants(conversation.selected_agent_ids)
     if not 1 <= len(agent_ids) <= 3:
         raise TaskConflictError("参与者数量必须在 1 到 3 之间")
@@ -54,6 +69,7 @@ async def create_task_and_message(
             conversation_id=conversation.id,
             user_message_id=user_message.id,
             participating_agent_ids=agent_ids,
+            context_user_id=context_user_id,
             status="pending",
         )
         session.add(task)
@@ -98,7 +114,9 @@ async def _load_task(session, task_id: str) -> TaskExecution | None:
 
 
 async def run_task(task_id: str, resume: bool = False) -> None:
-    multi: tuple[str, list[str], str, bool] | None = None
+    multi: (
+        tuple[str, list[str], str, bool, str | None, set[int] | None] | None
+    ) = None
     async with SessionLocal() as session:
         task = await _load_task(session, task_id)
         if task is None:
@@ -115,16 +133,6 @@ async def run_task(task_id: str, resume: bool = False) -> None:
         await session.commit()
 
         participants = list(task.participating_agent_ids)
-        await event_broker.emit(
-            "task_started",
-            conversation_id=task.conversation_id,
-            task_id=task.id,
-            payload={
-                "participants": participants,
-                "mode": "multi" if len(participants) > 1 else "single",
-                "resumed": resume,
-            },
-        )
         result = await session.execute(
             select(Message)
             .where(Message.conversation_id == task.conversation_id)
@@ -134,8 +142,64 @@ async def run_task(task_id: str, resume: bool = False) -> None:
         user_message = next((m for m in messages if m.id == task.user_message_id), None)
         question = user_message.content if user_message else ""
 
+        # 课堂上下文：为该次提问快照课件页，注入提示词并作为引用白名单。
+        # 自由翻页模式下按提问者解析其个人阅读页；恢复任务时复用原快照。
+        classroom_ctx: ClassroomContext | None = None
+        ctx_block: str | None = None
+        ctx_pages: set[int] | None = None
+        if conversation.classroom_session_id:
+            if resume and task.classroom_context:
+                classroom_ctx = ClassroomContext.from_dict(task.classroom_context)
+            else:
+                classroom_ctx = await build_classroom_context(
+                    session,
+                    conversation.classroom_session_id,
+                    question,
+                    viewer_user_id=task.context_user_id,
+                )
+            if classroom_ctx is not None:
+                if not (resume and task.classroom_context):
+                    task.classroom_context = classroom_ctx.to_dict()
+                    await session.commit()
+                ctx_block = render_context_block(classroom_ctx)
+                ctx_pages = set(classroom_ctx.available_pages)
+        elif conversation.purpose == "design" and conversation.course_id:
+            # 课程设计讨论：注入真实课程事实与教师模式约束，不做课件页码门控。
+            design_ctx = await build_course_design_context(session, conversation)
+            if design_ctx is not None:
+                ctx_block = render_design_context_block(design_ctx)
+
+        await event_broker.emit(
+            "task_started",
+            conversation_id=task.conversation_id,
+            task_id=task.id,
+            payload={
+                "participants": participants,
+                "mode": "multi" if len(participants) > 1 else "single",
+                "resumed": resume,
+                # 仅当后端确实绑定了课件页时才下发，前端据此展示“本轮参考”。
+                "classroom_context": (
+                    {
+                        "current_slide_index": classroom_ctx.current_slide_index,
+                        "context_scope": classroom_ctx.context_scope,
+                        "navigation_mode": classroom_ctx.navigation_mode,
+                        "page_context_version": classroom_ctx.page_context_version,
+                    }
+                    if classroom_ctx is not None
+                    else None
+                ),
+            },
+        )
+
         if len(participants) > 1:
-            multi = (task.conversation_id, participants, question, resume)
+            multi = (
+                task.conversation_id,
+                participants,
+                question,
+                resume,
+                ctx_block,
+                ctx_pages,
+            )
         else:
             agent_id = participants[0]
             profile = registry.get(agent_id)
@@ -169,7 +233,51 @@ async def run_task(task_id: str, resume: bool = False) -> None:
                     task_id=task.id,
                     conversation_id=task.conversation_id,
                     resume=resume,
+                    classroom_context_block=ctx_block,
                 )
+                # 课堂引用门控（单 Agent 路径）：非法引用不发布、仅发事件。
+                if ctx_pages is not None:
+                    verdict = verify_citation(response.content, ctx_pages)
+                    if not verdict.ok:
+                        await event_broker.emit(
+                            "citation_rejected",
+                            conversation_id=task.conversation_id,
+                            task_id=task.id,
+                            agent_id=agent_id,
+                            payload={
+                                "attempted_citations": verdict.attempted,
+                                "available_pages": verdict.available,
+                                "invalid_citations": verdict.invalid,
+                                "reason": verdict.reason,
+                                "message_type": "response",
+                            },
+                        )
+                        task.status = "completed"
+                        task.stop_reason = "citation_rejected"
+                        task.message_count = 0
+                        task.model_calls += meta["model_calls"]
+                        task.prompt_tokens += response.usage.prompt_tokens
+                        task.completion_tokens += response.usage.completion_tokens
+                        task.finished_at = datetime.now(timezone.utc)
+                        await session.commit()
+                        await event_broker.emit(
+                            "task_completed",
+                            conversation_id=task.conversation_id,
+                            task_id=task.id,
+                            payload={
+                                "stop_reason": "citation_rejected",
+                                "turns": 0,
+                                "messages": 0,
+                                "model_calls": meta["model_calls"],
+                                "prompt_tokens": response.usage.prompt_tokens,
+                                "completion_tokens": response.usage.completion_tokens,
+                                "participants": [agent_id],
+                            },
+                        )
+                        _schedule_post_task_analysis(
+                            task.id, task.conversation_id, [agent_id], question
+                        )
+                        return
                 assistant_message = Message(
                     conversation_id=task.conversation_id,
                     task_id=task.id,
@@ -318,9 +426,15 @@ async def run_task(task_id: str, resume: bool = False) -> None:
                 logger.exception("任务异常：task=%s", task.id)
 
     if multi is not None:
-        conversation_id, participants, question, resume = multi
+        conversation_id, participants, question, resume, ctx_block, ctx_pages = multi
         await _run_multi_task(
-            task_id, conversation_id, participants, question, resume=resume
+            task_id,
+            conversation_id,
+            participants,
+            question,
+            resume=resume,
+            classroom_context_block=ctx_block,
+            classroom_available_pages=ctx_pages,
         )
 
 
@@ -331,6 +445,8 @@ async def _run_multi_task(
     question: str,
     *,
     resume: bool = False,
+    classroom_context_block: str | None = None,
+    classroom_available_pages: set[int] | None = None,
 ) -> None:
     """多 Agent 讨论：真实 Message Bus + LangGraph 动态调度。"""
     try:
@@ -340,6 +456,8 @@ async def _run_multi_task(
                 task_id=task_id,
                 question=question,
                 participants=participants,
+                classroom_context_block=classroom_context_block,
+                classroom_available_pages=classroom_available_pages,
             ).run(resume=resume),
             timeout=settings.task_max_seconds + 20,
         )

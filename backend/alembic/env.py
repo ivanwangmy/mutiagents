@@ -22,6 +22,25 @@ settings.ensure_data_dir()
 config.set_main_option("sqlalchemy.url", settings.sync_database_url)
 target_metadata = Base.metadata
 
+# LangGraph Checkpointer/Store 自行建表与迁移，不纳入业务 Alembic 管理
+LANGGRAPH_TABLES = {
+    "checkpoints",
+    "checkpoint_blobs",
+    "checkpoint_writes",
+    "checkpoint_migrations",
+    "store",
+    "store_migrations",
+}
+
+
+def include_object(obj, name, type_, reflected, compare_to):
+    if type_ == "table" and name in LANGGRAPH_TABLES:
+        return False
+    # PostgreSQL 表达式索引由迁移显式维护，不能放进跨 SQLite/PG 的 ORM 建表元数据。
+    if type_ == "index" and name == "ix_chunk_fts" and reflected and compare_to is None:
+        return False
+    return True
+
 
 def run_migrations_offline() -> None:
     context.configure(
@@ -30,6 +49,7 @@ def run_migrations_offline() -> None:
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
         render_as_batch=settings.is_sqlite,
+        include_object=include_object,
     )
     with context.begin_transaction():
         context.run_migrations()
@@ -45,6 +65,7 @@ def run_migrations_online() -> None:
             connection=connection,
             target_metadata=target_metadata,
             render_as_batch=settings.is_sqlite,
+            include_object=include_object,
         )
         with context.begin_transaction():
             context.run_migrations()

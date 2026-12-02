@@ -81,9 +81,107 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
+    # 用户会话：PostgreSQL 会话表是唯一权威源，Cookie 只保存随机 Token
+    session_cookie_name: str = "ai_classroom_session"
+    session_token_bytes: int = 32
+    session_absolute_days: int = 7
+    session_idle_hours: int = 24
+    # 滑动续期写库最小间隔，避免每次请求都写数据库
+    session_renew_interval_seconds: int = 300
+    session_cleanup_interval_seconds: int = 3600
+    session_cookie_secure: bool = False
+    session_cookie_samesite: str = "lax"
+    # 登录失败限流（进程内，单实例；后续多实例再引入共享存储）
+    login_max_failures: int = 5
+    login_lock_seconds: int = 300
+
+    # 首个管理员一次性初始化凭据：仅当数据库不存在管理员时生效
+    admin_bootstrap_email: str = ""
+    admin_bootstrap_password: str = ""
+    admin_bootstrap_name: str = "平台管理员"
+    # 注册默认学校：优先按 code 匹配，为空时取第一个启用的学校
+    default_school_code: str = ""
+    default_school_name: str = "武汉理工大学"
+
+    # 邀请码约束（后端强校验，前端限制不作为依据）
+    invitation_default_valid_days: int = 7
+    invitation_min_valid_days: int = 1
+    invitation_max_valid_days: int = 30
+    invitation_default_max_uses: int = 100
+    invitation_min_max_uses: int = 1
+    invitation_max_max_uses: int = 500
+
+    # 培养方案原件存储：原始文件永久保留，与临时文件分离
+    upload_root: str = "./data/uploads"
+    curriculum_max_upload_bytes: int = 50 * 1024 * 1024
+    curriculum_allowed_extensions: str = "pdf,docx,xlsx"
+    curriculum_max_courses: int = 400
+    curriculum_parse_max_pages: int = 300
+
+    # 专业知识资料与培养方案原件分开存储，共用单文件大小上限
+    knowledge_allowed_extensions: str = "pdf,docx,xlsx,txt,md"
+
+    # 学习事件保留期（天）：到期由管理员清理接口删除，默认 2 年
+    learning_event_retention_days: int = 730
+
+    # 课程 PPTX：原件与解析图片分离；LibreOffice 独立容器通过宿主目录交换
+    presentation_max_upload_bytes: int = 100 * 1024 * 1024
+    presentation_max_slides: int = 200
+    presentation_max_uncompressed_bytes: int = 500 * 1024 * 1024
+    presentation_render_timeout_seconds: int = 180
+    presentation_render_output_max_bytes: int = 200 * 1024 * 1024
+    presentation_render_image: str = "ai-classroom-libreoffice-renderer:local"
+    presentation_render_work_root: str = "./data/render_jobs"
+
+    @property
+    def session_cookie_secure_effective(self) -> bool:
+        return self.session_cookie_secure or self.app_env == "production"
+
+    @property
+    def admin_bootstrap_configured(self) -> bool:
+        return bool(self.admin_bootstrap_email.strip() and self.admin_bootstrap_password)
+
+    @property
+    def session_absolute_seconds(self) -> int:
+        return self.session_absolute_days * 86400
+
+    @property
+    def session_idle_seconds(self) -> int:
+        return self.session_idle_hours * 3600
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [item.strip() for item in self.cors_origins.split(",") if item.strip()]
+
+    @property
+    def upload_root_path(self) -> Path:
+        path = Path(self.upload_root)
+        if not path.is_absolute():
+            path = (BACKEND_DIR / path).resolve()
+        return path
+
+    @property
+    def curriculum_allowed_extension_set(self) -> set[str]:
+        return {
+            item.strip().lower().lstrip(".")
+            for item in self.curriculum_allowed_extensions.split(",")
+            if item.strip()
+        }
+
+    @property
+    def knowledge_allowed_extension_set(self) -> set[str]:
+        return {
+            item.strip().lower().lstrip(".")
+            for item in self.knowledge_allowed_extensions.split(",")
+            if item.strip()
+        }
+
+    @property
+    def presentation_render_work_root_path(self) -> Path:
+        path = Path(self.presentation_render_work_root)
+        if not path.is_absolute():
+            path = (BACKEND_DIR / path).resolve()
+        return path
 
     @property
     def is_sqlite(self) -> bool:

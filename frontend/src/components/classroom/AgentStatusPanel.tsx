@@ -42,7 +42,7 @@ const CONNECTION_LABEL: Record<string, string> = {
   closed: '连接已关闭',
 }
 
-export function AgentStatusPanel() {
+export function AgentStatusPanel({ title = '课堂状态' }: { title?: string }) {
   const agents = useClassroomStore((state) => state.agents)
   const task = useClassroomStore((state) => state.task)
   const usage = useClassroomStore((state) => state.usage)
@@ -80,33 +80,33 @@ export function AgentStatusPanel() {
     connection !== 'idle' && !(connection === 'closed' && !taskActive)
 
   return (
-    <section className="rounded-xl border border-border bg-card p-3">
+    <section className="rounded-xl border border-border bg-card p-3 shadow-card">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-xs font-semibold text-muted-foreground">课堂状态</h3>
+        <h3 className="text-xs font-semibold text-muted-foreground">{title}</h3>
         <div className="flex items-center gap-1.5">
           {showConnection ? (
             <span
               className={cn(
                 'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px]',
                 connection === 'live'
-                  ? 'bg-emerald-50 text-emerald-700'
+                  ? 'bg-success/10 text-success'
                   : connection === 'reconnecting'
-                    ? 'bg-amber-50 text-amber-700'
+                    ? 'bg-warning/10 text-warning'
                     : connection === 'closed'
                       ? 'bg-muted text-muted-foreground'
-                      : 'bg-sky-50 text-sky-700',
+                      : 'bg-info/10 text-info',
               )}
             >
               <span
                 className={cn(
                   'h-1 w-1 rounded-full',
                   connection === 'live'
-                    ? 'bg-emerald-500'
+                    ? 'bg-success'
                     : connection === 'reconnecting'
-                      ? 'bg-amber-500'
+                      ? 'bg-warning'
                       : connection === 'closed'
-                        ? 'bg-slate-300'
-                        : 'bg-sky-500',
+                        ? 'bg-muted-foreground/40'
+                        : 'bg-info',
                 )}
               />
               {CONNECTION_LABEL[connection] ?? connection}
@@ -116,11 +116,11 @@ export function AgentStatusPanel() {
           className={cn(
             'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px]',
             status === 'running' || status === 'pending'
-              ? 'bg-emerald-50 text-emerald-700'
+              ? 'bg-success/10 text-success'
               : status === 'failed'
-                ? 'bg-red-50 text-red-700'
+                ? 'bg-danger/10 text-danger'
                 : status === 'stopped'
-                  ? 'bg-amber-50 text-amber-700'
+                  ? 'bg-warning/10 text-warning'
                   : 'bg-muted text-muted-foreground',
           )}
         >
@@ -128,12 +128,12 @@ export function AgentStatusPanel() {
             className={cn(
               'h-1.5 w-1.5 rounded-full',
               status === 'running' || status === 'pending'
-                ? 'bg-emerald-500'
+                ? 'bg-success'
                 : status === 'failed'
-                  ? 'bg-red-500'
+                  ? 'bg-danger'
                   : status === 'stopped'
-                    ? 'bg-amber-500'
-                    : 'bg-slate-300',
+                    ? 'bg-warning'
+                    : 'bg-muted-foreground/40',
             )}
           />
           {status ? (STATUS_LABEL[status] ?? status) : activeConversation ? '待提问' : '未开始'}
@@ -178,14 +178,14 @@ export function AgentStatusPanel() {
                   className={cn(
                     'shrink-0',
                     live.status === 'speaking'
-                      ? 'text-emerald-600'
+                      ? 'text-success'
                       : live.status === 'tool_calling'
-                        ? 'text-violet-600'
+                        ? 'text-primary'
                         : live.status === 'failed'
-                          ? 'text-red-600'
+                          ? 'text-danger'
                           : live.status === 'completed'
                             ? 'text-muted-foreground'
-                            : 'text-amber-600',
+                            : 'text-warning',
                   )}
                 >
                   {AGENT_STATUS_LABEL[live.status] ?? live.status}
@@ -210,7 +210,7 @@ export function AgentStatusPanel() {
               <div
                 className={cn(
                   'h-full rounded-full transition-all',
-                  ratio > 0.85 ? 'bg-amber-500' : 'bg-primary',
+                  ratio > 0.85 ? 'bg-warning' : 'bg-primary',
                 )}
                 style={{ width: `${Math.max(ratio * 100, tokens > 0 ? 4 : 0)}%` }}
               />
@@ -233,7 +233,7 @@ export function AgentStatusPanel() {
             </p>
           ) : null}
           {task.error ? (
-            <p className="rounded-md bg-red-50 px-2 py-1 text-[11px] leading-relaxed text-red-700">
+            <p className="rounded-md bg-danger/10 px-2 py-1 text-[11px] leading-relaxed text-danger">
               {task.error}
             </p>
           ) : null}
@@ -262,10 +262,10 @@ export function AgentStatusPanel() {
                   className={cn(
                     'shrink-0',
                     call.status === 'success'
-                      ? 'text-emerald-600'
+                      ? 'text-success'
                       : call.status === 'running'
-                        ? 'text-sky-600'
-                        : 'text-red-600',
+                        ? 'text-info'
+                        : 'text-danger',
                   )}
                 >
                   {call.status === 'success'

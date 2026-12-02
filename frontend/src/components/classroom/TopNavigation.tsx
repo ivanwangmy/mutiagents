@@ -1,22 +1,31 @@
-import { Brain, GraduationCap, MessagesSquare, Plus, Settings, Users } from 'lucide-react'
+import {
+  Brain,
+  MessagesSquare,
+  MoreHorizontal,
+  Plus,
+  Settings,
+  Users,
+} from 'lucide-react'
 import { useClassroomStore } from '../../store/classroom'
 import { cn } from '../../lib/utils'
+import { BrandLockup } from '../brand/BrandLockup'
 import { Button } from '../ui/button'
+import { Dropdown, DropdownItem, DropdownLabel } from '../ui/dropdown'
 
 function statusView(status: string | undefined, submitting: boolean) {
-  if (submitting) return { label: '提交中', dot: 'bg-amber-500', text: 'text-amber-700' }
+  if (submitting) return { label: '提交中', dot: 'bg-warning', text: 'text-warning' }
   switch (status) {
     case 'pending':
     case 'running':
-      return { label: '讨论进行中', dot: 'bg-emerald-500', text: 'text-emerald-700' }
+      return { label: '讨论进行中', dot: 'bg-success', text: 'text-success' }
     case 'completed':
-      return { label: '已完成', dot: 'bg-slate-400', text: 'text-muted-foreground' }
+      return { label: '已完成', dot: 'bg-muted-foreground/40', text: 'text-muted-foreground' }
     case 'stopped':
-      return { label: '已停止', dot: 'bg-amber-500', text: 'text-amber-700' }
+      return { label: '已停止', dot: 'bg-warning', text: 'text-warning' }
     case 'failed':
-      return { label: '失败', dot: 'bg-red-500', text: 'text-red-700' }
+      return { label: '失败', dot: 'bg-danger', text: 'text-danger' }
     default:
-      return { label: '待提问', dot: 'bg-slate-300', text: 'text-muted-foreground' }
+      return { label: '待提问', dot: 'bg-muted-foreground/30', text: 'text-muted-foreground' }
   }
 }
 
@@ -41,20 +50,12 @@ export function TopNavigation({
   return (
     <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-3 sm:px-5">
       <div className="flex min-w-0 items-center gap-2.5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-soft text-primary">
-          <GraduationCap className="h-[18px] w-[18px]" />
-        </div>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold leading-tight">AI 智播课堂</p>
-          <p className="hidden truncate text-[11px] leading-tight text-muted-foreground sm:block">
-            多智能体教学互动平台
-          </p>
-        </div>
+        <BrandLockup size="md" subtitle="多智能体协作空间" />
       </div>
 
       <div className="hidden min-w-0 flex-1 justify-center md:flex">
         {activeConversation ? (
-          <div className="flex max-w-[420px] items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1.5">
+          <div className="flex max-w-[420px] items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5">
             <span className={cn('h-1.5 w-1.5 rounded-full', status.dot)} />
             <span className="truncate text-xs font-medium">{activeConversation.title}</span>
             <span className={cn('hidden text-[11px] lg:inline', status.text)}>{status.label}</span>
@@ -64,31 +65,45 @@ export function TopNavigation({
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5">
-        <Button variant="default" size="sm" onClick={onNewConversation}>
+      <div className="flex shrink-0 items-center gap-1">
+        <Button size="sm" onClick={onNewConversation}>
           <Plus className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">新建对话</span>
         </Button>
-        <Button variant="ghost" size="sm" onClick={onOpenHistory}>
+        <Button variant="ghost" size="icon-sm" title="对话历史" onClick={onOpenHistory}>
           <MessagesSquare className="h-4 w-4" />
-          <span className="hidden lg:inline">对话历史</span>
-        </Button>
-        <Button variant="ghost" size="sm" onClick={onOpenExperiences}>
-          <Brain className="h-4 w-4" />
-          <span className="hidden lg:inline">经验库</span>
         </Button>
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-sm"
           className="md:hidden"
-          onClick={onOpenAgents}
           title="课堂参与者"
+          onClick={onOpenAgents}
         >
           <Users className="h-4 w-4" />
         </Button>
-        <Button variant="ghost" size="icon" onClick={onOpenSettings} title="设置">
-          <Settings className="h-4 w-4" />
-        </Button>
+        <Dropdown
+          trigger={({ toggle, open }) => (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              title="更多"
+              aria-expanded={open}
+              className={cn(open && 'bg-muted text-foreground')}
+              onClick={toggle}
+            >
+              <MoreHorizontal className="h-4 w-4" />
+            </Button>
+          )}
+        >
+          <DropdownLabel>课堂工具</DropdownLabel>
+          <DropdownItem icon={<Brain className="h-3.5 w-3.5" />} onSelect={onOpenExperiences}>
+            经验库
+          </DropdownItem>
+          <DropdownItem icon={<Settings className="h-3.5 w-3.5" />} onSelect={onOpenSettings}>
+            系统设置
+          </DropdownItem>
+        </Dropdown>
       </div>
     </header>
   )

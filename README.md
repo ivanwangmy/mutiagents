@@ -1,6 +1,6 @@
-# AI 智播课堂
+# EduMAIS
 
-拟人化多智能体教学互动平台：Alex（教师）、Mia（助教）、Ethan（学生）三个独立 Agent 在同一课堂中真实讨论。
+教育多智能体智能协作平台：Alex（教师）、Mia（经济学（智能商务）专业型学姐助教）、Ethan（学生）三个独立 Agent 围绕真实课程、课件与学情开展讨论。
 
 ## 目录
 
@@ -125,8 +125,15 @@ cd backend
 
 ## 文档
 
+仅保留当前产品与开发所需文档；历史轮次报告、旧版重复文档和验收输出已清理。
+
 - [产品需求](docs/PRD.md)
 - [技术架构](docs/ARCHITECTURE.md)
 - [数据库设计](docs/DATABASE_DESIGN.md)
-- [开发路线图](docs/DEVELOPMENT_ROADMAP.md)
 - [技术栈与环境](docs/TECH_STACK.md)
+- [用户指南](docs/USER_GUIDE.md)
+- [部署指南](docs/DEPLOYMENT_GUIDE.md)
+- [Agent 架构](docs/AGENT_ARCHITECTURE.md)
+- [Agent 人设](docs/AGENT_PERSONALITY.md)
+- [Skill 系统](docs/SKILL_SYSTEM.md)
+- [工具调用](docs/TOOL_CALLING.md)

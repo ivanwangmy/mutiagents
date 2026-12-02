@@ -61,7 +61,7 @@ export function SettingsDialog({
         </DialogDescription>
 
         {loading ? <p className="mt-6 text-xs text-muted-foreground">正在读取系统状态…</p> : null}
-        {error ? <p className="mt-6 text-xs text-red-600">{error}</p> : null}
+        {error ? <p className="mt-6 text-xs text-danger">{error}</p> : null}
 
         {!loading && !error ? (
           <div className="mt-5 space-y-5">

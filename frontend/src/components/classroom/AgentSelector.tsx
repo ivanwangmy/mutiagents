@@ -7,13 +7,13 @@ import { AgentAvatar } from './AgentAvatar'
 import { AgentProfile } from './AgentProfile'
 
 const STATUS_BADGE: Record<string, { label: string; className: string }> = {
-  thinking: { label: '处理中', className: 'bg-sky-50 text-sky-700' },
-  speaking: { label: '发言中', className: 'bg-emerald-50 text-emerald-700' },
-  tool_calling: { label: '调用工具', className: 'bg-violet-50 text-violet-700' },
-  waiting: { label: '等待中', className: 'bg-amber-50 text-amber-700' },
+  thinking: { label: '处理中', className: 'bg-info/10 text-info' },
+  speaking: { label: '发言中', className: 'bg-success/10 text-success' },
+  tool_calling: { label: '调用工具', className: 'bg-primary-soft text-primary' },
+  waiting: { label: '等待中', className: 'bg-warning/10 text-warning' },
   completed: { label: '已完成', className: 'bg-muted text-muted-foreground' },
-  failed: { label: '失败', className: 'bg-red-50 text-red-700' },
-  stopped: { label: '已停止', className: 'bg-amber-50 text-amber-700' },
+  failed: { label: '失败', className: 'bg-danger/10 text-danger' },
+  stopped: { label: '已停止', className: 'bg-warning/10 text-warning' },
 }
 
 function AgentCard({
@@ -49,10 +49,10 @@ function AgentCard({
       }}
       title={locked ? '讨论进行中，暂不能调整参与者' : undefined}
       className={cn(
-        'group relative rounded-xl border p-3 transition-colors',
+        'group relative rounded-xl border p-3 transition-[border-color,background-color]',
         selected
-          ? 'border-primary/35 bg-primary-soft/60'
-          : 'border-border bg-card hover:border-primary/25 hover:bg-muted/40',
+          ? 'border-primary/30 bg-primary-soft/50'
+          : 'border-border bg-card hover:border-input hover:bg-muted/40',
         locked ? 'cursor-not-allowed opacity-75' : 'cursor-pointer',
       )}
     >

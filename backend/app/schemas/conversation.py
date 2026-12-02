@@ -9,6 +9,10 @@ from pydantic import BaseModel, Field
 class ConversationCreate(BaseModel):
     title: str | None = Field(default=None, max_length=200)
     selected_agent_ids: list[str] = Field(min_length=1, max_length=3)
+    # 课程问答：关联课程后才会采集学习事件
+    course_id: str | None = Field(default=None, max_length=36)
+    # 自由讨论主题；不传表示为普通问答
+    topic: str | None = Field(default=None, max_length=40)
 
 
 class ConversationUpdate(BaseModel):
@@ -21,9 +25,14 @@ class ConversationSummary(BaseModel):
     title: str
     selected_agent_ids: list[str]
     status: str
+    course_id: str | None = None
     created_at: datetime
     updated_at: datetime
     last_message: str | None = None
+    # 讨论主题 / 用途 / 所属课堂（课堂对话在自由讨论历史中排除）
+    topic: str | None = None
+    purpose: str = "chat"
+    classroom_session_id: str | None = None
 
 
 class MessageOut(BaseModel):

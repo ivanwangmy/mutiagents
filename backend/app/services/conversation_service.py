@@ -11,7 +11,12 @@ from app.schemas.conversation import ConversationCreate, ConversationUpdate, Mes
 async def create_conversation(session: AsyncSession, payload: ConversationCreate) -> Conversation:
     agent_ids = registry.validate_participants(payload.selected_agent_ids)
     title = (payload.title or "新课堂").strip() or "新课堂"
-    conversation = Conversation(title=title, selected_agent_ids=agent_ids)
+    conversation = Conversation(
+        title=title,
+        selected_agent_ids=agent_ids,
+        course_id=payload.course_id or None,
+        topic=(payload.topic or "").strip() or None,
+    )
     session.add(conversation)
     await session.flush()
     for agent_id in agent_ids:
@@ -64,10 +69,13 @@ async def update_conversation(
     return conversation
 
 
-async def list_conversations(session: AsyncSession, limit: int = 50) -> list[Conversation]:
-    result = await session.execute(
-        select(Conversation).order_by(Conversation.updated_at.desc()).limit(limit)
-    )
+async def list_conversations(
+    session: AsyncSession, limit: int = 50, created_by: str | None = None
+) -> list[Conversation]:
+    stmt = select(Conversation).order_by(Conversation.updated_at.desc()).limit(limit)
+    if created_by is not None:
+        stmt = stmt.where(Conversation.created_by == created_by)
+    result = await session.execute(stmt)
     return list(result.scalars().all())
 
 

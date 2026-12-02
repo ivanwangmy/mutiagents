@@ -10,10 +10,22 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.registry import registry
+from app.api.deps import get_current_session, get_optional_session
+from app.core.config import settings
 from app.db.session import SessionLocal, get_session
 from app.events import TERMINAL_EVENT_TYPES, TERMINAL_TASK_STATUSES, event_broker
 from app.memory.experience import experience_manager
-from app.models import Conversation, Message, TaskEvent, TaskExecution, UserFeedback
+from app.models import (
+    Conversation,
+    Course,
+    CourseMember,
+    Message,
+    TaskEvent,
+    TaskExecution,
+    UserFeedback,
+)
+from app.security.roles import STUDENT, TEACHER
+from app.security.sessions import AuthenticatedSession, resolve_session
 from app.schemas.conversation import (
     ConversationCreate,
     ConversationSummary,
@@ -23,6 +35,7 @@ from app.schemas.conversation import (
     SendMessageResponse,
 )
 from app.services import conversation_service, task_service
+from app.services import learning_service
 
 router = APIRouter(prefix="/conversations", tags=["conversations"])
 
@@ -50,9 +63,13 @@ async def _summary(session: AsyncSession, conversation: Conversation) -> Convers
         title=conversation.title,
         selected_agent_ids=conversation.selected_agent_ids,
         status=conversation.status,
+        course_id=conversation.course_id,
         created_at=conversation.created_at,
         updated_at=conversation.updated_at,
         last_message=(preview[:80] if preview else None),
+        topic=conversation.topic,
+        purpose=conversation.purpose,
+        classroom_session_id=conversation.classroom_session_id,
     )
 
 
@@ -70,14 +87,70 @@ def _task_event_sse(row: TaskEvent) -> str:
     return f"id: {row.id}\nevent: {row.event_type}\ndata: {body}\n\n"
 
 
+async def _validate_course_access(
+    session: AsyncSession,
+    course_id: str,
+    optional_session: AuthenticatedSession | None,
+) -> Course:
+    """课程问答的归属校验：教师须为课程负责人，学生须在课，管理员不参与。"""
+    if optional_session is None:
+        raise HTTPException(status_code=400, detail="课程问答需要登录后使用")
+    user = optional_session.user
+    course = await session.get(Course, course_id)
+    if course is None or course.deleted_at is not None:
+        raise HTTPException(status_code=404, detail="课程不存在")
+    if user.role == TEACHER:
+        if course.teacher_id != user.id:
+            raise HTTPException(status_code=403, detail="只能对自己负责的课程发起课程问答")
+        return course
+    if user.role == STUDENT:
+        member = (
+            await session.execute(
+                select(CourseMember.id).where(
+                    CourseMember.course_id == course.id,
+                    CourseMember.user_id == user.id,
+                    CourseMember.left_at.is_(None),
+                )
+            )
+        ).scalar_one_or_none()
+        if member is None:
+            raise HTTPException(status_code=403, detail="你不在该课程中，无法发起课程问答")
+        return course
+    raise HTTPException(status_code=403, detail="管理员不能发起课程问答")
+
+
+def _guard_design_conversation(
+    conversation: Conversation,
+    optional_session: AuthenticatedSession | None,
+) -> None:
+    """课程设计讨论只对创建教师本人可见；其他对话保持原有行为。"""
+    if conversation.purpose != "design":
+        return
+    if optional_session is None or conversation.created_by != optional_session.user.id:
+        raise HTTPException(
+            status_code=403, detail="课程设计讨论仅创建者本人可访问"
+        )
+
+
 @router.post("", response_model=ConversationSummary, status_code=201)
 async def create_conversation(
-    payload: ConversationCreate, session: AsyncSession = Depends(get_session)
+    payload: ConversationCreate,
+    session: AsyncSession = Depends(get_session),
+    optional_session: AuthenticatedSession | None = Depends(get_optional_session),
 ) -> ConversationSummary:
+    if payload.course_id:
+        await _validate_course_access(session, payload.course_id, optional_session)
     try:
         conversation = await conversation_service.create_conversation(session, payload)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    # 记录创建者，供 Mia 等 Agent 按当前用户权限检索专业知识；未登录时保持空。
+    if optional_session is not None:
+        conversation.created_by = optional_session.user.id
+        await session.commit()
+        # commit 会使 ORM 对象属性过期；_summary 随后会同步序列化（model_validate），
+        # 必须先刷新以避免在非 greenlet 上下文中触发懒加载（MissingGreenlet）。
+        await session.refresh(conversation)
     await event_broker.emit(
         "conversation_started",
         conversation_id=conversation.id,
@@ -90,18 +163,34 @@ async def create_conversation(
 
 
 @router.get("", response_model=list[ConversationSummary])
-async def list_conversations(session: AsyncSession = Depends(get_session)) -> list[ConversationSummary]:
-    conversations = await conversation_service.list_conversations(session)
-    return [await _summary(session, c) for c in conversations]
+async def list_conversations(
+    mine: bool = False,
+    session: AsyncSession = Depends(get_session),
+    optional_session: AuthenticatedSession | None = Depends(get_optional_session),
+) -> list[ConversationSummary]:
+    user_id = optional_session.user.id if optional_session else None
+    conversations = await conversation_service.list_conversations(
+        session, created_by=user_id if mine else None
+    )
+    visible = [
+        conversation
+        for conversation in conversations
+        if conversation.purpose != "design"
+        or (user_id is not None and conversation.created_by == user_id)
+    ]
+    return [await _summary(session, c) for c in visible]
 
 
 @router.get("/{conversation_id}")
 async def get_conversation(
-    conversation_id: str, session: AsyncSession = Depends(get_session)
+    conversation_id: str,
+    session: AsyncSession = Depends(get_session),
+    optional_session: AuthenticatedSession | None = Depends(get_optional_session),
 ) -> dict:
     conversation = await conversation_service.get_conversation(session, conversation_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
+    _guard_design_conversation(conversation, optional_session)
     messages = await conversation_service.list_messages(session, conversation_id)
     active = await session.execute(
         select(TaskExecution.id)
@@ -139,6 +228,7 @@ async def conversation_events(
     task_id: str | None = None,
     last_event_id: int | None = None,
     session: AsyncSession = Depends(get_session),
+    ctx: AuthenticatedSession = Depends(get_current_session),
 ) -> StreamingResponse:
     """SSE 实时事件流。
 
@@ -150,6 +240,7 @@ async def conversation_events(
     conversation = await conversation_service.get_conversation(session, conversation_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
+    _guard_design_conversation(conversation, ctx)
 
     if task_id is not None:
         task = await session.get(TaskExecution, task_id)
@@ -203,6 +294,14 @@ async def conversation_events(
                 except asyncio.TimeoutError:
                     if await request.is_disconnected():
                         return
+                    # 长连接期间复核会话：会话被撤销/过期后立即关闭
+                    raw_token = request.cookies.get(settings.session_cookie_name)
+                    async with SessionLocal() as check_db:
+                        alive = await resolve_session(
+                            check_db, raw_token, renew=False
+                        )
+                    if alive is None:
+                        return
                     yield ": keep-alive\n\n"
                     continue
                 if task_id is not None and record.task_id != task_id:
@@ -232,7 +331,12 @@ async def update_conversation(
     conversation_id: str,
     payload: ConversationUpdate,
     session: AsyncSession = Depends(get_session),
+    optional_session: AuthenticatedSession | None = Depends(get_optional_session),
 ) -> ConversationSummary:
+    existing = await conversation_service.get_conversation(session, conversation_id)
+    if existing is None:
+        raise HTTPException(status_code=404, detail="对话不存在")
+    _guard_design_conversation(existing, optional_session)
     try:
         conversation = await conversation_service.update_conversation(
             session, conversation_id, payload
@@ -246,8 +350,14 @@ async def update_conversation(
 
 @router.delete("/{conversation_id}", status_code=204)
 async def delete_conversation(
-    conversation_id: str, session: AsyncSession = Depends(get_session)
+    conversation_id: str,
+    session: AsyncSession = Depends(get_session),
+    optional_session: AuthenticatedSession | None = Depends(get_optional_session),
 ) -> None:
+    existing = await conversation_service.get_conversation(session, conversation_id)
+    if existing is None:
+        raise HTTPException(status_code=404, detail="对话不存在")
+    _guard_design_conversation(existing, optional_session)
     deleted = await conversation_service.delete_conversation(session, conversation_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="对话不存在")
@@ -255,11 +365,14 @@ async def delete_conversation(
 
 @router.get("/{conversation_id}/messages", response_model=list[MessageOut])
 async def list_messages(
-    conversation_id: str, session: AsyncSession = Depends(get_session)
+    conversation_id: str,
+    session: AsyncSession = Depends(get_session),
+    optional_session: AuthenticatedSession | None = Depends(get_optional_session),
 ) -> list[MessageOut]:
     conversation = await conversation_service.get_conversation(session, conversation_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
+    _guard_design_conversation(conversation, optional_session)
     messages = await conversation_service.list_messages(session, conversation_id)
     return [conversation_service.to_message_out(message) for message in messages]
 
@@ -269,18 +382,32 @@ async def send_message(
     conversation_id: str,
     payload: SendMessageRequest,
     session: AsyncSession = Depends(get_session),
+    optional_session: AuthenticatedSession | None = Depends(get_optional_session),
 ) -> SendMessageResponse:
     conversation = await conversation_service.get_conversation(session, conversation_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
+    _guard_design_conversation(conversation, optional_session)
     try:
         task, user_message = await task_service.create_task_and_message(
-            conversation, payload.content.strip()
+            conversation,
+            payload.content.strip(),
+            context_user_id=optional_session.user.id if optional_session else None,
         )
     except (ValueError, task_service.TaskConflictError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     task_service.start_task(task.id)
+    if optional_session is not None and conversation.course_id:
+        event = await learning_service.record_question_event(
+            session,
+            conversation=conversation,
+            student=optional_session.user,
+            message=user_message,
+            content=payload.content.strip(),
+        )
+        if event is not None:
+            await session.commit()
     return SendMessageResponse(
         task_id=task.id,
         user_message=conversation_service.to_message_out(user_message),
@@ -293,11 +420,13 @@ async def submit_feedback(
     conversation_id: str,
     payload: FeedbackCreate,
     session: AsyncSession = Depends(get_session),
+    optional_session: AuthenticatedSession | None = Depends(get_optional_session),
 ) -> dict:
     """用户明确反馈：写入 UserFeedback 并立即走经验候选提取与验证。"""
     conversation = await conversation_service.get_conversation(session, conversation_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
+    _guard_design_conversation(conversation, optional_session)
 
     agent_id = payload.agent_id
     if payload.message_id:
@@ -321,6 +450,17 @@ async def submit_feedback(
     await session.commit()
     await session.refresh(feedback)
 
+    learning_event = None
+    if optional_session is not None and conversation.course_id:
+        learning_event = await learning_service.record_feedback_event(
+            session,
+            conversation=conversation,
+            student=optional_session.user,
+            feedback=feedback,
+        )
+        if learning_event is not None:
+            await session.commit()
+
     experience = await experience_manager.create_from_feedback(feedback)
     return {
         "id": feedback.id,
@@ -330,6 +470,7 @@ async def submit_feedback(
         "rating": feedback.rating,
         "comment": feedback.comment,
         "created_at": feedback.created_at.isoformat(),
+        "learning_event_id": learning_event.id if learning_event else None,
         "experience": experience,
     }
 
@@ -339,10 +480,12 @@ async def send_message_stream(
     conversation_id: str,
     payload: SendMessageRequest,
     session: AsyncSession = Depends(get_session),
+    optional_session: AuthenticatedSession | None = Depends(get_optional_session),
 ) -> StreamingResponse:
     conversation = await conversation_service.get_conversation(session, conversation_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
+    _guard_design_conversation(conversation, optional_session)
     if len(registry.validate_participants(conversation.selected_agent_ids)) != 1:
         raise HTTPException(status_code=400, detail="当前阶段仅支持单 Agent 流式对话")
     return StreamingResponse(

@@ -45,13 +45,13 @@ export function ClassroomLayout() {
       />
 
       {error && !activeConversation ? (
-        <div className="flex items-center gap-2 border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700">
+        <div className="flex items-center gap-2 border-b border-danger/20 bg-danger/10 px-4 py-2 text-xs text-danger">
           <CircleExclamationPoint className="h-3.5 w-3.5 shrink-0" />
           <span className="flex-1">{error}</span>
           <button
             type="button"
             onClick={clearError}
-            className="rounded p-0.5 hover:bg-red-100"
+            className="rounded p-0.5 hover:bg-danger/10"
             aria-label="关闭错误提示"
           >
             <X className="h-3.5 w-3.5" />
@@ -60,8 +60,8 @@ export function ClassroomLayout() {
       ) : null}
 
       {connection === 'reconnecting' ? (
-        <div className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-700">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
+        <div className="flex items-center gap-2 border-b border-warning/20 bg-warning/10 px-4 py-1.5 text-xs text-warning">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-warning" />
           实时连接中断，正在自动重连并补拉遗漏事件…
         </div>
       ) : null}
@@ -69,8 +69,8 @@ export function ClassroomLayout() {
       <div className="flex min-h-0 flex-1">
         <DiscussionPanel onNewConversation={openNewConversation} />
 
-        <aside className="hidden shrink-0 flex-col border-l border-border bg-muted/25 md:flex md:w-[276px] lg:w-[300px] xl:w-[340px]">
-          <div className="flex-1 space-y-3 overflow-y-auto scrollbar-thin p-3">
+        <aside className="hidden shrink-0 flex-col border-l border-border bg-sidebar/70 md:flex md:w-[290px] lg:w-[308px] xl:w-[340px]">
+          <div className="flex-1 space-y-3 overflow-y-auto p-3 scrollbar-thin">
             <AgentStatusPanel />
             <AgentSelector />
           </div>

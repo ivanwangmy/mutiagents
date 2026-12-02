@@ -140,7 +140,7 @@ export function ExperienceDialog({
             </div>
           ) : null}
 
-          {error ? <p className="mb-3 text-xs text-red-600">{error}</p> : null}
+          {error ? <p className="mb-3 text-xs text-danger">{error}</p> : null}
           {loading ? (
             <div className="flex items-center gap-2 py-8 text-xs text-muted-foreground">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

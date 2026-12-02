@@ -43,7 +43,7 @@ async def _async_run_tool(name: str, args: dict) -> ToolResult:
 def test_registry_schema_is_complete_and_audit_is_clean() -> None:
     _loaded()
     stats = skills_registry.stats()
-    assert stats["total"] == 49
+    assert stats["total"] == 57
     names: list[str] = []
     for skill in skills_registry.for_agent("alex") + skills_registry.for_agent(
         "mia"

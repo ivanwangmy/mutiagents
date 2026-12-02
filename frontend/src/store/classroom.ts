@@ -6,6 +6,7 @@ import type {
   AgentRuntimeStatus,
   AgentSummary,
   ChatMessage,
+  CitationRejectedNotice,
   ConversationDetail,
   ConversationSummary,
   LiveToolCall,
@@ -32,8 +33,17 @@ function isActive(task: TaskState | null): boolean {
   return task?.status === 'pending' || task?.status === 'running'
 }
 
-function withStatus(
-  map: Record<string, AgentLiveStatus>,
+/** 自由讨论历史只包含普通问答会话：排除课程设计空间与实时课堂对话。 */
+function isFreeDiscussion(conversation: ConversationSummary): boolean {
+  return conversation.purpose !== 'design' && !conversation.classroom_session_id
+}
+
+async function listMyDiscussions(): Promise<ConversationSummary[]> {
+  const conversations = await api.listConversations({ mine: true })
+  return conversations.filter(isFreeDiscussion)
+}
+
+function withStatus(  map: Record<string, AgentLiveStatus>,
   agentId: string,
   status: AgentRuntimeStatus,
   detail?: string,
@@ -65,6 +75,13 @@ function upsertTool(
   return next
 }
 
+export interface SlideContext {
+  currentSlideIndex: number
+  contextScope: 'classroom' | 'student'
+  navigationMode: 'synchronized' | 'independent'
+  pageContextVersion: string
+}
+
 export interface ClassroomState {
   agents: AgentSummary[]
   conversations: ConversationSummary[]
@@ -83,17 +100,29 @@ export interface ClassroomState {
   messagesLoading: boolean
   submitting: boolean
   error: string | null
+  citationNotice: CitationRejectedNotice | null
+  /** 后端最近一次实际注入课件页时下发的快照摘要；未绑定课件时为 null。 */
+  slideContext: SlideContext | null
 
   bootstrap: () => Promise<void>
+  loadAgents: () => Promise<void>
   refreshConversations: () => Promise<void>
   openConversation: (conversationId: string) => Promise<void>
-  startConversation: (selectedAgentIds: string[], title?: string) => Promise<void>
+  closeConversation: () => void
+  startConversation: (
+    selectedAgentIds: string[],
+    title?: string,
+    courseId?: string,
+    topic?: string,
+  ) => Promise<void>
   removeConversation: (conversationId: string) => Promise<void>
   toggleAgent: (agentId: string) => Promise<void>
+  setParticipatingAgents: (agentIds: string[]) => Promise<void>
   sendMessage: (content: string) => Promise<void>
   stopGeneration: () => Promise<void>
   resumeGeneration: () => Promise<void>
   clearError: () => void
+  clearCitationNotice: () => void
 }
 
 export const useClassroomStore = create<ClassroomState>()((set, get) => {
@@ -110,6 +139,7 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
       activeConversation: detail.conversation,
       messages: detail.messages,
       selectedAgentIds: detail.conversation.selected_agent_ids,
+      slideContext: null,
     })
   }
 
@@ -178,10 +208,35 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
     const payload = event.payload ?? {}
     switch (event.event_type) {
       case 'task_started': {
+        const raw = payload.classroom_context
+        const bound =
+          raw && typeof raw === 'object'
+            ? (raw as Record<string, unknown>)
+            : null
+        const slideIndex =
+          bound && typeof bound.current_slide_index === 'number'
+            ? bound.current_slide_index
+            : null
         set((state) => ({
           connection: 'live',
           streaming: true,
           activeTaskId: event.task_id ?? state.activeTaskId,
+          slideContext:
+            bound && slideIndex !== null
+              ? {
+                  currentSlideIndex: slideIndex,
+                  contextScope:
+                    bound.context_scope === 'student' ? 'student' : 'classroom',
+                  navigationMode:
+                    bound.navigation_mode === 'independent'
+                      ? 'independent'
+                      : 'synchronized',
+                  pageContextVersion:
+                    typeof bound.page_context_version === 'string'
+                      ? bound.page_context_version
+                      : '',
+                }
+              : null,
         }))
         return
       }
@@ -436,6 +491,24 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
         void get().refreshConversations()
         return
       }
+      case 'citation_rejected': {
+        const attempted = Array.isArray(payload.attempted_citations)
+          ? payload.attempted_citations.map((v) => String(v))
+          : []
+        const invalid = Array.isArray(payload.invalid_citations)
+          ? payload.invalid_citations.map((v) => String(v))
+          : []
+        set({
+          connection: 'live',
+          citationNotice: {
+            agent_id: event.agent_id ?? '',
+            attempted,
+            invalid,
+            reason: typeof payload.reason === 'string' ? payload.reason : 'citation_rejected',
+          },
+        })
+        return
+      }
       default:
         break
     }
@@ -514,8 +587,11 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
     messagesLoading: false,
     submitting: false,
     error: null,
+    citationNotice: null,
+    slideContext: null,
 
     clearError: () => set({ error: null }),
+    clearCitationNotice: () => set({ citationNotice: null }),
 
     bootstrap: () => {
       if (bootstrapPromise) return bootstrapPromise
@@ -524,7 +600,7 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
         try {
           const [agents, conversations] = await Promise.all([
             api.listAgents(),
-            api.listConversations(),
+            listMyDiscussions(),
           ])
           set({ agents, conversations })
           if (!get().activeConversation && conversations.length > 0) {
@@ -541,9 +617,18 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
       return bootstrapPromise
     },
 
+    loadAgents: async () => {
+      if (get().agents.length > 0) return
+      try {
+        set({ agents: await api.listAgents() })
+      } catch (error) {
+        set({ error: messageOf(error) })
+      }
+    },
+
     refreshConversations: async () => {
       try {
-        const conversations = await api.listConversations()
+        const conversations = await listMyDiscussions()
         set((state) => {
           const active =
             conversations.find((item) => item.id === state.activeConversation?.id) ??
@@ -551,8 +636,26 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
           return { conversations, activeConversation: active }
         })
       } catch {
-        // 列表刷新失败不覆盖当前课堂
+        // 列表刷新失败不覆盖当前讨论
       }
+    },
+
+    closeConversation: () => {
+      closeStream()
+      set({
+        activeConversation: null,
+        messages: [],
+        selectedAgentIds: [],
+        task: null,
+        usage: null,
+        toolCalls: [],
+        agentStatuses: {},
+        liveToolCalls: [],
+        connection: 'idle',
+        streaming: false,
+        activeTaskId: null,
+        submitting: false,
+      })
     },
 
     openConversation: async (conversationId) => {
@@ -585,12 +688,14 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
       }
     },
 
-    startConversation: async (selectedAgentIds, title) => {
+    startConversation: async (selectedAgentIds, title, courseId, topic) => {
       set({ submitting: true, error: null })
       try {
         const conversation = await api.createConversation({
           title: title?.trim() || undefined,
           selected_agent_ids: selectedAgentIds,
+          course_id: courseId,
+          topic,
         })
         closeStream()
         set((state) => ({
@@ -657,6 +762,41 @@ export const useClassroomStore = create<ClassroomState>()((set, get) => {
       const ordered = get()
         .agents.filter((agent) => next.includes(agent.id))
         .map((agent) => agent.id)
+      set({ selectedAgentIds: ordered, error: null })
+      try {
+        const updated = await api.updateConversation(conversation.id, {
+          selected_agent_ids: ordered,
+        })
+        set((state) => ({
+          activeConversation: updated,
+          selectedAgentIds: updated.selected_agent_ids,
+          conversations: state.conversations.map((item) =>
+            item.id === updated.id ? { ...item, ...updated } : item,
+          ),
+        }))
+      } catch (error) {
+        set({ selectedAgentIds: current, error: messageOf(error) })
+      }
+    },
+
+    setParticipatingAgents: async (agentIds) => {
+      const conversation = get().activeConversation
+      if (!conversation) return
+      if (get().submitting || isActive(get().task) || get().streaming) return
+      const ordered = get()
+        .agents.filter((agent) => agentIds.includes(agent.id))
+        .map((agent) => agent.id)
+      if (ordered.length === 0) {
+        set({ error: '至少需要选择一个 Agent' })
+        return
+      }
+      const current = get().selectedAgentIds
+      if (
+        ordered.length === current.length &&
+        ordered.every((id) => current.includes(id))
+      ) {
+        return
+      }
       set({ selectedAgentIds: ordered, error: null })
       try {
         const updated = await api.updateConversation(conversation.id, {

@@ -7,6 +7,7 @@ from typing import Any
 
 from jsonschema import SchemaError, ValidationError, validate
 
+from app.core.agent_context import AgentToolRuntime, agent_tool_runtime
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.db.session import SessionLocal
@@ -136,9 +137,19 @@ class ToolExecutor:
             result: ToolResult | None = None
             for attempt in range(attempts):
                 try:
-                    value = await asyncio.wait_for(
-                        tool.handler(arguments), timeout=tool.timeout_seconds
+                    runtime_token = agent_tool_runtime.set(
+                        AgentToolRuntime(
+                            conversation_id=conversation_id,
+                            task_id=task_id,
+                            agent_id=context.agent_id,
+                        )
                     )
+                    try:
+                        value = await asyncio.wait_for(
+                            tool.handler(arguments), timeout=tool.timeout_seconds
+                        )
+                    finally:
+                        agent_tool_runtime.reset(runtime_token)
                     # handler 可以直接返回 ToolResult 表达结构化失败（如沙箱运行错误），
                     # 避免把「执行失败但拿到了 stdout/stderr」伪装成成功。
                     if isinstance(value, ToolResult):

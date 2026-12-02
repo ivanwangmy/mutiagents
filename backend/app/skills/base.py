@@ -25,6 +25,9 @@ class SkillExecution:
     quality_rules: list[dict[str, Any]] = field(default_factory=list)
     error_handling: str = ""
     limitations: list[str] = field(default_factory=list)
+    # 真实执行得到的数据（如专业知识检索结果）。仅当 Skill 确实执行了真实处理时填充，
+    # 纯方法论 Skill 保持 None，避免把提示词话术伪装成数据。
+    data: dict[str, Any] | None = None
 
     def to_payload(self) -> dict[str, Any]:
         return {
@@ -42,6 +45,7 @@ class SkillExecution:
             "quality_rules": self.quality_rules,
             "error_handling": self.error_handling,
             "limitations": self.limitations,
+            "data": self.data,
         }
 
 

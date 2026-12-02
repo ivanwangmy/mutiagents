@@ -32,9 +32,14 @@ export interface ConversationSummary {
   title: string
   selected_agent_ids: string[]
   status: string
+  course_id?: string | null
   created_at: string
   updated_at: string
   last_message: string | null
+  /** 自由讨论主题；课堂对话或旧会话可为空 */
+  topic?: string | null
+  purpose?: string
+  classroom_session_id?: string | null
 }
 
 export interface ConversationAgentBrief {
@@ -117,6 +122,7 @@ export const STREAM_EVENT_TYPES = [
   'task_completed',
   'task_failed',
   'task_stopped',
+  'citation_rejected',
 ] as const
 
 export type ExperienceStatus = 'candidate' | 'validated' | 'rejected'
@@ -228,4 +234,40 @@ export interface ToolCallRecord {
   error: string | null
   duration_ms: number | null
   created_at: string
+}
+
+export interface ClassroomParticipantOut {
+  user_id: string
+  name: string
+  role: string
+  joined_at: string | null
+  last_seen_at: string | null
+  left_at: string | null
+}
+
+export interface ClassroomSessionOut {
+  id: string
+  course_id: string
+  presentation_id: string
+  title: string
+  invite_code: string
+  status: string
+  navigation_mode: 'synchronized' | 'independent'
+  current_slide_index: number
+  my_slide_index: number | null
+  slide_count: number
+  presentation_title: string
+  started_at: string | null
+  ended_at: string | null
+  participants: ClassroomParticipantOut[]
+  conversation_id: string | null
+  /** 课堂绑定的 Agent 组合，由教师创建课堂时确定，学生只读。 */
+  agent_ids: string[]
+}
+
+export interface CitationRejectedNotice {
+  agent_id: string
+  attempted: string[]
+  invalid: string[]
+  reason: string
 }

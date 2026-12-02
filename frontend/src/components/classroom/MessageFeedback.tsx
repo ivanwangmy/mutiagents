@@ -45,7 +45,7 @@ export function MessageFeedback({ message }: { message: ChatMessage }) {
           ? '，已作为待验证经验记录'
           : ''
     return (
-      <p className="mt-2 text-[11px] text-emerald-700">
+      <p className="mt-2 text-[11px] text-success">
         已记录{sent.rating > 0 ? '肯定' : '改进'}反馈{statusLabel}
       </p>
     )
@@ -59,7 +59,7 @@ export function MessageFeedback({ message }: { message: ChatMessage }) {
           type="button"
           disabled={pending}
           onClick={() => void submit(1, '')}
-          className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-50"
+          className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-success/10 hover:text-success disabled:opacity-50"
           title="有帮助"
         >
           <ThumbsUp className="h-3.5 w-3.5" />
@@ -71,8 +71,8 @@ export function MessageFeedback({ message }: { message: ChatMessage }) {
           className={cn(
             'rounded-md p-1 transition-colors disabled:opacity-50',
             showComment
-              ? 'bg-red-50 text-red-600'
-              : 'text-muted-foreground hover:bg-red-50 hover:text-red-600',
+              ? 'bg-danger/10 text-danger'
+              : 'text-muted-foreground hover:bg-danger/10 hover:text-danger',
           )}
           title="需要改进"
         >
@@ -103,7 +103,7 @@ export function MessageFeedback({ message }: { message: ChatMessage }) {
         </div>
       ) : null}
 
-      {error ? <p className="mt-1 text-[11px] text-red-600">{error}</p> : null}
+      {error ? <p className="mt-1 text-[11px] text-danger">{error}</p> : null}
     </div>
   )
 }

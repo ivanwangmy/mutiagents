@@ -1,9 +1,38 @@
 from fastapi import APIRouter
 
-from app.api.routes import agents, conversations, experiences, memories, system, tasks, tools
+from app.api.routes import (
+    admin,
+    admin_curriculum,
+    agents,
+    auth,
+    classroom,
+    conversations,
+    courses,
+    experiences,
+    knowledge,
+    learning,
+    memories,
+    presentations,
+    system,
+    tasks,
+    teacher,
+    tools,
+)
 
 api_router = APIRouter(prefix="/api")
 api_router.include_router(system.router)
+api_router.include_router(auth.router)
+api_router.include_router(admin.router)
+api_router.include_router(admin_curriculum.router)
+api_router.include_router(knowledge.admin_router)
+api_router.include_router(knowledge.router)
+api_router.include_router(courses.router)
+api_router.include_router(courses.curriculum_router)
+api_router.include_router(teacher.router)
+api_router.include_router(presentations.router)
+api_router.include_router(classroom.router)
+api_router.include_router(learning.router)
+api_router.include_router(learning.admin_router)
 api_router.include_router(agents.router)
 api_router.include_router(memories.router)
 api_router.include_router(experiences.router)

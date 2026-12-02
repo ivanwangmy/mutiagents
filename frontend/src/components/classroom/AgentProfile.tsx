@@ -29,7 +29,7 @@ export function AgentProfile({
             <AgentAvatar agent={agent} size="xl" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <DialogTitle className="text-lg">{agent.name}</DialogTitle>
+                <DialogTitle>{agent.name}</DialogTitle>
                 <Badge
                   style={{
                     backgroundColor: hexAlpha(agent.theme_color, 0.12),

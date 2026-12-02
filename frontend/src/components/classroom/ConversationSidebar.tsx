@@ -96,7 +96,7 @@ export function ConversationSidebar({
                             void removeConversation(conversation.id)
                           }
                         }}
-                        className="mt-0.5 shrink-0 rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                        className="mt-0.5 shrink-0 rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-danger/10 hover:text-danger group-hover:opacity-100"
                       >
                         <Trash className="h-3.5 w-3.5" />
                       </button>

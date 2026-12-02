@@ -21,6 +21,34 @@ class Conversation(Base, TimestampMixin):
     title: Mapped[str] = mapped_column(String(200), default="新课堂")
     selected_agent_ids: Mapped[list[str]] = mapped_column(JSON, default=list)
     status: Mapped[str] = mapped_column(String(16), default="active")
+    # 创建者（当前登录用户），供 Mia 等 Agent 按用户权限检索专业知识。
+    # 可为空：历史会话与未登录创建的会话保持兼容。
+    created_by: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    # 课程问答关联的课程。为空表示通用课堂对话，不采集学习事件。
+    course_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("courses.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    # 实时课堂会话关联。为空表示非课堂对话。
+    classroom_session_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("classroom_sessions.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    # 对话用途：chat = 通用/课程问答；design = 教师课程设计讨论空间（仅创建者可见）。
+    purpose: Mapped[str] = mapped_column(
+        String(24), default="chat", nullable=False, index=True
+    )
+    # 自由讨论主题（如「个人学情分析」「课程知识讨论」）；课堂对话与旧会话可为空。
+    topic: Mapped[str | None] = mapped_column(String(40), nullable=True)
 
 
 class ConversationParticipant(Base):
