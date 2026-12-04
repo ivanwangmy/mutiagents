@@ -78,6 +78,13 @@ class Settings(BaseSettings):
     experience_extraction_max_per_agent: int = 2
     experience_retrieval_limit: int = 3
     experience_retrieval_min_score: float = 0.4
+    # 教学经验升级为 active 前，至少需要多少个不同用例通过验证
+    teaching_experience_min_validations: int = 2
+
+    # 学生个体记忆：按学校/课程/学生隔离，只在课堂对话中注入当前学生本人记忆
+    student_memory_enabled: bool = True
+    student_memory_retrieval_limit: int = 3
+    student_memory_retrieval_min_score: float = 0.35
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 

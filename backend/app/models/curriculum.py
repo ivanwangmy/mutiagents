@@ -8,6 +8,7 @@ from typing import Any
 from sqlalchemy import (
     JSON,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Numeric,
@@ -126,6 +127,17 @@ class CurriculumPrerequisite(Base):
     )
     source: Mapped[str] = mapped_column(String(16), default="parsed", nullable=False)
     note: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # 先修关系审核：解析结果默认 candidate，培养方案发布时统一转为 approved；
+    # 未审核关系不得作为确定事实进入 Agent 上下文。
+    status: Mapped[str] = mapped_column(String(16), default="candidate", nullable=False)
+    confidence: Mapped[float | None] = mapped_column(nullable=True)
+    evidence: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reviewed_by: Mapped[str | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    reviewed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=datetime.utcnow
     )

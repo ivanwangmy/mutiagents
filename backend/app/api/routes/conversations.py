@@ -40,7 +40,17 @@ from app.services import learning_service
 router = APIRouter(prefix="/conversations", tags=["conversations"])
 
 # 仅内部审计使用、不向前端推送的事件类型（可能含内部决策原因，避免暴露思维链）
-HIDDEN_EVENT_TYPES = frozenset({"agent.decision", "message.published", "task.finished"})
+HIDDEN_EVENT_TYPES = frozenset(
+    {
+        "agent.decision",
+        "message.published",
+        "task.finished",
+        "teaching_plan_ready",
+        "agent_skipped",
+        "quality_check_completed",
+        "synthesis_failed",
+    }
+)
 
 
 class FeedbackCreate(BaseModel):

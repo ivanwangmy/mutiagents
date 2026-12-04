@@ -16,6 +16,7 @@ from app.api.routes import (
     system,
     tasks,
     teacher,
+    teaching,
     tools,
 )
 
@@ -29,6 +30,7 @@ api_router.include_router(knowledge.router)
 api_router.include_router(courses.router)
 api_router.include_router(courses.curriculum_router)
 api_router.include_router(teacher.router)
+api_router.include_router(teaching.router)
 api_router.include_router(presentations.router)
 api_router.include_router(classroom.router)
 api_router.include_router(learning.router)

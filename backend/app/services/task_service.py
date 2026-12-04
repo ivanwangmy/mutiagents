@@ -16,8 +16,10 @@ from app.db.session import SessionLocal
 from app.events import event_broker
 from app.memory.experience import experience_manager
 from app.memory.manager import memory_manager
+from app.memory.student import student_memory_manager
 from app.model.base import ModelError
-from app.models import Conversation, Message, TaskExecution
+from app.models import Conversation, Message, TaskExecution, User
+from app.security.roles import STUDENT
 from app.services import conversation_service
 from app.services.classroom_context import (
     ClassroomContext,
@@ -29,6 +31,8 @@ from app.services.design_context import (
     build_course_design_context,
     render_design_context_block,
 )
+from app.services.teaching_context import TeachingContext, build_teaching_context
+from app.services.teaching_planner import PlanningInput, safe_plan_teaching
 from app.utils.tokens import estimate_tokens
 
 logger = get_logger(__name__)
@@ -115,7 +119,17 @@ async def _load_task(session, task_id: str) -> TaskExecution | None:
 
 async def run_task(task_id: str, resume: bool = False) -> None:
     multi: (
-        tuple[str, list[str], str, bool, str | None, set[int] | None] | None
+        tuple[
+            str,
+            list[str],
+            str,
+            bool,
+            str | None,
+            set[int] | None,
+            dict | None,
+            dict | None,
+        ]
+        | None
     ) = None
     async with SessionLocal() as session:
         task = await _load_task(session, task_id)
@@ -169,6 +183,88 @@ async def run_task(task_id: str, resume: bool = False) -> None:
             if design_ctx is not None:
                 ctx_block = render_design_context_block(design_ctx)
 
+        # 教学上下文：课程/培养方案/知识点/证据快照，持久化供恢复与审计。
+        # 装配失败不阻塞回答，但会记录真实异常。
+        teaching_ctx: TeachingContext | None = None
+        if resume and task.teaching_context:
+            teaching_ctx = TeachingContext.from_dict(task.teaching_context)
+        elif conversation.course_id:
+            from app.models import User
+
+            user_id = task.context_user_id or getattr(conversation, "created_by", None)
+            user = await session.get(User, user_id) if user_id else None
+            if user is not None:
+                try:
+                    teaching_ctx = await build_teaching_context(
+                        session,
+                        user=user,
+                        conversation=conversation,
+                        question=question,
+                        classroom_ctx=classroom_ctx,
+                        subject_student_id=task.context_user_id,
+                        task_id=task.id,
+                    )
+                    task.teaching_context = teaching_ctx.to_dict()
+                    await session.commit()
+                except Exception:  # pragma: no cover - 防御性记录
+                    logger.exception(
+                        "教学上下文装配失败 task=%s conversation=%s",
+                        task.id,
+                        task.conversation_id,
+                    )
+
+        # 教学计划：规则决策，持久化后供调度与审计复用；恢复任务直接复用快照。
+        plan_payload: dict | None = None
+        if resume and task.teaching_plan:
+            plan_payload = dict(task.teaching_plan)
+        else:
+            scene = (
+                "classroom"
+                if conversation.classroom_session_id
+                else "design" if conversation.purpose == "design" else "discussion"
+            )
+            plan = safe_plan_teaching(
+                PlanningInput(
+                    question=question,
+                    participants=participants,
+                    preference=teaching_ctx.preference if teaching_ctx else {},
+                    knowledge_points=teaching_ctx.knowledge_points if teaching_ctx else [],
+                    evidence_summary=teaching_ctx.evidence_summary if teaching_ctx else {},
+                    profile=teaching_ctx.profile if teaching_ctx else None,
+                    prerequisites=teaching_ctx.prerequisites if teaching_ctx else [],
+                    candidate_prerequisites=(
+                        teaching_ctx.candidate_relations if teaching_ctx else []
+                    ),
+                    enrolled_course_ids=(
+                        teaching_ctx.enrolled_course_ids if teaching_ctx else None
+                    ),
+                    course_names=(
+                        [teaching_ctx.course["name"]]
+                        if teaching_ctx and teaching_ctx.course
+                        else []
+                    ),
+                    scene=scene,
+                    ppt=teaching_ctx.ppt if teaching_ctx else None,
+                )
+            )
+            plan_payload = plan.to_dict()
+            task.teaching_plan = plan_payload
+            await session.commit()
+            await event_broker.emit(
+                "teaching_plan_ready",
+                conversation_id=task.conversation_id,
+                task_id=task.id,
+                payload={
+                    "plan_id": plan.plan_id,
+                    "problem_type": plan.problem_type,
+                    "depth": plan.depth,
+                    "strategies": list(plan.strategies),
+                    "agents": [item["agent_id"] for item in plan.agents],
+                    "fallback": plan.fallback,
+                    "scheduler_fallback": plan.scheduler_fallback,
+                },
+            )
+
         await event_broker.emit(
             "task_started",
             conversation_id=task.conversation_id,
@@ -199,6 +295,8 @@ async def run_task(task_id: str, resume: bool = False) -> None:
                 resume,
                 ctx_block,
                 ctx_pages,
+                plan_payload,
+                teaching_ctx.to_dict() if teaching_ctx is not None else None,
             )
         else:
             agent_id = participants[0]
@@ -426,7 +524,16 @@ async def run_task(task_id: str, resume: bool = False) -> None:
                 logger.exception("任务异常：task=%s", task.id)
 
     if multi is not None:
-        conversation_id, participants, question, resume, ctx_block, ctx_pages = multi
+        (
+            conversation_id,
+            participants,
+            question,
+            resume,
+            ctx_block,
+            ctx_pages,
+            plan_payload,
+            teaching_ctx_payload,
+        ) = multi
         await _run_multi_task(
             task_id,
             conversation_id,
@@ -435,6 +542,8 @@ async def run_task(task_id: str, resume: bool = False) -> None:
             resume=resume,
             classroom_context_block=ctx_block,
             classroom_available_pages=ctx_pages,
+            teaching_plan=plan_payload,
+            teaching_context=teaching_ctx_payload,
         )
 
 
@@ -447,6 +556,8 @@ async def _run_multi_task(
     resume: bool = False,
     classroom_context_block: str | None = None,
     classroom_available_pages: set[int] | None = None,
+    teaching_plan: dict | None = None,
+    teaching_context: dict | None = None,
 ) -> None:
     """多 Agent 讨论：真实 Message Bus + LangGraph 动态调度。"""
     try:
@@ -458,6 +569,8 @@ async def _run_multi_task(
                 participants=participants,
                 classroom_context_block=classroom_context_block,
                 classroom_available_pages=classroom_available_pages,
+                teaching_plan=teaching_plan,
+                teaching_context=teaching_context,
             ).run(resume=resume),
             timeout=settings.task_max_seconds + 20,
         )
@@ -551,6 +664,29 @@ def _schedule_post_task_analysis(
             )
         except Exception as exc:  # noqa: BLE001
             logger.warning("经验提取失败：task=%s error=%s", task_id, exc)
+        try:
+            async with SessionLocal() as session:
+                conversation = await session.get(Conversation, conversation_id)
+                if (
+                    conversation is not None
+                    and conversation.created_by
+                    and conversation.course_id
+                ):
+                    user = await session.get(User, conversation.created_by)
+                    if user is not None and user.role == STUDENT:
+                        result = await student_memory_manager.sync_from_evidence(
+                            session,
+                            school_id=user.school_id,
+                            student_id=user.id,
+                            course_id=conversation.course_id,
+                        )
+                        logger.info(
+                            "学生个体记忆同步：task=%s created=%s",
+                            task_id,
+                            result.get("created"),
+                        )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("学生个体记忆同步失败：task=%s error=%s", task_id, exc)
 
     asyncio.create_task(_analyze())
 

@@ -41,6 +41,13 @@ class TaskExecution(Base):
     classroom_context: Mapped[dict[str, Any] | None] = mapped_column(
         JSON, nullable=True
     )
+    # 教学上下文与教学计划快照：任务恢复/审计复用同一份数据，不接受前端传入。
+    teaching_context: Mapped[dict[str, Any] | None] = mapped_column(
+        JSON, nullable=True
+    )
+    teaching_plan: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    # 最终质量检查报告：只记录可复核的规则结果，不含模型思维链。
+    quality_report: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
     started_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

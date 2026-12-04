@@ -86,6 +86,17 @@ async def calculate(arguments: dict[str, Any]) -> Any:
         raise ValueError("expression 不能为空")
     if len(expression) > MAX_EXPRESSION_LENGTH:
         raise ValueError("表达式过长")
+    expected_raw = arguments.get("expected")
+    if expected_raw is not None and (
+        isinstance(expected_raw, bool) or not isinstance(expected_raw, (int, float))
+    ):
+        raise ValueError("expected 必须是数字")
+    tolerance_raw = arguments.get("tolerance", 1e-9)
+    if isinstance(tolerance_raw, bool) or not isinstance(tolerance_raw, (int, float)):
+        raise ValueError("tolerance 必须是数字")
+    tolerance = float(tolerance_raw)
+    if not 0 <= tolerance <= 1:
+        raise ValueError("tolerance 必须在 0 到 1 之间")
     normalized = _PERCENT.sub(r"(\1/100)", expression)
     tree = ast.parse(normalized, mode="eval")
     value = _eval_node(tree)
@@ -93,7 +104,18 @@ async def calculate(arguments: dict[str, Any]) -> Any:
         raise ValueError("计算结果不是有限数值")
     if isinstance(value, float) and value.is_integer():
         value = int(value)
-    return {"expression": expression, "value": value}
+    result: dict[str, Any] = {"expression": expression, "value": value}
+    if expected_raw is not None:
+        difference = abs(float(value) - float(expected_raw))
+        result.update(
+            {
+                "expected": expected_raw,
+                "difference": difference,
+                "tolerance": tolerance,
+                "matched": difference <= tolerance,
+            }
+        )
+    return result
 
 
 def build_tool() -> ToolDefinition:
@@ -101,7 +123,8 @@ def build_tool() -> ToolDefinition:
         name="calculator",
         description=(
             "执行数学表达式计算：四则运算、幂、取模、百分比（如 200*15%）、"
-            "根号、指数、对数与常用三角函数。"
+            "根号、指数、对数与常用三角函数。传入 expected 时会校验计算结果是否"
+            "在容差内，用于核对公式或手算结果。"
         ),
         parameters={
             "type": "object",
@@ -112,7 +135,18 @@ def build_tool() -> ToolDefinition:
                     "description": (
                         "数学表达式，例如 (12*7+5)/3、sqrt(2)、log(8,2)、200*15%"
                     ),
-                }
+                },
+                "expected": {
+                    "type": ["number", "null"],
+                    "description": "可选：待校验的预期结果；填写后返回 matched 与 difference。",
+                },
+                "tolerance": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "default": 1e-9,
+                    "description": "校验容差，默认 1e-9。",
+                },
             },
             "required": ["expression"],
             "additionalProperties": False,

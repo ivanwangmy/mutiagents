@@ -20,11 +20,15 @@ from app.events import event_broker
 from app.memory.experience import experience_manager
 from app.memory.manager import memory_manager
 from app.memory.runtime import memory_runtime
+from app.memory.student import student_memory_manager
 from app.messaging.bus import message_bus
 from app.model.base import ModelError, ToolCallRequest
 from app.model.registry import model_registry
-from app.models import TaskEvent
+from app.models import Conversation, TaskEvent, TaskExecution, User
+from app.security.roles import STUDENT
 from app.services.citation import verify_citation
+from app.services.quality_checker import run_quality_checks
+from app.services.teaching_context import TeachingContext, render_for_agent
 from app.skills.registry import skills_registry
 from app.tools.base import ToolContext, ToolResult
 from app.tools.executor import tool_executor
@@ -101,6 +105,8 @@ class DiscussionState(TypedDict, total=False):
     sent_count: int
     spoken_counts: dict[str, int]
     finished_agents: list[str]
+    # 计划内主动 WAIT 的 Agent：不再重复调度，但不算 FINISH。
+    passed_agents: list[str]
     tool_call_counts: dict[str, int]
     tool_success_counts: dict[str, int]
     consecutive_waits: int
@@ -109,6 +115,8 @@ class DiscussionState(TypedDict, total=False):
     active_agent: str
     stop_reason: str
     started_at: float
+    quality_report: dict[str, Any]
+    finalized: bool
 
 
 @dataclass(slots=True)
@@ -122,6 +130,7 @@ class DiscussionResult:
     actions: list[dict[str, Any]] = field(default_factory=list)
     open_disputes: int = 0
     resolved_disputes: int = 0
+    quality_report: dict[str, Any] = field(default_factory=dict)
 
 
 def _extract_json(text: str) -> dict[str, Any] | None:
@@ -256,6 +265,8 @@ class DiscussionRunner:
         participants: list[str],
         classroom_context_block: str | None = None,
         classroom_available_pages: set[int] | None = None,
+        teaching_plan: dict[str, Any] | None = None,
+        teaching_context: dict[str, Any] | None = None,
     ) -> None:
         self.conversation_id = conversation_id
         self.task_id = task_id
@@ -277,6 +288,76 @@ class DiscussionRunner:
             agent_id: tool_permission_manager.max_calls_for(registry.get(agent_id))
             for agent_id in self.participants
         }
+        # 教学计划：只读取后端持久化的快照，不接受前端传入。
+        self.teaching_plan = teaching_plan or {}
+        self.teaching_context = teaching_context or {}
+        self.plan_warnings: list[str] = []
+        self._plan_sequence = self._resolve_plan_sequence()
+        self._student_memories: list[dict[str, Any]] = []
+        self._student_memories_loaded = False
+
+    def _resolve_plan_sequence(self) -> list[str]:
+        """计划候选序列：必须属于会话参与者；Planner 回退或空计划返回 []。"""
+        plan = self.teaching_plan
+        if not plan or plan.get("scheduler_fallback"):
+            return []
+        sequence: list[str] = []
+        invalid: list[str] = []
+        for item in plan.get("agents") or []:
+            agent_id = item.get("agent_id")
+            if agent_id not in self.participants:
+                invalid.append(str(agent_id))
+                continue
+            if agent_id not in sequence:
+                sequence.append(agent_id)
+        if invalid:
+            logger.warning("教学计划包含非参与者，已丢弃：%s", invalid)
+            self.plan_warnings.extend(f"plan_invalid_agent:{item}" for item in invalid)
+        return sequence
+
+    def _next_planned(
+        self,
+        state: DiscussionState,
+        *,
+        exclude: str | None = None,
+        preferred: str | None = None,
+    ) -> str | None:
+        """计划推进规则：未发言优先 → 尊重定向指定 → 一次定向回应 → 结束。"""
+        done = set(state.get("finished_agents") or []) | set(
+            state.get("passed_agents") or []
+        )
+        if exclude:
+            done.add(exclude)
+        spoken = state.get("spoken_counts") or {}
+        # 同一 Agent 最多两轮：一轮主讲 + 一次定向回应，避免无意义循环。
+        if (
+            preferred in self._plan_sequence
+            and preferred not in done
+            and spoken.get(preferred, 0) < 2
+        ):
+            return preferred
+        for agent_id in self._plan_sequence:
+            if agent_id not in done and spoken.get(agent_id, 0) == 0:
+                return agent_id
+        disputes = [
+            item
+            for item in state.get("open_disputes") or []
+            if item.get("challenger") in self._plan_sequence
+            and item.get("target") in self._plan_sequence
+        ]
+        if disputes:
+            target = disputes[-1].get("target")
+            if target and target not in done and spoken.get(target, 0) < 2:
+                return target
+        return None
+
+    def _next_agent(
+        self, state: DiscussionState, after: str, preferred: str | None = None
+    ) -> str | None:
+        """有教学计划时只按计划候选推进；否则沿用旧的参与度轮转。"""
+        if self._plan_sequence:
+            return self._next_planned(state, exclude=after, preferred=preferred)
+        return self.next_agent(state, after, preferred)
 
     # ---------- manager ----------
     def check_budget(self, state: DiscussionState) -> str | None:
@@ -339,6 +420,7 @@ class DiscussionRunner:
         profile: AgentProfile,
         memories: list[dict[str, Any]] | None = None,
         experiences: list[dict[str, Any]] | None = None,
+        student_memories: list[dict[str, Any]] | None = None,
     ) -> str:
         tools = tool_permission_manager.tools_for(profile)
         tool_lines = "；".join(
@@ -368,8 +450,20 @@ class DiscussionRunner:
                 "也不得据此修改其他 Agent 的配置。"
             )
         skill_block = skills_registry.render_candidates(profile, self.question)
+        student_memory_block = ""
+        if student_memories:
+            rows = "\n".join(
+                f"- （{item.get('memory_type')}）{item.get('content')}"
+                for item in student_memories
+            )
+            student_memory_block = (
+                f"\n\n## 当前学生个体记忆（仅本人，均有学习证据支持）\n{rows}\n"
+                "只用于当前学生的个性化；不得推断或引用其他学生的学情，"
+                "也不得把记忆当成新的知识事实。"
+            )
         return (
-            f"{profile.system_prompt}{skill_block}{memory_block}{experience_block}\n\n"
+            f"{profile.system_prompt}{skill_block}{memory_block}{experience_block}"
+            f"{student_memory_block}\n\n"
             + PROTOCOL.format(participants=participants, tools=tool_lines)
         )
 
@@ -409,31 +503,120 @@ class DiscussionRunner:
             )
         return "\n\n".join(blocks)
 
+    def _plan_block(self, profile: AgentProfile) -> str:
+        """教学计划摘要：所有 Agent 共享，但分工按本人渲染。"""
+        plan = self.teaching_plan
+        if not plan:
+            return ""
+        strategies = [str(item) for item in (plan.get("strategies") or [])]
+        lines = [
+            "## 教学计划（后端 Planner 生成，必须遵守）",
+            f"问题类型：{plan.get('problem_type')}；教学目标：{plan.get('teaching_goal')}；"
+            f"深度：{plan.get('depth')}",
+            f"主策略：{strategies[0] if strategies else '未指定'}；"
+            f"策略组合：{'、'.join(strategies) or '未指定'}",
+            f"本轮计划参与者：{'、'.join(self._plan_sequence) or '（未指定，按回退调度）'}",
+        ]
+        mine = next(
+            (
+                item
+                for item in plan.get("agents") or []
+                if item.get("agent_id") == profile.id
+            ),
+            None,
+        )
+        if mine:
+            focus = "、".join(mine.get("focus") or []) or "按你的能力画像"
+            lines.append(
+                f"你的分工（{mine.get('role')}）：{focus}；理由：{mine.get('reason')}"
+            )
+        pref = plan.get("preference_applied") or {}
+        if pref.get("first_round") == "hint_only":
+            lines.append("用户要求先给提示：本轮只给提示或追问，不要公布完整答案。")
+        depth = plan.get("depth")
+        if depth == "intuitive":
+            lines.append("深度要求：先给直观理解，再补充术语与来源。")
+        elif depth == "deep":
+            lines.append("深度要求：给出严格推导、成立条件与适用边界。")
+        elif depth == "transfer":
+            lines.append("深度要求：明确跨课程/跨章节的知识迁移路径与差异。")
+        return "\n".join(lines)
+
+    def _teaching_context_block(self, agent_id: str) -> str:
+        if not self.teaching_context:
+            return ""
+        try:
+            ctx = TeachingContext.from_dict(self.teaching_context)
+        except Exception:  # noqa: BLE001 - 快照损坏时降级，不阻塞讨论
+            logger.warning("教学上下文快照解析失败，已跳过注入")
+            return ""
+        return render_for_agent(ctx, agent_id)
+
     def _request_messages(
         self,
         profile: AgentProfile,
         state: DiscussionState,
         memories: list[dict[str, Any]] | None = None,
         experiences: list[dict[str, Any]] | None = None,
+        student_memories: list[dict[str, Any]] | None = None,
     ) -> tuple[list[dict[str, Any]], dict[str, str]]:
         transcript, aliases = self._transcript(state.get("messages") or [])
         spoken = (state.get("spoken_counts") or {}).get(profile.id, 0)
-        user = (
-            f"## 用户当前问题\n{self.question}\n\n"
-            f"## 公开讨论记录\n{transcript}\n\n"
-            f"{self._turn_brief(state, profile)}\n\n"
+        blocks = [f"## 用户当前问题\n{self.question}"]
+        plan_block = self._plan_block(profile)
+        if plan_block:
+            blocks.append(plan_block)
+        context_block = self._teaching_context_block(profile.id)
+        if context_block:
+            blocks.append(context_block)
+        blocks.append(f"## 公开讨论记录\n{transcript}")
+        blocks.append(self._turn_brief(state, profile))
+        blocks.append(
             f"## 你的状态\n你已经发言 {spoken} 次。"
             f"本轮请自主选择 action；记住只输出 JSON。"
         )
+        user = "\n\n".join(blocks)
         if self.classroom_context_block:
             user += "\n\n" + self.classroom_context_block
         return [
             {
                 "role": "system",
-                "content": self._system_prompt(profile, memories, experiences),
+                "content": self._system_prompt(
+                    profile, memories, experiences, student_memories
+                ),
             },
             {"role": "user", "content": user},
         ], aliases
+
+    async def _load_student_memories(self) -> list[dict[str, Any]]:
+        """只加载当前课堂创建者（学生本人）的个体记忆；教师课堂不加载。"""
+        if self._student_memories_loaded:
+            return self._student_memories
+        self._student_memories_loaded = True
+        if not settings.student_memory_enabled:
+            return []
+        try:
+            async with SessionLocal() as session:
+                conversation = await session.get(Conversation, self.conversation_id)
+                if (
+                    conversation is None
+                    or not conversation.created_by
+                    or not conversation.course_id
+                ):
+                    return []
+                user = await session.get(User, conversation.created_by)
+                if user is None or user.role != STUDENT:
+                    return []
+                self._student_memories = await student_memory_manager.retrieve(
+                    school_id=user.school_id,
+                    course_id=conversation.course_id,
+                    student_id=user.id,
+                    query=self.question,
+                )
+        except Exception as exc:  # noqa: BLE001 - 记忆失败不阻塞课堂
+            logger.warning("学生个体记忆加载失败：%s", exc)
+            self._student_memories = []
+        return self._student_memories
 
     # ---------- persistence ----------
     async def _record_decision(
@@ -590,8 +773,13 @@ class DiscussionRunner:
         builder = StateGraph(DiscussionState)
         builder.add_node("dispatch", self._dispatch)
         builder.add_node("agent_turn", self._agent_turn)
+        builder.add_node("finalize", self._finalize)
         builder.add_edge(START, "dispatch")
         return builder.compile(checkpointer=memory_runtime.checkpointer)
+
+    def _plan_end_node(self) -> str:
+        """有计划时先进入 finalize（质量检查 + 必要整合），否则保持旧行为。"""
+        return "finalize" if self._plan_sequence else END
 
     async def _dispatch(self, state: DiscussionState) -> Command:
         reason = self.check_budget(state)
@@ -599,6 +787,21 @@ class DiscussionRunner:
             return Command(goto=END, update={"stop_reason": reason})
         if not self.participants:
             return Command(goto=END, update={"stop_reason": "no_participants"})
+        if self._plan_sequence:
+            # 计划模式：只按 plan.agents 顺序推进，未入计划者不发言。
+            nxt = self._next_planned(state)
+            if nxt is None:
+                return Command(
+                    goto="finalize",
+                    update={"started_at": state.get("started_at") or time.monotonic()},
+                )
+            return Command(
+                goto="agent_turn",
+                update={
+                    "active_agent": nxt,
+                    "started_at": state.get("started_at") or time.monotonic(),
+                },
+            )
         opening = pick_opening(self.participants, self.question)
         return Command(
             goto="agent_turn",
@@ -619,6 +822,10 @@ class DiscussionRunner:
                 "非参与者被调度：%s（当前参与者：%s）", agent_id, self.participants
             )
             return Command(goto=END, update={"stop_reason": "participant_violation"})
+        if self._plan_sequence and agent_id not in self._plan_sequence:
+            # 恢复旧检查点或计划变更：重新交给 dispatch 按计划选择，不让计划外 Agent 发言。
+            logger.warning("调度到计划外 Agent：%s（计划：%s）", agent_id, self._plan_sequence)
+            return Command(goto="dispatch", update={})
 
         profile = registry.get(agent_id)
         await self._emit_agent_started(profile)
@@ -632,8 +839,9 @@ class DiscussionRunner:
         memory_keys = [item["key"] for item in memories]
         experiences = await experience_manager.retrieve(agent_id, self.question)
         experience_ids = [item["id"] for item in experiences]
+        student_memories = await self._load_student_memories()
         messages, aliases = self._request_messages(
-            profile, state, memories, experiences
+            profile, state, memories, experiences, student_memories
         )
         max_tokens = min(profile.runtime.max_output_tokens, settings.max_output_tokens)
         context = ToolContext(
@@ -860,13 +1068,23 @@ class DiscussionRunner:
             await self._emit_status(agent_id, "waiting", "本轮不发言，等待其他参与者")
             update["consecutive_waits"] = consecutive_waits + 1
             update["spoken_counts"] = spoken
-            if consecutive_waits + 1 >= len(self.participants):
+            if self._plan_sequence:
+                update["passed_agents"] = [
+                    *(state.get("passed_agents") or []),
+                    agent_id,
+                ]
+            wait_limit = (
+                len(self._plan_sequence)
+                if self._plan_sequence
+                else len(self.participants)
+            )
+            if consecutive_waits + 1 >= wait_limit:
                 update["stop_reason"] = "no_participant_willing"
                 return Command(goto=END, update=update)
-            nxt = self.next_agent(state, agent_id, decision.get("next_speaker"))
+            nxt = self._next_agent(state, agent_id, decision.get("next_speaker"))
             if nxt is None:
                 update["stop_reason"] = "finish"
-                return Command(goto=END, update=update)
+                return Command(goto=self._plan_end_node(), update=update)
             update["active_agent"] = nxt
             return Command(goto="agent_turn", update=update)
 
@@ -897,13 +1115,10 @@ class DiscussionRunner:
                 agent_id=agent_id,
                 payload={"status": "completed"},
             )
-            if all(item in finished for item in self.participants):
-                update["stop_reason"] = "finish"
-                return Command(goto=END, update=update)
-            nxt = self.next_agent(state, agent_id, decision.get("next_speaker"))
+            nxt = self._next_agent(state, agent_id, decision.get("next_speaker"))
             if nxt is None:
                 update["stop_reason"] = "finish"
-                return Command(goto=END, update=update)
+                return Command(goto=self._plan_end_node(), update=update)
             update["active_agent"] = nxt
             return Command(goto="agent_turn", update=update)
 
@@ -918,7 +1133,7 @@ class DiscussionRunner:
             )
             if published is None:
                 # 引用被拒：不进入等待用户状态，流转给下一位 Agent
-                nxt = self.next_agent(state, agent_id, decision.get("next_speaker"))
+                nxt = self._next_agent(state, agent_id, decision.get("next_speaker"))
                 if nxt is None:
                     update["stop_reason"] = "finish"
                     return Command(goto=END, update=update)
@@ -968,12 +1183,12 @@ class DiscussionRunner:
             await self._emit_message_event(agent_id, message_type, published)
         await self._emit_status(agent_id, "waiting", "等待其他 Agent 发言")
 
-        nxt = self.next_agent(
+        nxt = self._next_agent(
             state, agent_id, decision.get("receiver") or decision.get("next_speaker")
         )
         if nxt is None:
             update["stop_reason"] = "finish"
-            return Command(goto=END, update=update)
+            return Command(goto=self._plan_end_node(), update=update)
         update["active_agent"] = nxt
         return Command(goto="agent_turn", update=update)
 
@@ -1347,7 +1562,242 @@ class DiscussionRunner:
         )
         return Command(goto=END, update=update)
 
+    async def _emit_plan_skips(self) -> None:
+        """计划外参与者本轮不发言：只发内部审计事件，不下发前端。"""
+        planned = set(self._plan_sequence)
+        plan_id = (self.teaching_plan or {}).get("plan_id")
+        for agent_id in self.participants:
+            if agent_id in planned:
+                continue
+            await event_broker.emit(
+                "agent_skipped",
+                conversation_id=self.conversation_id,
+                task_id=self.task_id,
+                agent_id=agent_id,
+                payload={"reason": "not_in_plan", "plan_id": plan_id},
+            )
+
+    async def _persist_quality_report(self, report: dict[str, Any]) -> None:
+        try:
+            async with SessionLocal() as session:
+                task = await session.get(TaskExecution, self.task_id)
+                if task is None:
+                    return
+                task.quality_report = report
+                await session.commit()
+        except Exception as exc:  # noqa: BLE001 - 审计写入失败不影响任务
+            logger.warning("质量报告写入失败：task=%s error=%s", self.task_id, exc)
+
+    async def _finalize(self, state: DiscussionState) -> Command:
+        """质量检查 + 必要时的最终答案整合；失败不伪造结论。"""
+        if state.get("finalized"):
+            return Command(
+                goto=END, update={"stop_reason": state.get("stop_reason") or "finish"}
+            )
+        update: dict[str, Any] = {
+            "finalized": True,
+            "stop_reason": state.get("stop_reason") or "finish",
+        }
+        plan = self.teaching_plan
+        if not plan:
+            return Command(goto=END, update=update)
+
+        round_messages = [
+            item
+            for item in state.get("messages") or []
+            if str(item.get("task_id") or "") == self.task_id
+        ]
+        report = run_quality_checks(
+            checks=list(plan.get("quality_checks") or []),
+            plan=plan,
+            messages=round_messages,
+            available_pages=self.classroom_available_pages,
+        )
+        update["quality_report"] = report
+        await self._persist_quality_report(report)
+        await event_broker.emit(
+            "quality_check_completed",
+            conversation_id=self.conversation_id,
+            task_id=self.task_id,
+            payload={
+                "plan_id": report["plan_id"],
+                "checks": [
+                    {"check": item["check"], "status": item["status"]}
+                    for item in report["checks"]
+                ],
+                "issue_count": report["issue_count"],
+            },
+        )
+
+        speakers = [
+            item
+            for item in round_messages
+            if item.get("sender_type") == "agent" and item.get("sender_agent_id")
+        ]
+        synthesis = plan.get("synthesis") or {}
+        if synthesis.get("required") and len({item["sender_agent_id"] for item in speakers}) >= 2:
+            await self._synthesize(state, plan, speakers, update)
+        return Command(goto=END, update=update)
+
+    async def _synthesize(
+        self,
+        state: DiscussionState,
+        plan: dict[str, Any],
+        speakers: list[dict[str, Any]],
+        update: dict[str, Any],
+    ) -> None:
+        synthesis = plan.get("synthesis") or {}
+        agent_id = synthesis.get("agent_id")
+        if agent_id not in self.participants:
+            agent_id = speakers[-1]["sender_agent_id"] if speakers else None
+        if agent_id not in self.participants:
+            await event_broker.emit(
+                "synthesis_failed",
+                conversation_id=self.conversation_id,
+                task_id=self.task_id,
+                payload={"reason": "invalid_synthesizer"},
+            )
+            return
+
+        profile = registry.get(agent_id)
+        lines: list[str] = []
+        for message in speakers[-6:]:
+            sender = message.get("sender_agent_id")
+            who = self._names.get(sender, sender or "参与者")
+            content = str(message.get("content") or "").strip()[:400]
+            lines.append(
+                f"[{message.get('id')}] {who}（{message.get('message_type')}）：{content}"
+            )
+        prompt: list[dict[str, Any]] = [
+            {
+                "role": "system",
+                "content": (
+                    f"你是{profile.name}（{profile.role_label}）。现在负责整合本轮课堂讨论。"
+                    "只能使用给出的真实发言，不得引入新事实、新数据或新来源。"
+                ),
+            },
+            {
+                "role": "user",
+                "content": (
+                    f"## 用户问题\n{self.question}\n\n"
+                    f"## 教学计划\n问题类型：{plan.get('problem_type')}；"
+                    f"深度：{plan.get('depth')}；目标：{plan.get('teaching_goal')}\n\n"
+                    f"## 本轮真实发言\n" + "\n".join(lines) + "\n\n"
+                    "请只输出一个 JSON 对象：{\"content\":\"...\"}。"
+                    "content 必须分四段：「结论 / 依据 / 仍存分歧 / 下一步」，"
+                    "保留观点归属（谁提出、谁反对）；没有实质分歧时写「暂无实质分歧」。"
+                    "不要输出 JSON 以外的内容。"
+                ),
+            },
+        ]
+        max_tokens = min(profile.runtime.max_output_tokens, settings.max_output_tokens)
+        spent = state.get("prompt_tokens", 0) + state.get("completion_tokens", 0)
+        plan_call = plan_model_call(
+            spent_tokens=spent,
+            prompt_tokens=estimate_messages_tokens(prompt),
+            requested_tokens=max_tokens,
+            budget=settings.task_token_budget,
+        )
+        if not plan_call.allowed:
+            await event_broker.emit(
+                "synthesis_failed",
+                conversation_id=self.conversation_id,
+                task_id=self.task_id,
+                agent_id=agent_id,
+                payload={"reason": "token_budget"},
+            )
+            return
+
+        provider = model_registry.get(
+            model=profile.runtime.model,
+            temperature=profile.runtime.temperature,
+            max_tokens=max_tokens,
+        )
+        try:
+            response = await provider.complete(
+                prompt,
+                response_format={"type": "json_object"},
+                max_tokens=plan_call.max_tokens,
+                temperature=profile.runtime.temperature,
+            )
+        except ModelError as exc:
+            if exc.kind != "api_error":
+                await event_broker.emit(
+                    "synthesis_failed",
+                    conversation_id=self.conversation_id,
+                    task_id=self.task_id,
+                    agent_id=agent_id,
+                    payload={"reason": exc.kind},
+                )
+                return
+            try:
+                response = await provider.complete(
+                    prompt,
+                    max_tokens=plan_call.max_tokens,
+                    temperature=profile.runtime.temperature,
+                )
+            except Exception as retry_exc:  # noqa: BLE001 - 整合失败不伪造结论
+                await event_broker.emit(
+                    "synthesis_failed",
+                    conversation_id=self.conversation_id,
+                    task_id=self.task_id,
+                    agent_id=agent_id,
+                    payload={"reason": type(retry_exc).__name__},
+                )
+                return
+        except Exception as exc:  # noqa: BLE001 - 整合失败不伪造结论
+            await event_broker.emit(
+                "synthesis_failed",
+                conversation_id=self.conversation_id,
+                task_id=self.task_id,
+                agent_id=agent_id,
+                payload={"reason": type(exc).__name__},
+            )
+            return
+
+        raw = response.content.strip()
+        payload = _extract_json(raw) or {}
+        content = str(payload.get("content") or raw).strip()
+        update["model_calls"] = state.get("model_calls", 0) + 1
+        update["prompt_tokens"] = state.get("prompt_tokens", 0) + response.usage.prompt_tokens
+        update["completion_tokens"] = (
+            state.get("completion_tokens", 0) + response.usage.completion_tokens
+        )
+        if not content:
+            await event_broker.emit(
+                "synthesis_failed",
+                conversation_id=self.conversation_id,
+                task_id=self.task_id,
+                agent_id=agent_id,
+                payload={"reason": "empty_content"},
+            )
+            return
+
+        sources = [str(item.get("id")) for item in speakers if item.get("id")]
+        published = await self._publish(
+            agent_id=agent_id,
+            message_type="conclusion",
+            content=content[:MAX_CONTENT_CHARS],
+            receiver=None,
+            decision={"action": "FINISH", "reason": "最终答案整合", "fallback": False},
+            reply_to=None,
+            extra={"synthesis": True, "sources": sources},
+        )
+        if published is None:
+            return
+        update["messages"] = [published]
+        update["sent_count"] = state.get("sent_count", 0) + 1
+        await event_broker.emit(
+            "synthesis_completed",
+            conversation_id=self.conversation_id,
+            task_id=self.task_id,
+            agent_id=agent_id,
+            payload={"message_id": published["id"], "sources": sources},
+        )
+
     async def run(self, resume: bool = False) -> DiscussionResult:
+        if self._plan_sequence and not resume:
+            await self._emit_plan_skips()
         history = await message_bus.history(self.conversation_id, limit=30)
         initial: DiscussionState = {
             "question": self.question,
@@ -1360,6 +1810,7 @@ class DiscussionRunner:
             "sent_count": 0,
             "spoken_counts": {},
             "finished_agents": [],
+            "passed_agents": [],
             "tool_call_counts": {},
             "tool_success_counts": {},
             "consecutive_waits": 0,
@@ -1368,6 +1819,8 @@ class DiscussionRunner:
             "active_agent": "",
             "stop_reason": "",
             "started_at": time.monotonic(),
+            "quality_report": {},
+            "finalized": False,
         }
         graph = self.build_graph()
         config = {
@@ -1388,4 +1841,5 @@ class DiscussionRunner:
             actions=final.get("actions") or [],
             open_disputes=len(final.get("open_disputes") or []),
             resolved_disputes=final.get("resolved_disputes", 0),
+            quality_report=final.get("quality_report") or {},
         )

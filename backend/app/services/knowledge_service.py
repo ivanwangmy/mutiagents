@@ -7,7 +7,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -31,6 +31,7 @@ from app.schemas.knowledge import (
 )
 from app.security.timeutil import utcnow
 from app.services.curriculum_parser import CATEGORY_LABELS, CurriculumParseError
+from app.services import course_profile_service
 from app.services.knowledge_parser import parse_material, split_chunks
 
 
@@ -61,6 +62,9 @@ def _point_payload(point: KnowledgePoint) -> dict[str, Any]:
         "cases": point.cases or [],
         "misconceptions": point.misconceptions or [],
         "source_page": point.source_page,
+        "difficulty": point.difficulty,
+        "importance": point.importance,
+        "cognitive_level": point.cognitive_level,
         "status": point.status,
     }
 
@@ -423,6 +427,20 @@ async def import_curriculum(
     )
     if not courses or any(item.status != "confirmed" for item in courses):
         raise KnowledgeError("培养方案课程尚未全部确认，不能导入")
+    # 课程知识点优先绑定已开课课程；未开课时保留 curriculum_course_id。
+    offering_rows = (
+        await db.execute(
+            select(Course.curriculum_course_id, Course.id)
+            .where(
+                Course.curriculum_version_id == version.id,
+                Course.deleted_at.is_(None),
+            )
+            .order_by(Course.created_at.asc())
+        )
+    ).all()
+    offering_by_curriculum: dict[str, str] = {}
+    for curriculum_course_id, offering_id in offering_rows:
+        offering_by_curriculum.setdefault(curriculum_course_id, offering_id)
     now = utcnow()
     source = KnowledgeSource(
         school_id=version.school_id,
@@ -476,6 +494,7 @@ async def import_curriculum(
         point = KnowledgePoint(
             school_id=version.school_id,
             major_id=version.major_id,
+            course_id=offering_by_curriculum.get(course.id),
             curriculum_course_id=course.id,
             source_id=source.id,
             chapter_id=chapter.id,
@@ -533,18 +552,45 @@ async def import_curriculum(
             f"已发布培养方案《{version.title}》{location}："
             f"{prerequisite.note or '课程先修关系'}（{prerequisite.source}）"
         )
+        # 已审核课程级先修才直接发布；未审核关系保持 candidate，不进入 Agent 事实上下文。
+        approved = prerequisite.status == "approved"
         db.add(
             KnowledgeLink(
                 from_point_id=foundation.id,
                 to_point_id=target.id,
                 relation_type="prerequisite",
                 evidence=evidence,
-                status="approved",
+                confidence=(
+                    prerequisite.confidence
+                    if prerequisite.confidence is not None
+                    else (0.9 if prerequisite.source == "manual" else 0.6)
+                ),
+                scope="course",
+                version=version.version_code,
+                status="approved" if approved else "candidate",
                 created_by=admin.id,
-                reviewed_by=admin.id,
-                reviewed_at=now,
+                reviewed_by=admin.id if approved else None,
+                reviewed_at=now if approved else None,
             )
         )
+
+    # 历史知识点回填：同一培养方案课程下未绑定开课的知识点补齐 course_id。
+    for curriculum_course_id, offering_id in offering_by_curriculum.items():
+        await db.execute(
+            update(KnowledgePoint)
+            .where(
+                KnowledgePoint.curriculum_course_id == curriculum_course_id,
+                KnowledgePoint.course_id.is_(None),
+            )
+            .values(course_id=offering_id)
+        )
+
+    # 为每门课程建立草稿画像：只写确定性推导字段，其余等待人工维护。
+    for course in courses:
+        await course_profile_service.ensure_profile(
+            db, course=course, version=version
+        )
+
     await db.commit()
     return source
 
@@ -588,6 +634,9 @@ async def create_point(
         cases=payload.cases,
         misconceptions=payload.misconceptions,
         source_page=payload.source_page or chapter.page_from,
+        difficulty=payload.difficulty,
+        importance=payload.importance,
+        cognitive_level=payload.cognitive_level,
         status="draft",
         created_by=user.id,
     )

@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -123,11 +123,19 @@ async def _match_knowledge_point(
     body = (text or "").strip()
     if not body:
         return None
+    course = await session.get(Course, course_id)
+    conditions = [KnowledgePoint.course_id == course_id]
+    # 培养方案导入的知识点可能尚未回填 course_id，这里同时按培养方案课程匹配，
+    # 避免导入知识点无法给提问打标签。
+    if course is not None and course.curriculum_course_id:
+        conditions.append(
+            KnowledgePoint.curriculum_course_id == course.curriculum_course_id
+        )
     rows = (
         await session.execute(
             select(KnowledgePoint.id, KnowledgePoint.name)
             .where(
-                KnowledgePoint.course_id == course_id,
+                or_(*conditions),
                 KnowledgePoint.status == "approved",
             )
             .limit(500)

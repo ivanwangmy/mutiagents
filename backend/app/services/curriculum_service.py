@@ -8,7 +8,7 @@ from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -261,6 +261,11 @@ async def apply_parsed(
                     prerequisite_course_id=target.id,
                     source="parsed",
                     note="原件“先修课程”列",
+                    status="candidate",
+                    confidence=0.6,
+                    evidence=(
+                        f"原件“先修课程”列：{course.name} 的先修课程为 {prereq_name}"
+                    ),
                 )
             )
             prerequisite_count += 1
@@ -326,6 +331,21 @@ async def publish_version(
     version.status = "published"
     version.published_at = utcnow()
     version.published_by = admin.id
+    # 发布代表管理员已逐门确认课程，课程级先修关系随之转为 approved；
+    # 解析可信度保留 0.6，手工关系保留 0.9，便于后续追溯。
+    course_ids = [course.id for course in courses]
+    await db.execute(
+        update(CurriculumPrerequisite)
+        .where(
+            CurriculumPrerequisite.curriculum_course_id.in_(course_ids),
+            CurriculumPrerequisite.status == "candidate",
+        )
+        .values(
+            status="approved",
+            reviewed_by=admin.id,
+            reviewed_at=version.published_at,
+        )
+    )
     await db.commit()
     logger.info(
         "培养方案发布 version=%s operator=%s courses=%s",
@@ -544,6 +564,9 @@ async def create_prerequisite(
         prerequisite_course_id=target.id,
         source="manual",
         note=(note or "管理员手工建立")[:255],
+        status="approved",
+        confidence=0.9,
+        evidence=f"管理员手工建立：{course.name} 的先修课程为 {target.name}",
     )
     db.add(row)
     try:

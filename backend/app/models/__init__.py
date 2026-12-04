@@ -3,6 +3,7 @@ from app.models.auth import SystemBootstrapState, UserSession
 from app.models.classroom import ClassroomEvent, ClassroomParticipant, ClassroomSession
 from app.models.conversation import Conversation, ConversationParticipant, Message
 from app.models.course import Course, CourseInvitation, CourseMember
+from app.models.evaluation import CapabilityVersionSnapshot, EvaluationRecord
 from app.models.curriculum import (
     CurriculumCourse,
     CurriculumPrerequisite,
@@ -25,6 +26,13 @@ from app.models.memory import AgentExperience, AgentMemory, UserFeedback
 from app.models.organization import College, Major, School, User
 from app.models.resource import Presentation, RenderJob, Slide, StoredFile
 from app.models.task import TaskEvent, TaskExecution
+from app.models.teaching import (
+    CourseProfile,
+    KnowledgeEvidence,
+    LearnerPreference,
+    TeachingExperience,
+    TeachingExperienceValidation,
+)
 from app.models.tool import ToolCall
 
 __all__ = [
@@ -38,19 +46,24 @@ __all__ = [
     "ClassroomSession",
     "ClassroomEvent",
     "College",
+    "CapabilityVersionSnapshot",
     "Conversation",
     "ConversationParticipant",
     "Course",
     "CourseInvitation",
     "CourseMember",
+    "CourseProfile",
     "CurriculumCourse",
     "CurriculumPrerequisite",
     "CurriculumVersion",
+    "EvaluationRecord",
     "KnowledgeChapter",
     "KnowledgeChunk",
+    "KnowledgeEvidence",
     "KnowledgeLink",
     "KnowledgePoint",
     "KnowledgeSource",
+    "LearnerPreference",
     "LearningAccessLog",
     "LearningEvent",
     "Major",
@@ -66,6 +79,8 @@ __all__ = [
     "SystemBootstrapState",
     "TaskExecution",
     "TaskEvent",
+    "TeachingExperience",
+    "TeachingExperienceValidation",
     "ToolCall",
     "User",
     "UserSession",

@@ -106,6 +106,8 @@ def _seed(session) -> dict[str, str]:
             prerequisite_course_id=micro.id,
             source="parsed",
             note="原件“先修课程”列：微观经济学",
+            status="approved",
+            confidence=0.6,
         )
     )
     course = Course(

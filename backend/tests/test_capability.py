@@ -115,8 +115,9 @@ def test_capability_profiles_are_independent_and_auditable() -> None:
 
     # 工具偏好确实分化，而不是同一套工具换个说法
     assert "statistics" in agents["alex"]["preferred_tools"]
-    assert "statistics" not in agents["mia"]["preferred_tools"]
-    assert "web_page_reader" in agents["mia"]["preferred_tools"]
+    assert "learning_analytics_query" in agents["mia"]["preferred_tools"]
+    assert "learning_analytics_query" not in agents["alex"]["preferred_tools"]
+    assert "data_visualization" in agents["mia"]["preferred_tools"]
     assert "source_comparison" in agents["ethan"]["preferred_tools"]
     assert any(audit["exclusive_preferred_tools"].values())
 
@@ -164,7 +165,12 @@ def test_participants_scope_is_isolated() -> None:
     assert "statistics" in solo["reachable_tools"]["alex"]
 
     mia_only = audit_participants(["mia"])
-    assert "statistics" not in mia_only["reachable_tools"]["mia"]
+    assert {
+        "course_profile_query",
+        "knowledge_graph_query",
+        "learning_evidence_query",
+    } <= set(mia_only["reachable_tools"]["mia"])
+    assert "learning_evidence_query" not in solo["reachable_tools"]["alex"]
 
     full = audit_participants(["alex", "mia", "ethan"])
     assert full["ok"] is True, full["issues"]

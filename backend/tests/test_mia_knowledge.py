@@ -351,7 +351,8 @@ def test_mia_authorized_to_major_tool_and_skills_registered() -> None:
     # 既有差异化不变量不能被破坏
     assert "llm_mechanism_explanation" in mia.system_prompt
     assert "machine_learning_analysis" not in mia.system_prompt
-    assert "data_cleaning" not in mia.system_prompt
+    assert "data_cleaning" in mia.system_prompt
+    assert "regression_analysis" in mia.system_prompt
 
 
 def test_login_then_create_conversation_sets_created_by(mia_env: dict) -> None:

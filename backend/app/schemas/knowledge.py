@@ -51,6 +51,11 @@ class KnowledgePointCreateRequest(BaseModel):
     cases: list[str] = Field(default_factory=list, max_length=30)
     misconceptions: list[str] = Field(default_factory=list, max_length=30)
     source_page: int | None = Field(default=None, ge=1, le=10000)
+    difficulty: int | None = Field(default=None, ge=1, le=5)
+    importance: int | None = Field(default=None, ge=1, le=5)
+    cognitive_level: Literal[
+        "remember", "understand", "apply", "analyze", "evaluate", "create"
+    ] | None = None
 
 
 class KnowledgePointUpdateRequest(BaseModel):
@@ -61,6 +66,11 @@ class KnowledgePointUpdateRequest(BaseModel):
     cases: list[str] | None = Field(default=None, max_length=30)
     misconceptions: list[str] | None = Field(default=None, max_length=30)
     source_page: int | None = Field(default=None, ge=1, le=10000)
+    difficulty: int | None = Field(default=None, ge=1, le=5)
+    importance: int | None = Field(default=None, ge=1, le=5)
+    cognitive_level: Literal[
+        "remember", "understand", "apply", "analyze", "evaluate", "create"
+    ] | None = None
 
 
 class KnowledgePointOut(BaseModel):
@@ -76,6 +86,9 @@ class KnowledgePointOut(BaseModel):
     cases: list[Any] = Field(default_factory=list)
     misconceptions: list[Any] = Field(default_factory=list)
     source_page: int | None = None
+    difficulty: int | None = None
+    importance: int | None = None
+    cognitive_level: str | None = None
     status: str
 
 
@@ -94,6 +107,9 @@ class KnowledgeLinkOut(BaseModel):
     to_point_name: str | None = None
     relation_type: str
     evidence: str | None = None
+    confidence: float | None = None
+    scope: str = "knowledge_point"
+    version: str | None = None
     status: str
 
 

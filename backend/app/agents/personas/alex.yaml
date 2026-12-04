@@ -173,5 +173,7 @@ tool_permissions:
   - {name: academic_search, max_calls_per_task: 2}
   - {name: citation_verification, max_calls_per_task: 2}
   - {name: knowledge_retrieval, max_calls_per_task: 2}
+  - {name: exercise_generate, max_calls_per_task: 2}
+  - {name: answer_quality_check, max_calls_per_task: 3}
   - {name: pdf_reader, max_calls_per_task: 2}
   - {name: use_skill, max_calls_per_task: 6}

@@ -253,9 +253,16 @@ async def test_run_task_persists_snapshot_and_wires_runner(
         assert task.classroom_context["current_slide_index"] == 2
         # 检索命中相关页，available_pages 至少包含当前页(2)与弹性页(3)
         assert {2, 3}.issubset(set(task.classroom_context["available_pages"]))
+        # 教学计划与上下文一并落库，供恢复与审计复用
+        assert task.teaching_plan is not None
+        assert task.teaching_plan["problem_type"] == "concept_explanation"
+        assert task.teaching_plan["agents"]
+        saved_plan_id = task.teaching_plan["plan_id"]
 
     # 上下文注入到 runner
     block = captured.get("classroom_context_block")
     assert block is not None and "【课堂课件上下文】" in block
     pages = captured.get("classroom_available_pages")
     assert {2, 3}.issubset(set(pages))
+    assert captured.get("teaching_plan") is not None
+    assert captured["teaching_plan"]["plan_id"] == saved_plan_id

@@ -7,6 +7,7 @@ from typing import Any
 from sqlalchemy import (
     JSON,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -140,6 +141,11 @@ class KnowledgePoint(Base, TimestampMixin):
     cases: Mapped[list[Any]] = mapped_column(JSON, default=list)
     misconceptions: Mapped[list[Any]] = mapped_column(JSON, default=list)
     source_page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # 教学难度/重要度 1-5；认知层级 remember/understand/apply/analyze/evaluate/create。
+    # 仅由人工或管理端写入，未填写保持空，不以模型推断补全。
+    difficulty: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    importance: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    cognitive_level: Mapped[str | None] = mapped_column(String(16), nullable=True)
     status: Mapped[str] = mapped_column(String(16), default="draft", nullable=False)
     created_by: Mapped[str | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True
@@ -173,6 +179,12 @@ class KnowledgeLink(Base):
     )
     relation_type: Mapped[str] = mapped_column(String(24), nullable=False)
     evidence: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # 关系可信度与适用范围：course 表示课程级关系，knowledge_point 表示知识点级。
+    confidence: Mapped[float | None] = mapped_column(nullable=True)
+    scope: Mapped[str] = mapped_column(
+        String(24), default="knowledge_point", nullable=False
+    )
+    version: Mapped[str | None] = mapped_column(String(40), nullable=True)
     status: Mapped[str] = mapped_column(String(16), default="candidate", nullable=False)
     created_by: Mapped[str | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True

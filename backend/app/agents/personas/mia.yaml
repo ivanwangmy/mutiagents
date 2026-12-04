@@ -471,7 +471,14 @@ tool_permissions:
   - {name: web_search, max_calls_per_task: 2}
   - {name: web_page_reader, max_calls_per_task: 2}
   - {name: knowledge_retrieval, max_calls_per_task: 2}
+  - {name: exercise_generate, max_calls_per_task: 2}
+  - {name: answer_quality_check, max_calls_per_task: 3}
   - {name: major_knowledge_search, max_calls_per_task: 8}
+  - {name: course_profile_query, max_calls_per_task: 4}
+  - {name: course_relation_query, max_calls_per_task: 4}
+  - {name: learning_resource_query, max_calls_per_task: 4}
+  - {name: knowledge_graph_query, max_calls_per_task: 6}
+  - {name: learning_evidence_query, max_calls_per_task: 6}
   - {name: learning_analytics_query, max_calls_per_task: 6}
   - {name: text_file_reader, max_calls_per_task: 2}
   - {name: pdf_reader, max_calls_per_task: 2}

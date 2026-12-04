@@ -64,15 +64,22 @@ def _profile(agent_id: str):
 def test_tool_registry_has_real_tools() -> None:
     assert set(tool_registry.names()) == {
         "academic_search",
+        "answer_quality_check",
         "calculator",
         "citation_verification",
+        "course_profile_query",
+        "course_relation_query",
         "data_visualization",
         "datetime",
         "document_export",
         "document_reader",
+        "exercise_generate",
         "file_search",
+        "knowledge_graph_query",
         "knowledge_retrieval",
         "learning_analytics_query",
+        "learning_evidence_query",
+        "learning_resource_query",
         "major_knowledge_search",
         "pdf_reader",
         "python_sandbox",
@@ -106,6 +113,25 @@ def test_calculator_supports_percent_log_and_guards_huge_power() -> None:
         asyncio.run(calculate({"expression": "pow(2,99)"}))
     with pytest.raises(ValueError):
         asyncio.run(calculate({"expression": "factorial(5000)"}))
+
+
+def test_calculator_verifies_expected_result() -> None:
+    matched = asyncio.run(
+        calculate(
+            {"expression": "sqrt(2)", "expected": 1.41421356, "tolerance": 1e-6}
+        )
+    )
+    assert matched["matched"] is True
+    assert matched["difference"] < 1e-6
+
+    mismatch = asyncio.run(calculate({"expression": "2+2", "expected": 5}))
+    assert mismatch["matched"] is False
+    assert mismatch["difference"] == 1
+
+    with pytest.raises(ValueError):
+        asyncio.run(calculate({"expression": "1+1", "expected": "2"}))
+    with pytest.raises(ValueError):
+        asyncio.run(calculate({"expression": "1+1", "expected": 2, "tolerance": 2}))
 
 
 def test_datetime_add_and_format_actions() -> None:
@@ -181,9 +207,11 @@ def test_tool_permissions_match_personas() -> None:
     ethan_tools = set(tool_permission_manager.tools_for(_profile("ethan")))
     assert alex_tools == {
         "academic_search",
+        "answer_quality_check",
         "calculator",
         "citation_verification",
         "datetime",
+        "exercise_generate",
         "knowledge_retrieval",
         "pdf_reader",
         "python_sandbox",
@@ -194,14 +222,21 @@ def test_tool_permissions_match_personas() -> None:
         "use_skill",
     }
     assert mia_tools == {
+        "answer_quality_check",
         "calculator",
         "datetime",
         "data_visualization",
+        "exercise_generate",
         "unit_converter",
         "web_page_reader",
         "web_search",
         "knowledge_retrieval",
         "learning_analytics_query",
+        "course_profile_query",
+        "course_relation_query",
+        "knowledge_graph_query",
+        "learning_evidence_query",
+        "learning_resource_query",
         "major_knowledge_search",
         "text_file_reader",
         "pdf_reader",
@@ -209,6 +244,8 @@ def test_tool_permissions_match_personas() -> None:
         "spreadsheet_reader",
         "file_search",
         "document_export",
+        "statistics",
+        "python_sandbox",
         "use_skill",
     }
     assert ethan_tools == {
@@ -223,8 +260,8 @@ def test_tool_permissions_match_personas() -> None:
         "use_skill",
     }
     # 未配置的工具不会下发，避免越权调用
-    assert "python_sandbox" not in tool_permission_manager.tools_for(_profile("mia"))
-    assert "statistics" not in tool_permission_manager.tools_for(_profile("mia"))
+    assert "python_sandbox" in tool_permission_manager.tools_for(_profile("mia"))
+    assert "statistics" in tool_permission_manager.tools_for(_profile("mia"))
     assert "data_visualization" not in tool_permission_manager.tools_for(_profile("ethan"))
     # 文件工具只授权给助教，避免用户文件内容暴露给无关 Agent
     assert "text_file_reader" not in tool_permission_manager.tools_for(_profile("alex"))
@@ -421,7 +458,7 @@ def test_live_tool_audit_has_no_problems() -> None:
             usage.setdefault(permission.name, []).append(profile.id)
     result = tool_registry.audit(usage)
     assert result["ok"] is True
-    assert result["tool_count"] == 20
+    assert result["tool_count"] == 27
     assert set(result["by_category"]) >= {"math", "datetime", "data", "web", "file"}
     assert result["warnings"] == []
 
@@ -745,6 +782,11 @@ def test_skills_load_execute_and_are_permission_scoped() -> None:
         "teaching_reflection_assistant",
         "knowledge_point_relation_query",
         "course_structure_analysis",
+        "data_cleaning",
+        "exploratory_data_analysis",
+        "statistical_analysis",
+        "regression_analysis",
+        "data_interpretation",
     }
     with pytest.raises(SkillPermissionError):
         skills_registry.execute(_profile("mia"), "concept_explanation", {"concept": "x"})
