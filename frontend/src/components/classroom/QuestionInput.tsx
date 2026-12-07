@@ -3,6 +3,7 @@ import { CircleExclamationPoint, RotateCcw, SendHorizontal, Square, X } from 'lu
 import { useClassroomStore, selectIsRunning } from '../../store/classroom'
 import { AgentAvatar } from './AgentAvatar'
 import { Button } from '../ui/button'
+import { followupDrafts } from '../../lib/answerPresentation'
 
 export function QuestionInput({
   readOnly = false,
@@ -28,10 +29,16 @@ export function QuestionInput({
   const stopGeneration = useClassroomStore((state) => state.stopGeneration)
   const resumeGeneration = useClassroomStore((state) => state.resumeGeneration)
   const isRunning = useClassroomStore(selectIsRunning)
+  const messages = useClassroomStore((state) => state.messages)
 
   const participants = agents.filter((agent) => selectedAgentIds.includes(agent.id))
   const canSend = !!activeConversation && participants.length > 0 && !isRunning && !!value.trim()
   const canResume = !!task && (task.status === 'stopped' || task.status === 'failed')
+  const lastMessage = messages[messages.length - 1]
+  const lastQuestion = [...messages].reverse().find((message) => message.sender_type === 'user')
+  const followups = !isRunning && !submitting && !error && !canResume
+    && lastMessage?.sender_type === 'agent' && lastMessage.message_type !== 'question' && lastQuestion
+    ? followupDrafts(lastQuestion.content, lastMessage.metadata?.response_mode) : []
 
   useEffect(() => {
     const element = textareaRef.current
@@ -58,6 +65,19 @@ export function QuestionInput({
   return (
     <div className="shrink-0 border-t border-border/70 bg-card px-3 pb-3 pt-2.5 sm:px-4">
       <div className="mx-auto w-full max-w-[720px]">
+        {followups.length > 0 ? (
+          <div className="mb-2 flex flex-wrap items-center gap-2" aria-label="可选的下一步">
+            {followups.map((option) => (
+              <button key={option.label} type="button"
+                disabled={!!value.trim() || !activeConversation || participants.length === 0}
+                onClick={() => { setValue(option.text); textareaRef.current?.focus() }}
+                className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-muted disabled:opacity-40">
+                {option.label}
+              </button>
+            ))}
+            <span className="text-[10px] text-muted-foreground">点击填入，可修改后发送</span>
+          </div>
+        ) : null}
         {error ? (
           <div className="mb-2 flex items-start gap-2 rounded-md border border-danger/20 bg-danger/10 px-2.5 py-1.5 text-[11px] leading-5 text-danger">
             <CircleExclamationPoint className="mt-0.5 h-3.5 w-3.5 shrink-0" />

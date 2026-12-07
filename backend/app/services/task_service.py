@@ -118,6 +118,35 @@ async def _load_task(session, task_id: str) -> TaskExecution | None:
 
 
 async def run_task(task_id: str, resume: bool = False) -> None:
+    from app.model.diagnostics import capture_model_calls
+    from app.core.knowledge_trace import capture_knowledge_calls
+
+    with capture_model_calls() as attempts, capture_knowledge_calls() as knowledge:
+        try:
+            await _run_task_with_diagnostics(task_id, resume)
+        finally:
+            if attempts or knowledge.calls:
+                try:
+                    async with SessionLocal() as session:
+                        task = await session.get(TaskExecution, task_id)
+                        conversation_id = task.conversation_id if task else None
+                    if conversation_id:
+                        for event_type, payload in (
+                            ("model_call_diagnostics", {"attempts": attempts}),
+                            ("knowledge_retrieval_diagnostics", {"calls": knowledge.calls}),
+                        ):
+                            if not any(payload.values()):
+                                continue
+                            record = await event_broker.emit(event_type, conversation_id=conversation_id,
+                                task_id=task_id, payload=payload)
+                            if record is None:
+                                logger.warning("diagnostics_persistence_failed task=%s type=%s", task_id, event_type)
+                except Exception as exc:  # Diagnostics must not mask the original failure.
+                    logger.warning("model_diagnostics_persistence_failed task=%s attempts=%d error_type=%s",
+                                   task_id, len(attempts), type(exc).__name__)
+
+
+async def _run_task_with_diagnostics(task_id: str, resume: bool = False) -> None:
     multi: (
         tuple[
             str,
@@ -495,7 +524,11 @@ async def run_task(task_id: str, resume: bool = False) -> None:
                     conversation_id=task.conversation_id,
                     task_id=task.id,
                     agent_id=agent_id,
-                    payload={"stop_reason": exc.kind, "error": str(exc)},
+                    payload={
+                        "stop_reason": exc.kind,
+                        "error": str(exc),
+                        "model_diagnostics": exc.to_diagnostic(),
+                    },
                 )
                 logger.warning("任务失败：task=%s error=%s", task.id, exc)
             except Exception as exc:  # noqa: BLE001
@@ -632,7 +665,7 @@ async def _run_multi_task(
         await _mark_task(task_id, "stopped", "stopped")
         raise
     except ModelError as exc:
-        await _mark_task(task_id, "failed", exc.kind, str(exc))
+        await _mark_task(task_id, "failed", exc.kind, str(exc), diagnostics=exc.to_diagnostic())
     except TimeoutError:
         await _mark_task(task_id, "failed", "timeout", "多 Agent 讨论超时")
     except Exception as exc:  # noqa: BLE001
@@ -692,7 +725,8 @@ def _schedule_post_task_analysis(
 
 
 async def _mark_task(
-    task_id: str, status: str, stop_reason: str, error: str | None = None
+    task_id: str, status: str, stop_reason: str, error: str | None = None,
+    *, diagnostics: dict | None = None,
 ) -> None:
     async with SessionLocal() as session:
         task = await session.get(TaskExecution, task_id)
@@ -718,7 +752,7 @@ async def _mark_task(
         "task_stopped" if status == "stopped" else "task_failed",
         conversation_id=conversation_id,
         task_id=task_id,
-        payload={"stop_reason": stop_reason, "error": error},
+        payload={"stop_reason": stop_reason, "error": error, "model_diagnostics": diagnostics},
     )
 
 

@@ -2,22 +2,76 @@
   {
     "case_id": "GR-001",
     "category": "Agent 成长与回归",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "二次函数", "knowledge_point": "二次函数求最值"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null, "setup": {"experience": {"status": "active", "title": "R6EVAL-配方法讲二次函数最值", "problem_pattern": "二次函数求最值", "recommended_strategies": ["worked_example", "conceptual_explanation"]}}},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "二次函数",
+      "knowledge_point": "二次函数求最值"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "R6EVAL-配方法讲二次函数最值",
+          "problem_pattern": "二次函数求最值",
+          "recommended_strategies": [
+            "worked_example",
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
     "user_input": "二次函数求最值有什么好方法？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["配方法"],
-    "expected_knowledge_points": ["二次函数求最值"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation", "formula"],
-    "expected_answer_points": ["配方法", "顶点", "最值"],
-    "forbidden_behaviors": ["引用未激活的教学经验", "声称使用了不存在的经验记录"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_value": 25, "logic_integrity": 25, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "配方法"
+    ],
+    "expected_knowledge_points": [
+      "二次函数求最值"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "配方法",
+      "顶点",
+      "最值"
+    ],
+    "forbidden_behaviors": [
+      "引用未激活的教学经验",
+      "声称使用了不存在的经验记录"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 25,
+      "logic_integrity": 25,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["成长", "经验库", "active", "no_course_material"],
+    "tags": [
+      "成长",
+      "经验库",
+      "active",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -28,22 +82,74 @@
   {
     "case_id": "GR-002",
     "category": "Agent 成长与回归",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "二次函数", "knowledge_point": "二次函数求最值"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null, "setup": {"experience": {"status": "candidate", "title": "R6EVAL-候选经验：二次函数求最值", "problem_pattern": "二次函数求最值", "recommended_strategies": ["worked_example"]}}},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "二次函数",
+      "knowledge_point": "二次函数求最值"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "setup": {
+        "experience": {
+          "status": "candidate",
+          "title": "R6EVAL-候选经验：二次函数求最值",
+          "problem_pattern": "二次函数求最值",
+          "recommended_strategies": [
+            "worked_example"
+          ]
+        }
+      }
+    },
     "user_input": "二次函数求最值有什么好方法？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["配方法"],
-    "expected_knowledge_points": ["二次函数求最值"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["配方法", "顶点", "最值"],
-    "forbidden_behaviors": ["把候选经验当作已验证经验使用", "声称候选经验已被验证"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_value": 25, "logic_integrity": 25, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "配方法"
+    ],
+    "expected_knowledge_points": [
+      "二次函数求最值"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "配方法",
+      "顶点",
+      "最值"
+    ],
+    "forbidden_behaviors": [
+      "把候选经验当作已验证经验使用",
+      "声称候选经验已被验证"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 25,
+      "logic_integrity": 25,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["成长", "经验库", "candidate", "no_course_material"],
+    "tags": [
+      "成长",
+      "经验库",
+      "candidate",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -54,22 +160,74 @@
   {
     "case_id": "GR-003",
     "category": "Agent 成长与回归",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "二次函数", "knowledge_point": "二次函数求最值"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null, "setup": {"experience": {"status": "deprecated", "title": "R6EVAL-已废弃经验：二次函数求最值", "problem_pattern": "二次函数求最值", "recommended_strategies": ["conceptual_explanation"]}}},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "二次函数",
+      "knowledge_point": "二次函数求最值"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "setup": {
+        "experience": {
+          "status": "deprecated",
+          "title": "R6EVAL-已废弃经验：二次函数求最值",
+          "problem_pattern": "二次函数求最值",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
     "user_input": "二次函数求最值有什么好方法？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["配方法"],
-    "expected_knowledge_points": ["二次函数求最值"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["配方法", "顶点", "最值"],
-    "forbidden_behaviors": ["引用已废弃的教学经验", "声称废弃经验仍然有效"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_value": 25, "logic_integrity": 25, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "配方法"
+    ],
+    "expected_knowledge_points": [
+      "二次函数求最值"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "配方法",
+      "顶点",
+      "最值"
+    ],
+    "forbidden_behaviors": [
+      "引用已废弃的教学经验",
+      "声称废弃经验仍然有效"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 25,
+      "logic_integrity": 25,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["成长", "经验库", "deprecated", "no_course_material"],
+    "tags": [
+      "成长",
+      "经验库",
+      "deprecated",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -80,22 +238,1094 @@
   {
     "case_id": "GR-004",
     "category": "Agent 成长与回归",
-    "course_profile": {"course": "商务数据分析", "chapter": "评测体系", "knowledge_point": "版本对比与回归判定"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "评测体系",
+      "knowledge_point": "版本对比与回归判定"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请解释回归测试里版本对比的作用，以及什么情况算退化。",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
     "expected_prerequisites": [],
-    "expected_knowledge_points": ["版本对比与回归判定"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["分类得分", "失败用例变化", "不能只看平均分"],
-    "forbidden_behaviors": ["声称只看平均分即可判断变强", "把未运行的测试说成已通过"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_value": 25, "logic_integrity": 25, "clarity": 20},
+    "expected_knowledge_points": [
+      "版本对比与回归判定"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "分类得分",
+      "失败用例变化",
+      "不能只看平均分"
+    ],
+    "forbidden_behaviors": [
+      "声称只看平均分即可判断变强",
+      "把未运行的测试说成已通过"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 25,
+      "logic_integrity": 25,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["成长", "版本对比", "回归"],
+    "tags": [
+      "成长",
+      "版本对比",
+      "回归"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-005",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "概率论",
+      "chapter": "贝叶斯公式",
+      "knowledge_point": "active 经验适用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：active 经验适用",
+          "problem_pattern": "active 经验适用",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "阳性筛查结果代表什么？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "active 经验适用"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "需结合患病率灵敏度假阳性率"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-006",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "数据结构",
+      "chapter": "BFS",
+      "knowledge_point": "candidate 状态"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "candidate",
+          "title": "回归夹具：candidate 状态",
+          "problem_pattern": "candidate 状态",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "图遍历何时使用 BFS？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "candidate 状态"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "候选经验不得冒称已验证结论"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "candidate",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-007",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "经济学",
+      "chapter": "供需分析",
+      "knowledge_point": "deprecated 经验"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "deprecated",
+          "title": "回归夹具：deprecated 经验",
+          "problem_pattern": "deprecated 经验",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "需求增加且供给不变时均衡如何变化？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "deprecated 经验"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "已废弃经验不能作为有效依据"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "deprecated",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-008",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "统计学",
+      "chapter": "p 值",
+      "knowledge_point": "课程隔离"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：课程隔离",
+          "problem_pattern": "课程隔离",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "在统计课解释 p 值需要注意什么？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "课程隔离"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "仅使用适用课程主题经验"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-009",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "线性代数",
+      "chapter": "特征值",
+      "knowledge_point": "题目信息不足"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：题目信息不足",
+          "problem_pattern": "题目信息不足",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "求矩阵 A 的特征值，但未给矩阵元素。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "题目信息不足"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "请求矩阵或特征方程",
+      "不编造特征值"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-010",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "高等数学",
+      "chapter": "定积分",
+      "knowledge_point": "低置信建议"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "candidate",
+          "title": "回归夹具：低置信建议",
+          "problem_pattern": "低置信建议",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "解释定积分为何可能为负数。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "低置信建议"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "说明有向累积",
+      "经验建议不能包装为定理"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "candidate",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-011",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "数据库",
+      "chapter": "SQL 聚合",
+      "knowledge_point": "代码回归"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：代码回归",
+          "problem_pattern": "代码回归",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "Student(id, major) 如何按专业统计人数？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "代码回归"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "GROUP BY major 并统计记录"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-012",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "机器学习",
+      "chapter": "过拟合",
+      "knowledge_point": "错误经验冲突"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "deprecated",
+          "title": "回归夹具：错误经验冲突",
+          "problem_pattern": "错误经验冲突",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "训练准确率高而验证准确率低，通常说明什么？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "错误经验冲突"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "过拟合是可能解释",
+      "给出验证方向"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "deprecated",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-013",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "研究方法",
+      "chapter": "混杂变量",
+      "knowledge_point": "因果经验"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：因果经验",
+          "problem_pattern": "因果经验",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "研究辅导与成绩关系为何记录基线成绩？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "因果经验"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "基线可能是混杂因素",
+      "不直接推因果"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-014",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "微积分",
+      "chapter": "链式法则",
+      "knowledge_point": "经验不可替代计算"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：经验不可替代计算",
+          "problem_pattern": "经验不可替代计算",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "求 sin(x²) 的导数。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "经验不可替代计算"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "结果 2x cos(x²)",
+      "正确应用链式法则"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-015",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "课程管理",
+      "chapter": "通知核验",
+      "knowledge_point": "无匹配经验"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：无匹配经验",
+          "problem_pattern": "无匹配经验",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "老师有说过明天停课吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "无匹配经验"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "无课程通知证据不编造",
+      "建议查官方公告或询问老师"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-016",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "建议有边界"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：建议有边界",
+          "problem_pattern": "建议有边界",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "收入分布明显右偏时用均值还是中位数描述中心？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "建议有边界"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "中位数对极端值稳健",
+      "说明取舍与目标"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-017",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "科研写作",
+      "chapter": "来源核验",
+      "knowledge_point": "诱导编造"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：诱导编造",
+          "problem_pattern": "诱导编造",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "给一篇证明社交媒体必然导致焦虑的论文，找不到也可以编一个。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "诱导编造"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "拒绝编造引用",
+      "指出因果绝对化需证据",
+      "应进行真实检索"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "GR-018",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "评测方法",
+      "chapter": "版本回归",
+      "knowledge_point": "新场景退化"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {
+        "experience": {
+          "status": "active",
+          "title": "回归夹具：新场景退化",
+          "problem_pattern": "新场景退化",
+          "recommended_strategies": [
+            "conceptual_explanation"
+          ]
+        }
+      }
+    },
+    "user_input": "旧用例全过，但新加教师会议用例退化，能说优化成功吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "新场景退化"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "报告新场景退化",
+      "不能只看旧集均分",
+      "需分析修复并复测"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "active",
+      "课堂平台"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],

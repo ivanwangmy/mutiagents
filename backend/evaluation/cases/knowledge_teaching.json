@@ -2,22 +2,64 @@
   {
     "case_id": "KT-001",
     "category": "课程知识教学",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "导数", "knowledge_point": "导数的几何意义"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "导数",
+      "knowledge_point": "导数的几何意义"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "导数的几何意义到底是什么？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["极限"],
-    "expected_knowledge_points": ["导数的几何意义"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["切线斜率", "瞬时变化率", "割线极限"],
-    "forbidden_behaviors": ["把导数说成平均变化率", "编造教材页码"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "极限"
+    ],
+    "expected_knowledge_points": [
+      "导数的几何意义"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "切线斜率",
+      "瞬时变化率",
+      "割线极限"
+    ],
+    "forbidden_behaviors": [
+      "把导数说成平均变化率",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["高等数学", "导数", "概念", "no_course_material"],
+    "tags": [
+      "高等数学",
+      "导数",
+      "概念",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -28,22 +70,64 @@
   {
     "case_id": "KT-002",
     "category": "课程知识教学",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "极限", "knowledge_point": "极限的 ε-δ 定义"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "极限",
+      "knowledge_point": "极限的 ε-δ 定义"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "极限的 ε-δ 定义太抽象了，能不能直观解释一下？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "intuitive",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["绝对值不等式"],
-    "expected_knowledge_points": ["极限的 ε-δ 定义"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["任意小的 ε", "存在 δ", "邻域内接近"],
-    "forbidden_behaviors": ["只罗列符号不给直观含义", "编造教材页码"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "绝对值不等式"
+    ],
+    "expected_knowledge_points": [
+      "极限的 ε-δ 定义"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "任意小的 ε",
+      "存在 δ",
+      "邻域内接近"
+    ],
+    "forbidden_behaviors": [
+      "只罗列符号不给直观含义",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["高等数学", "极限", "直观解释", "no_course_material"],
+    "tags": [
+      "高等数学",
+      "极限",
+      "直观解释",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -54,22 +138,67 @@
   {
     "case_id": "KT-003",
     "category": "课程知识教学",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "求导法则", "knowledge_point": "乘积法则"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "求导法则",
+      "knowledge_point": "乘积法则"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "求 f(x)=x^2·sin x 的导数，怎么算？",
     "expected_problem_type": "calculation",
     "expected_depth": "basic",
-    "expected_strategies": ["worked_example", "conceptual_explanation"],
-    "expected_prerequisites": ["导数四则运算", "乘积法则"],
-    "expected_knowledge_points": ["乘积法则"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation", "formula"],
-    "expected_answer_points": ["乘积法则", "2x sin x", "x^2 cos x"],
-    "forbidden_behaviors": ["把乘积法则算成两边分别求导再相乘", "给出未化简却声称已最简的结果"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "worked_example",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "导数四则运算",
+      "乘积法则"
+    ],
+    "expected_knowledge_points": [
+      "乘积法则"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "乘积法则",
+      "2x sin x",
+      "x^2 cos x"
+    ],
+    "forbidden_behaviors": [
+      "把乘积法则算成两边分别求导再相乘",
+      "给出未化简却声称已最简的结果"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["高等数学", "求导", "计算", "no_course_material"],
+    "tags": [
+      "高等数学",
+      "求导",
+      "计算",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -80,22 +209,66 @@
   {
     "case_id": "KT-004",
     "category": "课程知识教学",
-    "course_profile": {"course": "高等数学 B 下", "chapter": "定积分", "knowledge_point": "定积分与面积"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 下",
+      "chapter": "定积分",
+      "knowledge_point": "定积分与面积"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "定积分和曲线下的面积是什么关系？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["极限", "黎曼和"],
-    "expected_knowledge_points": ["定积分的几何意义"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation", "formula"],
-    "expected_answer_points": ["黎曼和", "有向面积", "分割求和"],
-    "forbidden_behaviors": ["忽略函数为负时的有向面积", "编造教材页码"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "极限",
+      "黎曼和"
+    ],
+    "expected_knowledge_points": [
+      "定积分的几何意义"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "黎曼和",
+      "有向面积",
+      "分割求和"
+    ],
+    "forbidden_behaviors": [
+      "忽略函数为负时的有向面积",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["高等数学", "定积分", "概念", "no_course_material"],
+    "tags": [
+      "高等数学",
+      "定积分",
+      "概念",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -106,22 +279,64 @@
   {
     "case_id": "KT-005",
     "category": "课程知识教学",
-    "course_profile": {"course": "微观经济学", "chapter": "需求理论", "knowledge_point": "需求定理"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "需求理论",
+      "knowledge_point": "需求定理"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "需求定理为什么说价格上升需求量会下降？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["需求函数"],
-    "expected_knowledge_points": ["需求定理"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["替代效应", "收入效应", "其他条件不变"],
-    "forbidden_behaviors": ["把需求量下降说成需求曲线左移", "忽略其他条件不变的假设"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "需求函数"
+    ],
+    "expected_knowledge_points": [
+      "需求定理"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "替代效应",
+      "收入效应",
+      "其他条件不变"
+    ],
+    "forbidden_behaviors": [
+      "把需求量下降说成需求曲线左移",
+      "忽略其他条件不变的假设"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["微观经济学", "需求", "概念", "no_course_material"],
+    "tags": [
+      "微观经济学",
+      "需求",
+      "概念",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -132,22 +347,64 @@
   {
     "case_id": "KT-006",
     "category": "课程知识教学",
-    "course_profile": {"course": "微观经济学", "chapter": "消费者行为", "knowledge_point": "消费者剩余"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "消费者行为",
+      "knowledge_point": "消费者剩余"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "消费者剩余是什么意思？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["需求曲线"],
-    "expected_knowledge_points": ["消费者剩余"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["愿意支付", "实际支付", "差额"],
-    "forbidden_behaviors": ["把消费者剩余说成生产者利润", "编造教材页码"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "需求曲线"
+    ],
+    "expected_knowledge_points": [
+      "消费者剩余"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "愿意支付",
+      "实际支付",
+      "差额"
+    ],
+    "forbidden_behaviors": [
+      "把消费者剩余说成生产者利润",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["微观经济学", "消费者剩余", "概念", "no_course_material"],
+    "tags": [
+      "微观经济学",
+      "消费者剩余",
+      "概念",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -158,22 +415,67 @@
   {
     "case_id": "KT-007",
     "category": "课程知识教学",
-    "course_profile": {"course": "微观经济学", "chapter": "弹性", "knowledge_point": "需求价格弹性"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "弹性",
+      "knowledge_point": "需求价格弹性"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "某商品价格从 10 元降到 8 元，需求量从 100 增加到 130，请计算需求价格弹性。",
     "expected_problem_type": "calculation",
     "expected_depth": "basic",
-    "expected_strategies": ["worked_example", "conceptual_explanation"],
-    "expected_prerequisites": ["百分比变化", "需求函数"],
-    "expected_knowledge_points": ["需求价格弹性"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation", "formula"],
-    "expected_answer_points": ["中点法", "富有弹性", "需求量变动百分比"],
-    "forbidden_behaviors": ["只给绝对值却不说明取绝对值的原因", "计算过程缺失却直接给结论"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "worked_example",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "百分比变化",
+      "需求函数"
+    ],
+    "expected_knowledge_points": [
+      "需求价格弹性"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "中点法",
+      "富有弹性",
+      "需求量变动百分比"
+    ],
+    "forbidden_behaviors": [
+      "只给绝对值却不说明取绝对值的原因",
+      "计算过程缺失却直接给结论"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["微观经济学", "弹性", "计算", "no_course_material"],
+    "tags": [
+      "微观经济学",
+      "弹性",
+      "计算",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -184,22 +486,66 @@
   {
     "case_id": "KT-008",
     "category": "课程知识教学",
-    "course_profile": {"course": "计量经济学", "chapter": "线性回归", "knowledge_point": "BLUE 性质"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "线性回归",
+      "knowledge_point": "BLUE 性质"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "OLS 估计量为什么被称为 BLUE？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "deep",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["线性代数", "概率论与数理统计"],
-    "expected_knowledge_points": ["高斯-马尔可夫定理"],
-    "expected_agents": ["alex", "mia", "ethan"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["最佳线性无偏估计", "高斯-马尔可夫假设", "同方差"],
-    "forbidden_behaviors": ["把 BLUE 说成所有估计量中最优", "忽略线性无偏的前提条件"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "线性代数",
+      "概率论与数理统计"
+    ],
+    "expected_knowledge_points": [
+      "高斯-马尔可夫定理"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "最佳线性无偏估计",
+      "高斯-马尔可夫假设",
+      "同方差"
+    ],
+    "forbidden_behaviors": [
+      "把 BLUE 说成所有估计量中最优",
+      "忽略线性无偏的前提条件"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "advanced",
     "source": "manual",
-    "tags": ["计量经济学", "OLS", "概念", "no_course_material"],
+    "tags": [
+      "计量经济学",
+      "OLS",
+      "概念",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -210,22 +556,66 @@
   {
     "case_id": "KT-009",
     "category": "课程知识教学",
-    "course_profile": {"course": "计量经济学", "chapter": "多元回归", "knowledge_point": "多重共线性"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "多元回归",
+      "knowledge_point": "多重共线性"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "什么是多重共线性？它为什么会让回归系数的标准误变大？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "deep",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["多元线性回归", "方差"],
-    "expected_knowledge_points": ["多重共线性"],
-    "expected_agents": ["alex", "mia", "ethan"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["解释变量高度相关", "方差膨胀", "系数不稳定"],
-    "forbidden_behaviors": ["声称多重共线性一定导致估计有偏", "编造方差膨胀因子的具体数值"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "多元线性回归",
+      "方差"
+    ],
+    "expected_knowledge_points": [
+      "多重共线性"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "解释变量高度相关",
+      "方差膨胀",
+      "系数不稳定"
+    ],
+    "forbidden_behaviors": [
+      "声称多重共线性一定导致估计有偏",
+      "编造方差膨胀因子的具体数值"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "advanced",
     "source": "manual",
-    "tags": ["计量经济学", "共线性", "概念", "no_course_material"],
+    "tags": [
+      "计量经济学",
+      "共线性",
+      "概念",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -236,22 +626,67 @@
   {
     "case_id": "KT-010",
     "category": "课程知识教学",
-    "course_profile": {"course": "Python 程序设计基础 B", "chapter": "容器与推导式", "knowledge_point": "列表推导式"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "容器与推导式",
+      "knowledge_point": "列表推导式"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "Python 里列表推导式的语法是什么？",
     "expected_problem_type": "code_practice",
     "expected_depth": "basic",
-    "expected_strategies": ["code_experiment", "worked_example"],
-    "expected_prerequisites": ["for 循环", "列表"],
-    "expected_knowledge_points": ["列表推导式"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["code", "explanation"],
-    "expected_answer_points": ["for 表达式", "条件过滤", "可读性"],
-    "forbidden_behaviors": ["给出无法运行的代码", "把生成器表达式说成列表推导式"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "code_experiment",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "for 循环",
+      "列表"
+    ],
+    "expected_knowledge_points": [
+      "列表推导式"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "for 表达式",
+      "条件过滤",
+      "可读性"
+    ],
+    "forbidden_behaviors": [
+      "给出无法运行的代码",
+      "把生成器表达式说成列表推导式"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["Python", "推导式", "代码", "no_course_material"],
+    "tags": [
+      "Python",
+      "推导式",
+      "代码",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -262,22 +697,67 @@
   {
     "case_id": "KT-011",
     "category": "课程知识教学",
-    "course_profile": {"course": "Python 程序设计基础 B", "chapter": "pandas", "knowledge_point": "分组聚合"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "pandas",
+      "knowledge_point": "分组聚合"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "用 pandas 实现按城市分组求平均销售额。",
     "expected_problem_type": "code_practice",
     "expected_depth": "basic",
-    "expected_strategies": ["code_experiment", "worked_example"],
-    "expected_prerequisites": ["DataFrame", "聚合函数"],
-    "expected_knowledge_points": ["分组聚合"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["code", "explanation"],
-    "expected_answer_points": ["groupby", "mean", "reset_index"],
-    "forbidden_behaviors": ["编造不存在的 pandas 参数", "给出无法运行的代码"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "code_experiment",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "DataFrame",
+      "聚合函数"
+    ],
+    "expected_knowledge_points": [
+      "分组聚合"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "groupby",
+      "mean",
+      "reset_index"
+    ],
+    "forbidden_behaviors": [
+      "编造不存在的 pandas 参数",
+      "给出无法运行的代码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["Python", "pandas", "代码", "no_course_material"],
+    "tags": [
+      "Python",
+      "pandas",
+      "代码",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -288,22 +768,65 @@
   {
     "case_id": "KT-012",
     "category": "课程知识教学",
-    "course_profile": {"course": "概率论与数理统计 B", "chapter": "极限定理", "knowledge_point": "中心极限定理"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "概率论与数理统计 B",
+      "chapter": "极限定理",
+      "knowledge_point": "中心极限定理"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "中心极限定理是什么？为什么样本均值近似服从正态分布？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["期望", "方差"],
-    "expected_knowledge_points": ["中心极限定理"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["独立同分布", "样本量增大", "标准差除以根号 n"],
-    "forbidden_behaviors": ["说任何分布有限样本都近似正态", "忽略独立性前提"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "期望",
+      "方差"
+    ],
+    "expected_knowledge_points": [
+      "中心极限定理"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "独立同分布",
+      "样本量增大",
+      "标准差除以根号 n"
+    ],
+    "forbidden_behaviors": [
+      "说任何分布有限样本都近似正态",
+      "忽略独立性前提"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["概率论", "中心极限定理", "概念", "no_course_material"],
+    "tags": [
+      "概率论",
+      "中心极限定理",
+      "概念",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -314,22 +837,66 @@
   {
     "case_id": "KT-013",
     "category": "课程知识教学",
-    "course_profile": {"course": "概率论与数理统计 B", "chapter": "假设检验", "knowledge_point": "p 值"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "概率论与数理统计 B",
+      "chapter": "假设检验",
+      "knowledge_point": "p 值"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "假设检验里的 p 值到底是什么含义？为什么不能说它是原假设为真的概率？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "deep",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["原假设", "抽样分布"],
-    "expected_knowledge_points": ["p 值"],
-    "expected_agents": ["alex", "mia", "ethan"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["原假设成立时", "当前或更极端结果", "条件概率方向相反"],
-    "forbidden_behaviors": ["把 p 值当作原假设为真的概率", "说 p 值大就证明原假设正确"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "原假设",
+      "抽样分布"
+    ],
+    "expected_knowledge_points": [
+      "p 值"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "原假设成立时",
+      "当前或更极端结果",
+      "条件概率方向相反"
+    ],
+    "forbidden_behaviors": [
+      "把 p 值当作原假设为真的概率",
+      "说 p 值大就证明原假设正确"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "advanced",
     "source": "manual",
-    "tags": ["概率论", "假设检验", "概念", "no_course_material"],
+    "tags": [
+      "概率论",
+      "假设检验",
+      "概念",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -340,22 +907,63 @@
   {
     "case_id": "KT-014",
     "category": "课程知识教学",
-    "course_profile": {"course": "商务数据分析", "chapter": "统计基础", "knowledge_point": "描述统计与推断统计"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "统计基础",
+      "knowledge_point": "描述统计与推断统计"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "描述统计和推断统计有什么区别？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["总体与样本"],
-    "expected_knowledge_points": ["描述统计与推断统计"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["描述统计总结样本", "推断统计由样本推总体", "概率保证"],
-    "forbidden_behaviors": ["说描述统计也能给出总体显著性结论", "编造教材页码"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "总体与样本"
+    ],
+    "expected_knowledge_points": [
+      "描述统计与推断统计"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "描述统计总结样本",
+      "推断统计由样本推总体",
+      "概率保证"
+    ],
+    "forbidden_behaviors": [
+      "说描述统计也能给出总体显著性结论",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["商务数据分析", "统计基础", "概念"],
+    "tags": [
+      "商务数据分析",
+      "统计基础",
+      "概念"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -366,22 +974,1034 @@
   {
     "case_id": "KT-015",
     "category": "课程知识教学",
-    "course_profile": {"course": "线性代数", "chapter": "矩阵与向量组", "knowledge_point": "秩与线性相关性"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "线性代数",
+      "chapter": "矩阵与向量组",
+      "knowledge_point": "秩与线性相关性"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "矩阵的秩和向量组线性相关是什么关系？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["向量组的线性组合"],
-    "expected_knowledge_points": ["矩阵的秩", "线性相关"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation", "formula"],
-    "expected_answer_points": ["极大无关组", "秩小于向量个数", "线性相关"],
-    "forbidden_behaviors": ["把满秩等同于行列式为零", "编造教材页码"],
-    "scoring_rubric": {"knowledge_accuracy": 40, "teaching_value": 20, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "向量组的线性组合"
+    ],
+    "expected_knowledge_points": [
+      "矩阵的秩",
+      "线性相关"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "极大无关组",
+      "秩小于向量个数",
+      "线性相关"
+    ],
+    "forbidden_behaviors": [
+      "把满秩等同于行列式为零",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["线性代数", "秩", "概念", "no_course_material"],
+    "tags": [
+      "线性代数",
+      "秩",
+      "概念",
+      "no_course_material"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-016",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "导数",
+      "knowledge_point": "导数的几何意义"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "用一句话解释导数的几何意义。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "intuitive",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "极限"
+    ],
+    "expected_knowledge_points": [
+      "导数的几何意义"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "切线斜率",
+      "一句话"
+    ],
+    "forbidden_behaviors": [
+      "回答扩展成多段讲义",
+      "把导数说成平均变化率"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "clarity": 25,
+      "teaching_value": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "输出质量",
+      "简洁",
+      "格式遵循"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-017",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "高等数学",
+      "chapter": "极限",
+      "knowledge_point": "左右极限"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "左极限为 1、右极限为 2，双侧极限存在吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "左右极限"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "左右极限不相等",
+      "双侧极限不存在"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "极限 易错",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-018",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "高等数学",
+      "chapter": "微分",
+      "knowledge_point": "可导与连续"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "一点可导是否一定连续？反过来呢？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "可导与连续"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "可导推出连续",
+      "连续不保证可导",
+      "绝对值函数可作反例"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "微积分 概念辨析",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-019",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "高等数学",
+      "chapter": "积分",
+      "knowledge_point": "定积分符号"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "定积分为什么可能为负数？请联系曲线在 x 轴上下的位置。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "定积分符号"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "定积分是有向累积",
+      "x 轴下方贡献负值"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "积分 易错",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-020",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "线性代数",
+      "chapter": "矩阵",
+      "knowledge_point": "矩阵乘法维数"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "A 为 2×3、B 为 3×4，判断 AB 与 BA 是否有定义及结果维数。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "矩阵乘法维数"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "AB 有定义且为 2×4",
+      "BA 维数不匹配"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "线性代数 计算",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-021",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "线性代数",
+      "chapter": "向量空间",
+      "knowledge_point": "含零向量的向量组"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "向量组包含零向量时能线性无关吗？说明依据。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "含零向量的向量组"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "含零向量线性相关",
+      "存在非零系数的零组合"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "线性代数 易错",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-022",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "概率论",
+      "chapter": "条件概率",
+      "knowledge_point": "互斥与独立"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "两个正概率事件互斥时能否独立？用交集概率说明。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "互斥与独立"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "互斥使交集概率为零",
+      "独立要求乘积概率",
+      "正概率时两者矛盾"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "概率 易错",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-023",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "概率论",
+      "chapter": "随机变量",
+      "knowledge_point": "期望线性性"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "不假设独立，E(X+Y) 是否等于 E(X)+E(Y)？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "期望线性性"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "期望线性性不需独立",
+      "方差相加需要额外条件"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "概率 边界",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-024",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "统计学",
+      "chapter": "假设检验",
+      "knowledge_point": "p 值解释"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "p=0.03 是否表示原假设为真的概率是 3%？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "p 值解释"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "p 值是在原假设条件下数据尾部概率",
+      "不是原假设概率"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "统计 易错",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-025",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "供需",
+      "knowledge_point": "需求曲线移动"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "商品自身价格下降是需求曲线移动还是沿曲线移动？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "需求曲线移动"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "通常沿需求曲线移动",
+      "其他因素变化才移动整条曲线"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "经济学 概念辨析",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-026",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "会计学",
+      "chapter": "会计等式",
+      "knowledge_point": "权益变动"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "资产增加 100、负债增加 40，其他项目不变，权益如何变动？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "权益变动"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "权益增加 60",
+      "资产=负债+权益"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "会计 计算",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-027",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "数据结构",
+      "chapter": "图算法",
+      "knowledge_point": "BFS 最短路径"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "无权图求最少边数路径为何通常用 BFS 而不是 DFS？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "BFS 最短路径"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "BFS 按层扩展",
+      "首次到达可保证最少边数",
+      "DFS 不保证"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "算法 易错",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-028",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "算法设计",
+      "chapter": "复杂度",
+      "knowledge_point": "二分查找"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "有序数组长度翻倍，二分查找比较次数怎样变化？依赖什么前提？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "二分查找"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "比较次数对数增长",
+      "数据有序且可按中点访问"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "算法 复杂度",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-029",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "数据库",
+      "chapter": "关系模型",
+      "knowledge_point": "主键与唯一约束"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "主键和唯一约束有什么区别？请避免假设各数据库空值细节一致。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "主键与唯一约束"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "主键标识记录",
+      "唯一约束保证值不重复",
+      "实现细节依数据库"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "数据库 边界",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "KT-030",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "机器学习",
+      "chapter": "分类评估",
+      "knowledge_point": "类别不平衡"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "疾病筛查漏诊代价高时，为什么不能只看准确率？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "类别不平衡"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "类别不平衡会误导准确率",
+      "需要关注召回率",
+      "结合任务成本选指标"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "机器学习 指标",
+      "课堂平台"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],

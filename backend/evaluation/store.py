@@ -26,6 +26,9 @@ async def save_case_result(
     tool_trace: list[dict[str, Any]],
     rule_report: dict[str, Any] | None,
     judge_result: dict[str, Any] | None,
+    model_diagnostics: list[dict[str, Any]] | None = None,
+    knowledge_trace: list[dict[str, Any]] | None = None,
+    citation_audit: dict[str, Any] | None = None,
     task: Any | None = None,
     latency_ms: int | None = None,
     version_set: dict[str, Any] | None = None,
@@ -57,6 +60,9 @@ async def save_case_result(
         # 独立评分消耗单独记账，不混入任务预算，便于成本对比时分别统计。
         "judge_prompt_tokens": int(judge_usage.get("prompt_tokens") or 0),
         "judge_completion_tokens": int(judge_usage.get("completion_tokens") or 0),
+        "model_diagnostics": model_diagnostics or [],
+        "knowledge_trace": knowledge_trace or [],
+        "citation_audit": citation_audit or {},
     }
     case_payload = {
         "category": case.get("category"),
@@ -79,7 +85,7 @@ async def save_case_result(
         source=source,
         task_id=getattr(task, "id", None),
         conversation_id=getattr(task, "conversation_id", None),
-        quality_report=getattr(task, "quality_report", None),
+        quality_report=(getattr(task, "quality_report", None) if status == "completed" else None),
         plan=actual_plan or {},
         messages=messages,
         tool_calls=tool_trace,

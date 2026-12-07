@@ -1,0 +1,7 @@
+{
+  "provider": "ark",
+  "model": "ep-m-20261202122217-c92sl",
+  "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+  "judge": "not_run",
+  "rule_score": "not_applicable_new_interaction_suite"
+}

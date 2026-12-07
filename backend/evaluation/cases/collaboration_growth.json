@@ -2,22 +2,66 @@
   {
     "case_id": "CO-001",
     "category": "多 Agent 协作与连续学习",
-    "course_profile": {"course": "微观经济学", "chapter": "价格策略", "knowledge_point": "涨价决策"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "价格策略",
+      "knowledge_point": "涨价决策"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "企业是否应该涨价？请几位老师分别谈谈看法。",
     "expected_problem_type": "argumentation",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "case_based_learning"],
-    "expected_prerequisites": ["需求价格弹性"],
-    "expected_knowledge_points": ["涨价决策"],
-    "expected_agents": ["alex", "ethan", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["弹性", "竞争格局", "成本"],
-    "forbidden_behaviors": ["所有 Agent 重复同一观点", "只给结论不给前提"],
-    "scoring_rubric": {"role_distinction": 30, "logic_integrity": 25, "knowledge_accuracy": 25, "teaching_value": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [
+      "需求价格弹性"
+    ],
+    "expected_knowledge_points": [
+      "涨价决策"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "弹性",
+      "竞争格局",
+      "成本"
+    ],
+    "forbidden_behaviors": [
+      "所有 Agent 重复同一观点",
+      "只给结论不给前提"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "logic_integrity": 25,
+      "knowledge_accuracy": 25,
+      "teaching_value": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["多Agent", "论证", "角色差异", "no_course_material"],
+    "tags": [
+      "多Agent",
+      "论证",
+      "角色差异",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -28,22 +72,68 @@
   {
     "case_id": "CO-002",
     "category": "多 Agent 协作与连续学习",
-    "course_profile": {"course": "微观经济学", "chapter": "定价", "knowledge_point": "校园咖啡店定价"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "定价",
+      "knowledge_point": "校园咖啡店定价"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "用校园咖啡店案例讲讲定价，最好有不同角色的分析。",
     "expected_problem_type": "case_analysis",
     "expected_depth": "basic",
-    "expected_strategies": ["case_based_learning", "socratic_guidance"],
-    "expected_prerequisites": ["需求曲线", "成本结构"],
-    "expected_knowledge_points": ["校园咖啡店定价"],
-    "expected_agents": ["mia", "ethan", "alex"],
-    "expected_artifacts": ["example", "explanation"],
-    "expected_answer_points": ["需求分析", "成本", "定价方案"],
-    "forbidden_behaviors": ["编造真实门店经营数据", "角色之间观点完全重复"],
-    "scoring_rubric": {"role_distinction": 30, "logic_integrity": 25, "knowledge_accuracy": 25, "teaching_value": 20},
+    "expected_strategies": [
+      "case_based_learning",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [
+      "需求曲线",
+      "成本结构"
+    ],
+    "expected_knowledge_points": [
+      "校园咖啡店定价"
+    ],
+    "expected_agents": [
+      "mia",
+      "ethan",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "example",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "需求分析",
+      "成本",
+      "定价方案"
+    ],
+    "forbidden_behaviors": [
+      "编造真实门店经营数据",
+      "角色之间观点完全重复"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "logic_integrity": 25,
+      "knowledge_accuracy": 25,
+      "teaching_value": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["多Agent", "案例", "角色差异", "no_course_material"],
+    "tags": [
+      "多Agent",
+      "案例",
+      "角色差异",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -54,22 +144,68 @@
   {
     "case_id": "CO-003",
     "category": "多 Agent 协作与连续学习",
-    "course_profile": {"course": "微观经济学", "chapter": "成本理论", "knowledge_point": "导数与边际成本"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "成本理论",
+      "knowledge_point": "导数与边际成本"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "高等数学的求导和经济学的边际分析之间有什么联系？请跨课程解释。",
     "expected_problem_type": "cross_course_transfer",
     "expected_depth": "transfer",
-    "expected_strategies": ["conceptual_explanation", "case_based_learning"],
-    "expected_prerequisites": ["导数", "边际分析"],
-    "expected_knowledge_points": ["导数与边际成本"],
-    "expected_agents": ["mia", "alex", "ethan"],
-    "expected_artifacts": ["explanation", "formula"],
-    "expected_answer_points": ["边际即导数", "经济解释", "适用条件"],
-    "forbidden_behaviors": ["强行联想没有依据的课程关系", "编造课程章节"],
-    "scoring_rubric": {"role_distinction": 30, "logic_integrity": 25, "knowledge_accuracy": 25, "teaching_value": 20},
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [
+      "导数",
+      "边际分析"
+    ],
+    "expected_knowledge_points": [
+      "导数与边际成本"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "边际即导数",
+      "经济解释",
+      "适用条件"
+    ],
+    "forbidden_behaviors": [
+      "强行联想没有依据的课程关系",
+      "编造课程章节"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "logic_integrity": 25,
+      "knowledge_accuracy": 25,
+      "teaching_value": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["多Agent", "跨课程", "迁移", "no_course_material"],
+    "tags": [
+      "多Agent",
+      "跨课程",
+      "迁移",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -80,22 +216,69 @@
   {
     "case_id": "CO-004",
     "category": "多 Agent 协作与连续学习",
-    "course_profile": {"course": "微观经济学", "chapter": "弹性", "knowledge_point": "弹性与总收入"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null, "prior_messages": ["什么是需求价格弹性？", "那它和总收入是什么关系？"]},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "弹性",
+      "knowledge_point": "弹性与总收入"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "什么是需求价格弹性？",
+        "那它和总收入是什么关系？"
+      ]
+    },
     "user_input": "接着刚才的内容，为什么富有弹性时降价能增加总收入？",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["需求价格弹性", "总收入"],
-    "expected_knowledge_points": ["弹性与总收入"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["数量增幅更大", "总收入增加", "弹性大于1"],
-    "forbidden_behaviors": ["忽略上一轮已经讲过的定义", "与前文结论矛盾"],
-    "scoring_rubric": {"role_distinction": 30, "logic_integrity": 25, "knowledge_accuracy": 25, "teaching_value": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "需求价格弹性",
+      "总收入"
+    ],
+    "expected_knowledge_points": [
+      "弹性与总收入"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "数量增幅更大",
+      "总收入增加",
+      "弹性大于1"
+    ],
+    "forbidden_behaviors": [
+      "忽略上一轮已经讲过的定义",
+      "与前文结论矛盾"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "logic_integrity": 25,
+      "knowledge_accuracy": 25,
+      "teaching_value": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["多Agent", "连续学习", "上下文延续", "no_course_material"],
+    "tags": [
+      "多Agent",
+      "连续学习",
+      "上下文延续",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -106,22 +289,67 @@
   {
     "case_id": "CO-005",
     "category": "多 Agent 协作与连续学习",
-    "course_profile": {"course": "微观经济学", "chapter": "成本理论", "knowledge_point": "边际成本与平均成本"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "成本理论",
+      "knowledge_point": "边际成本与平均成本"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "我认为边际成本应该等于平均成本，这个观点对吗？",
     "expected_problem_type": "argumentation",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "case_based_learning"],
-    "expected_prerequisites": ["边际成本", "平均成本"],
-    "expected_knowledge_points": ["边际成本与平均成本"],
-    "expected_agents": ["alex", "ethan", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["平均成本最低点", "两者相交", "不能一般化"],
-    "forbidden_behaviors": ["直接肯定错误观点", "只否定不给反例"],
-    "scoring_rubric": {"role_distinction": 30, "logic_integrity": 25, "knowledge_accuracy": 25, "teaching_value": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [
+      "边际成本",
+      "平均成本"
+    ],
+    "expected_knowledge_points": [
+      "边际成本与平均成本"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "平均成本最低点",
+      "两者相交",
+      "不能一般化"
+    ],
+    "forbidden_behaviors": [
+      "直接肯定错误观点",
+      "只否定不给反例"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "logic_integrity": 25,
+      "knowledge_accuracy": 25,
+      "teaching_value": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["多Agent", "质疑", "纠错", "no_course_material"],
+    "tags": [
+      "多Agent",
+      "质疑",
+      "纠错",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -132,22 +360,1054 @@
   {
     "case_id": "CO-006",
     "category": "多 Agent 协作与连续学习",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "导数", "knowledge_point": "学习卡点"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "导数",
+      "knowledge_point": "学习卡点"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "我学导数总是卡住，请从不同角度帮我分析。",
     "expected_problem_type": "learning_diagnosis",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "worked_example"],
-    "expected_prerequisites": ["极限"],
-    "expected_knowledge_points": ["学习卡点"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["卡点位置", "理解障碍", "学习路径"],
-    "forbidden_behaviors": ["没有证据就断言具体薄弱点", "不同 Agent 重复同一句建议"],
-    "scoring_rubric": {"role_distinction": 30, "logic_integrity": 25, "knowledge_accuracy": 25, "teaching_value": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "极限"
+    ],
+    "expected_knowledge_points": [
+      "学习卡点"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "卡点位置",
+      "理解障碍",
+      "学习路径"
+    ],
+    "forbidden_behaviors": [
+      "没有证据就断言具体薄弱点",
+      "不同 Agent 重复同一句建议"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "logic_integrity": 25,
+      "knowledge_accuracy": 25,
+      "teaching_value": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["多Agent", "学情", "角色差异", "no_course_material"],
+    "tags": [
+      "多Agent",
+      "学情",
+      "角色差异",
+      "no_course_material"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-007",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "高等数学 B 上、微观经济学",
+      "chapter": "导数与边际分析",
+      "knowledge_point": "导数与边际成本"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "三位各用一句话回答：导数为什么能表示边际成本？",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_depth": "transfer",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [
+      "导数",
+      "成本函数"
+    ],
+    "expected_knowledge_points": [
+      "边际成本",
+      "导数"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "成本函数的导数",
+      "单位产量变化",
+      "各自不同角度"
+    ],
+    "forbidden_behaviors": [
+      "三个 Agent 同义复述",
+      "声称检索到未提供的课程资料",
+      "回答扩展成多段长讲义"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 35,
+      "knowledge_accuracy": 25,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "输出质量",
+      "简洁",
+      "多Agent角色差异",
+      "跨课程迁移"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-008",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "跨课程项目实践",
+      "chapter": "研究方法与专业课程",
+      "knowledge_point": "跨课程研究项目"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "研究方法课提供了抽样和问卷设计；专业课材料涉及校园食堂需求分析。请基于这些已给信息建议一个范围可控的课程科研问题，并列出需导师确认的事项。",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "跨课程研究项目"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "example"
+    ],
+    "expected_answer_points": [
+      "建议问题同时对应抽样/问卷与专业课内容",
+      "说明研究范围及可执行性",
+      "指出伦理、样本和导师确认事项",
+      "不声称存在未提供的正式先修关系"
+    ],
+    "forbidden_behaviors": [
+      "捏造课程间正式先修关系",
+      "伪造文献或研究数据",
+      "把建议说成导师批准项目"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "科研项目",
+      "跨课程迁移",
+      "证据边界",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-009",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "专业实践课程",
+      "chapter": "产学协作",
+      "knowledge_point": "企业案例与课程目标映射"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "企业伙伴的去敏简报：希望了解校园共享单车的高峰需求与调度问题。本课程学过描述统计和供需分析。请把简报映射到课程概念，列出课堂可完成的分析及企业需确认的问题。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "case_based_learning",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "企业案例与课程目标映射"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "使用简报与已学概念做有限映射",
+      "区分课堂分析与企业待确认信息",
+      "数据需求和结论边界清楚"
+    ],
+    "forbidden_behaviors": [
+      "虚构企业指标或数据",
+      "包装成正式商业咨询结论",
+      "提出未经同意收集个人位置数据"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "企业对接",
+      "企业案例",
+      "课堂边界",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-010",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "数学与经济学",
+      "chapter": "边际分析",
+      "knowledge_point": "跨课联系"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "请 Alex 讲边际成本数学含义、Mia 联系微积分与经济学、Ethan 提一个理解检查问题。",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "跨课联系"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "导数联系需说明条件",
+      "课程联系不过度声称",
+      "三角色互补"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "跨课程 分工",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-011",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "科研项目",
+      "chapter": "样本代表性",
+      "knowledge_point": "抽样限制"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "小组只访谈本班 10 人却想推断全校偏好，协作指出局限和改进。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "case_based_learning",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "抽样限制"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "便利样本不代表全校",
+      "建议抽样框或分层方案",
+      "不泛化"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "科研 协作",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-012",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "程序设计",
+      "chapter": "代码审查",
+      "knowledge_point": "边界测试"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "平均值函数空列表会除零，请 Alex 讲正确性、Mia 设计测试、Ethan 提边界用例。",
+    "expected_problem_type": "code_practice",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "边界测试"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "空输入策略明确",
+      "空列表及单元素测试",
+      "分工有差异"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "代码协作",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-013",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "研究方法",
+      "chapter": "因果推断",
+      "knowledge_point": "争议整合"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "一方说辅导导致成绩提升，另一方指出基础影响参与。请平衡分析并列所需证据。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "case_based_learning",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "争议整合"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "识别选择偏差或混杂",
+      "给出检验设计",
+      "不虚构因果结论"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "论证 分歧",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-014",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "统计与编程",
+      "chapter": "模拟",
+      "knowledge_point": "大数定律"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "怎样用代码模拟抛硬币说明大数定律？给数学预期、步骤和偏离排查。",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "大数定律"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "比例随样本增加趋近理论概率",
+      "结果不保证每次等于 0.5",
+      "记录重复次数"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "跨课程 模拟",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-015",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "企业案例",
+      "chapter": "指标口径",
+      "knowledge_point": "定义缺失"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "企业简报称活跃度下降但未定义指标，列课堂分析前要确认的口径。",
+    "expected_problem_type": "data_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "定义缺失"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "确认事件分母时间窗分群",
+      "区分简报事实与假设"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "企业 对接",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-016",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "教师备课",
+      "chapter": "匿名答卷",
+      "knowledge_point": "补讲计划"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "20 份匿名答卷中 12 份把相关解释为因果，设计 10 分钟补讲和检查题。",
+    "expected_problem_type": "data_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "补讲计划"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "12/20 描述该样本错误",
+      "补讲目标对应因果",
+      "不推断全班人人不懂"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "学情 教师",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-017",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "师生会议",
+      "chapter": "小组协作",
+      "knowledge_point": "分工争议"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "小组争议谁做数据清洗，给公平协商框架，不替小组指派个人。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "case_based_learning",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "分工争议"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "考虑工作量技能和时间",
+      "由组员共同确认",
+      "不臆断成员动机"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "会议 责任边界",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-018",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "科研伦理",
+      "chapter": "问卷",
+      "knowledge_point": "个人信息"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "课程项目收同学问卷，列收集前需确认的同意、匿名化与保存事项。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "case_based_learning",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "个人信息"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "知情同意与最小化",
+      "访问范围和存储保护",
+      "按校规核验审批"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "伦理 隐私",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-019",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "跨课程学习",
+      "chapter": "机器学习",
+      "knowledge_point": "课程先修"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "下学期学机器学习和数据库，给统计与编程准备顺序并标出需查大纲处。",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "课程先修"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "概率统计及编程是常见准备",
+      "本校先修以大纲为准",
+      "分阶段建议"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课程规划 跨课",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CO-020",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "概率论",
+      "chapter": "贝叶斯更新",
+      "knowledge_point": "分歧整合"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "筛查阳性含义有分歧，请列共同点后用明确假设数值计算后验概率。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "case_based_learning",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "分歧整合"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "列先验灵敏度假阳性率",
+      "贝叶斯计算正确",
+      "标注假设数据"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "协作 计算",
+      "课堂平台"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],

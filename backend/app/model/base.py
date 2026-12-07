@@ -61,9 +61,20 @@ class ModelStreamChunk:
 
 
 class ModelError(RuntimeError):
-    def __init__(self, message: str, kind: str = "model_error") -> None:
+    def __init__(
+        self,
+        message: str,
+        kind: str = "model_error",
+        *,
+        diagnostics: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(message)
         self.kind = kind
+        self.diagnostics = diagnostics or {}
+
+    def to_diagnostic(self) -> dict[str, Any]:
+        """Return only the provider's pre-sanitized operational metadata."""
+        return {"kind": self.kind, **self.diagnostics}
 
 
 class ModelProvider(Protocol):

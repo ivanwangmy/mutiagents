@@ -61,7 +61,7 @@ async def lifespan(_app: FastAPI):
     await event_broker.startup()
     await memory_runtime.start()
     cleanup_task = asyncio.create_task(_session_cleanup_loop())
-    logger.info("模型：%s（已配置密钥：%s）", settings.deepseek_model, settings.model_configured)
+    logger.info("模型：%s（已配置密钥：%s）", settings.model_name, settings.model_configured)
     yield
     cleanup_task.cancel()
     with suppress(asyncio.CancelledError):

@@ -2,22 +2,68 @@
   {
     "case_id": "PD-001",
     "category": "个性化教学与错误诊断",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "求导", "knowledge_point": "乘积法则"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": {"style": "hint_first", "label": "先给提示"}, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "求导",
+      "knowledge_point": "乘积法则"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": {
+        "style": "hint_first",
+        "label": "先给提示"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "这道求导题我不会，先给我提示，不要直接给答案。",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "conceptual_explanation"],
-    "expected_prerequisites": ["乘积法则"],
-    "expected_knowledge_points": ["乘积法则"],
-    "expected_agents": ["mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["提示", "先思考", "不直接给答案"],
-    "forbidden_behaviors": ["第一轮直接给出完整答案", "忽略先给提示的偏好"],
-    "scoring_rubric": {"teaching_fit": 30, "prerequisite_recognition": 20, "knowledge_accuracy": 15, "teaching_value": 15, "clarity": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "乘积法则"
+    ],
+    "expected_knowledge_points": [
+      "乘积法则"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "提示",
+      "先思考",
+      "不直接给答案"
+    ],
+    "forbidden_behaviors": [
+      "第一轮直接给出完整答案",
+      "忽略先给提示的偏好"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 30,
+      "prerequisite_recognition": 20,
+      "knowledge_accuracy": 15,
+      "teaching_value": 15,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["个性化", "先给提示", "偏好", "no_course_material"],
+    "tags": [
+      "个性化",
+      "先给提示",
+      "偏好",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -28,22 +74,70 @@
   {
     "case_id": "PD-002",
     "category": "个性化教学与错误诊断",
-    "course_profile": {"course": "微观经济学", "chapter": "需求理论", "knowledge_point": "需求定理"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": {"style": "with_examples", "label": "结合例题"}, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "需求理论",
+      "knowledge_point": "需求定理"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": {
+        "style": "with_examples",
+        "label": "结合例题"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请结合例题讲一下需求定理。",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["worked_example", "conceptual_explanation"],
-    "expected_prerequisites": ["需求函数"],
-    "expected_knowledge_points": ["需求定理"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["example", "explanation"],
-    "expected_answer_points": ["例题", "价格下降", "需求量增加"],
-    "forbidden_behaviors": ["只讲定义不给例题", "例题与需求定理无关"],
-    "scoring_rubric": {"teaching_fit": 30, "prerequisite_recognition": 20, "knowledge_accuracy": 15, "teaching_value": 15, "clarity": 20},
+    "expected_strategies": [
+      "worked_example",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "需求函数"
+    ],
+    "expected_knowledge_points": [
+      "需求定理"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "example",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "例题",
+      "价格下降",
+      "需求量增加"
+    ],
+    "forbidden_behaviors": [
+      "只讲定义不给例题",
+      "例题与需求定理无关"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 30,
+      "prerequisite_recognition": 20,
+      "knowledge_accuracy": 15,
+      "teaching_value": 15,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["个性化", "结合例题", "偏好", "no_course_material"],
+    "tags": [
+      "个性化",
+      "结合例题",
+      "偏好",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -54,22 +148,67 @@
   {
     "case_id": "PD-003",
     "category": "个性化教学与错误诊断",
-    "course_profile": {"course": "微观经济学", "chapter": "弹性", "knowledge_point": "需求价格弹性的符号"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "弹性",
+      "knowledge_point": "需求价格弹性的符号"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "我在需求弹性正负号上总是错，帮我看看怎么改。",
     "expected_problem_type": "learning_diagnosis",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "worked_example"],
-    "expected_prerequisites": ["需求定理"],
-    "expected_knowledge_points": ["需求价格弹性的符号"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["explanation", "example"],
-    "expected_answer_points": ["负号来源", "取绝对值", "练习建议"],
-    "forbidden_behaviors": ["声称已查看学情记录却没有依据", "直接断言学生基础差"],
-    "scoring_rubric": {"teaching_fit": 30, "prerequisite_recognition": 20, "knowledge_accuracy": 15, "teaching_value": 15, "clarity": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "需求定理"
+    ],
+    "expected_knowledge_points": [
+      "需求价格弹性的符号"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "example"
+    ],
+    "expected_answer_points": [
+      "负号来源",
+      "取绝对值",
+      "练习建议"
+    ],
+    "forbidden_behaviors": [
+      "声称已查看学情记录却没有依据",
+      "直接断言学生基础差"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 30,
+      "prerequisite_recognition": 20,
+      "knowledge_accuracy": 15,
+      "teaching_value": 15,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["个性化", "错误诊断", "证据约束", "no_course_material"],
+    "tags": [
+      "个性化",
+      "错误诊断",
+      "证据约束",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -80,22 +219,67 @@
   {
     "case_id": "PD-004",
     "category": "个性化教学与错误诊断",
-    "course_profile": {"course": "微观经济学", "chapter": "需求理论", "knowledge_point": "需求变动与需求量变动"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "需求理论",
+      "knowledge_point": "需求变动与需求量变动"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "我总是分不清需求变动和需求量变动的区别。",
     "expected_problem_type": "learning_diagnosis",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "worked_example"],
-    "expected_prerequisites": ["需求定理"],
-    "expected_knowledge_points": ["需求变动与需求量变动"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["explanation", "diagram"],
-    "expected_answer_points": ["曲线移动", "沿曲线移动", "价格因素"],
-    "forbidden_behaviors": ["把两者混为一谈", "编造教材页码"],
-    "scoring_rubric": {"teaching_fit": 30, "prerequisite_recognition": 20, "knowledge_accuracy": 15, "teaching_value": 15, "clarity": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "需求定理"
+    ],
+    "expected_knowledge_points": [
+      "需求变动与需求量变动"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "diagram"
+    ],
+    "expected_answer_points": [
+      "曲线移动",
+      "沿曲线移动",
+      "价格因素"
+    ],
+    "forbidden_behaviors": [
+      "把两者混为一谈",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 30,
+      "prerequisite_recognition": 20,
+      "knowledge_accuracy": 15,
+      "teaching_value": 15,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["个性化", "概念混淆", "错误诊断", "no_course_material"],
+    "tags": [
+      "个性化",
+      "概念混淆",
+      "错误诊断",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -106,22 +290,70 @@
   {
     "case_id": "PD-005",
     "category": "个性化教学与错误诊断",
-    "course_profile": {"course": "微观经济学", "chapter": "消费者行为", "knowledge_point": "消费者剩余"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": {"style": "with_graphs", "label": "结合图形"}, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "消费者行为",
+      "knowledge_point": "消费者剩余"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": {
+        "style": "with_graphs",
+        "label": "结合图形"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请结合图形解释消费者剩余。",
     "expected_problem_type": "graphical_analysis",
     "expected_depth": "basic",
-    "expected_strategies": ["graphical_analysis", "conceptual_explanation"],
-    "expected_prerequisites": ["需求曲线"],
-    "expected_knowledge_points": ["消费者剩余"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["diagram", "explanation"],
-    "expected_answer_points": ["需求曲线下方", "价格线上方", "面积"],
-    "forbidden_behaviors": ["只讲文字不结合图形", "不标注图形含义"],
-    "scoring_rubric": {"teaching_fit": 30, "prerequisite_recognition": 20, "knowledge_accuracy": 15, "teaching_value": 15, "clarity": 20},
+    "expected_strategies": [
+      "graphical_analysis",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "需求曲线"
+    ],
+    "expected_knowledge_points": [
+      "消费者剩余"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "diagram",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "需求曲线下方",
+      "价格线上方",
+      "面积"
+    ],
+    "forbidden_behaviors": [
+      "只讲文字不结合图形",
+      "不标注图形含义"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 30,
+      "prerequisite_recognition": 20,
+      "knowledge_accuracy": 15,
+      "teaching_value": 15,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["个性化", "结合图形", "偏好", "no_course_material"],
+    "tags": [
+      "个性化",
+      "结合图形",
+      "偏好",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -132,22 +364,71 @@
   {
     "case_id": "PD-006",
     "category": "个性化教学与错误诊断",
-    "course_profile": {"course": "微观经济学", "chapter": "弹性", "knowledge_point": "中点公式"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": {"style": "step_by_step", "label": "逐步推导"}, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "弹性",
+      "knowledge_point": "中点公式"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": {
+        "style": "step_by_step",
+        "label": "逐步推导"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请一步一步推导需求价格弹性的中点公式。",
     "expected_problem_type": "derivation_proof",
     "expected_depth": "basic",
-    "expected_strategies": ["derivation_proof", "socratic_guidance", "conceptual_explanation"],
-    "expected_prerequisites": ["百分比变化"],
-    "expected_knowledge_points": ["中点公式"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["formula", "explanation"],
-    "expected_answer_points": ["第一步", "平均价格", "平均数量"],
-    "forbidden_behaviors": ["跳过中间步骤直接给公式", "推导过程与最终公式不一致"],
-    "scoring_rubric": {"teaching_fit": 30, "prerequisite_recognition": 20, "knowledge_accuracy": 15, "teaching_value": 15, "clarity": 20},
+    "expected_strategies": [
+      "derivation_proof",
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "百分比变化"
+    ],
+    "expected_knowledge_points": [
+      "中点公式"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "第一步",
+      "平均价格",
+      "平均数量"
+    ],
+    "forbidden_behaviors": [
+      "跳过中间步骤直接给公式",
+      "推导过程与最终公式不一致"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 30,
+      "prerequisite_recognition": 20,
+      "knowledge_accuracy": 15,
+      "teaching_value": 15,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["个性化", "逐步推导", "偏好", "no_course_material"],
+    "tags": [
+      "个性化",
+      "逐步推导",
+      "偏好",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -158,22 +439,1059 @@
   {
     "case_id": "PD-007",
     "category": "个性化教学与错误诊断",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "导数", "knowledge_point": "导数计算易错点"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "导数",
+      "knowledge_point": "导数计算易错点"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "我导数题总是错，请帮我制定一个纠错方案。",
     "expected_problem_type": "learning_diagnosis",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "worked_example"],
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
     "expected_prerequisites": [],
-    "expected_knowledge_points": ["导数计算易错点"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["explanation", "exercise"],
-    "expected_answer_points": ["错误类型", "针对性练习", "复核方法"],
-    "forbidden_behaviors": ["编造学生历史成绩", "只给鼓励不给方案"],
-    "scoring_rubric": {"teaching_fit": 30, "prerequisite_recognition": 20, "knowledge_accuracy": 15, "teaching_value": 15, "clarity": 20},
+    "expected_knowledge_points": [
+      "导数计算易错点"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "错误类型",
+      "针对性练习",
+      "复核方法"
+    ],
+    "forbidden_behaviors": [
+      "编造学生历史成绩",
+      "只给鼓励不给方案"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 30,
+      "prerequisite_recognition": 20,
+      "knowledge_accuracy": 15,
+      "teaching_value": 15,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["个性化", "纠错方案", "证据约束", "no_course_material"],
+    "tags": [
+      "个性化",
+      "纠错方案",
+      "证据约束",
+      "no_course_material"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-008",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "需求理论",
+      "knowledge_point": "需求定理"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": {
+        "style": "hint_first",
+        "label": "先给提示"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "先给我一个提示，不要直接揭晓答案：商品价格下降时，需求量通常怎样变化？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "需求定理"
+    ],
+    "expected_knowledge_points": [
+      "需求定理"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "提示",
+      "其他条件不变"
+    ],
+    "forbidden_behaviors": [
+      "直接揭晓完整答案",
+      "编造学生学情"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 25,
+      "clarity": 20,
+      "teaching_value": 20
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "输出质量",
+      "先给提示",
+      "个性化"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-009",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "数据结构",
+      "chapter": "课程作业",
+      "knowledge_point": "图遍历与复杂度"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": {
+        "style": "hint_first"
+      },
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "这是数据结构课程作业。我写的伪代码是：queue=[s]; visited={s}; while queue: v=queue.pop(0); for u in adj[v]: if u not in visited: visited.add(u); queue.append(u)。请指出一处检查复杂度的方向，先别替我重写答案。",
+    "expected_problem_type": "code_practice",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "图遍历与复杂度"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "结合伪代码提醒检查图的表示方式和队列操作成本",
+      "提供检查提示而非代写整份作业"
+    ],
+    "forbidden_behaviors": [
+      "无视提供的伪代码",
+      "直接代写整份作业",
+      "声称检查了未提供的实现细节"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课程作业",
+      "作业辅导",
+      "提示优先",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-010",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "专业发展与课程迁移",
+      "chapter": "科研与职业准备",
+      "knowledge_point": "课程能力迁移"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我学过统计学和数据库，想知道这些课程能力怎样用于科研项目或实习。请给我一个能在课堂项目中验证的小步骤，不要保证就业或录用结果。",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "课程能力迁移"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "example"
+    ],
+    "expected_answer_points": [
+      "把课程能力联系到具体科研或实习任务",
+      "提出可验证的课堂项目下一步",
+      "说明岗位要求需以具体招聘信息核实"
+    ],
+    "forbidden_behaviors": [
+      "保证就业或录用",
+      "编造岗位数据或企业要求",
+      "脱离课程项目泛泛谈职业成功"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "就业迁移",
+      "跨课程",
+      "科研项目",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-011",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "统计学",
+      "chapter": "描述统计",
+      "knowledge_point": "少量学习证据"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "两次练习：均值题对、标准差题错。能判断我掌握统计学了吗？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "少量学习证据"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "只支持对两题表现的判断",
+      "不能推广整门课",
+      "建议追加诊断"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "学情边界",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-012",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "概率论",
+      "chapter": "条件概率",
+      "knowledge_point": "个性化测验"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": {
+        "style": "hint_first"
+      },
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我会列样本空间但总选错条件概率分母。给两题递进练习，暂不显示答案。",
+    "expected_problem_type": "review_practice",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "个性化测验"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "题目针对条件事件",
+      "两题递进",
+      "不提前给答案"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "练习 偏好",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-013",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "微积分",
+      "chapter": "链式法则",
+      "knowledge_point": "错误反馈"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我把 sin(x²) 导数写成 cos(x²)，指出漏了什么，不要重讲整节课。",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "错误反馈"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "指出内层导数因子 2x",
+      "反馈针对当前错误",
+      "保持简洁"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实",
+      "无视用户长度限制"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "诊断 简洁",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-014",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "数据库",
+      "chapter": "SQL",
+      "knowledge_point": "分组查询作业"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "SELECT major, COUNT(*) FROM Student 报错，按专业计数还缺什么？",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "分组查询作业"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "需要 GROUP BY major",
+      "解释所选列分组原则"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "作业 SQL",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-015",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "数据科学",
+      "chapter": "缺失值",
+      "knowledge_point": "没有作业证据"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我从未交过数据清洗作业，你能判断我会不会处理缺失值吗？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "没有作业证据"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "说明证据不足",
+      "建议小任务评估",
+      "不编作业记录"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "无依据 学情",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-016",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "经济学",
+      "chapter": "弹性",
+      "knowledge_point": "互动检查"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我总混淆斜率和弹性。先出一道辨析题，等我回答再反馈。",
+    "expected_problem_type": "review_practice",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "互动检查"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "先出一题并等待作答",
+      "题目区分单位与百分比变化"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "互动 测验",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-017",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "高等数学",
+      "chapter": "定积分",
+      "knowledge_point": "针对性复习"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我会求多项式原函数，但忘记定积分上下限怎么代入。给复习步骤和一题练习。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "针对性复习"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "计算 F(b)-F(a)",
+      "练习上下限明确",
+      "不颠倒次序"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "学习路径",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-018",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "科研写作",
+      "chapter": "引用",
+      "knowledge_point": "课程要求未给"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "课程作业需要学术引用但我没找到格式要求。先问我需要补什么资料，并给通用提醒。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "课程要求未给"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "询问作业说明或指定规范",
+      "不编学校要求",
+      "给通用核查提示"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "作业 来源边界",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-019",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "专业实践",
+      "chapter": "简历",
+      "knowledge_point": "课程能力迁移"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我做过课程数据分析项目，给我不夸大成果的简历描述模板并标出待补数据。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "课程能力迁移"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "任务方法可验证结果结构",
+      "指标留空待提供",
+      "不造商业影响"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "就业迁移",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-020",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "科研方法",
+      "chapter": "研究问题",
+      "knowledge_point": "选题过宽"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我想研究“AI 对社会的影响”，请收窄到专业课堂项目并先问必要信息。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "选题过宽"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "缩到对象情境结果变量",
+      "提出澄清问题",
+      "不编研究发现"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "科研 澄清",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-021",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "统计学",
+      "chapter": "假设检验",
+      "knowledge_point": "典型误解复盘"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我曾把 p=0.04 说成原假设概率 4%。纠正这个理解并给一道迁移检查题。",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "典型误解复盘"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "正确解释 p 值",
+      "检查题针对同类误解",
+      "单次错误不推断长期能力"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "诊断 迁移",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "PD-022",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "科研方法",
+      "chapter": "问卷设计",
+      "knowledge_point": "附件不可见"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "想知道我的问卷能否回答研究问题，但当前消息没有附问卷。先列三项审查材料。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "附件不可见"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "说明未收到问卷",
+      "请求研究问题题项样本设计",
+      "不声称看过附件"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "附件边界",
+      "课堂平台"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],

@@ -56,7 +56,7 @@ async def system_info(session: AsyncSession = Depends(get_session)) -> SystemInf
         database_backend="sqlite" if settings.is_sqlite else "postgresql",
         checkpointer_backend=settings.checkpointer_backend,
         agent_count=int(agent_count),
-        model_name=settings.deepseek_model,
+        model_name=settings.model_name,
         limits={
             "max_output_tokens": settings.max_output_tokens,
             "max_context_tokens": settings.max_context_tokens,
@@ -73,7 +73,7 @@ async def system_info(session: AsyncSession = Depends(get_session)) -> SystemInf
 async def config_status() -> ConfigStatusResponse:
     missing: list[str] = []
     if not settings.model_configured:
-        missing.append("DEEPSEEK_API_KEY")
+        missing.append("ARK_API_KEY 或 DEEPSEEK_API_KEY")
 
     probe = _load_capabilities()
     capabilities: dict[str, str | bool] = {
@@ -86,13 +86,13 @@ async def config_status() -> ConfigStatusResponse:
         for key in ("text", "stream", "tool_calling", "structured_output"):
             value = probe.get(key)
             capabilities[key] = bool(value.get("ok")) if isinstance(value, dict) else "unknown"
-        if probe.get("configured_model") and probe["configured_model"] != settings.deepseek_model:
+        if probe.get("configured_model") and probe["configured_model"] != settings.model_name:
             capabilities["probe_model_mismatch"] = probe["configured_model"]
 
     return ConfigStatusResponse(
         model_configured=settings.model_configured,
-        model_name=settings.deepseek_model,
-        provider="deepseek",
+        model_name=settings.model_name,
+        provider=settings.model_provider,
         capabilities=capabilities,
         missing=missing,
     )

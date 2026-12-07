@@ -20,6 +20,7 @@ def setup_logging() -> None:
     root.setLevel(settings.log_level.upper())
     root.handlers = [handler]
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpx2").setLevel(logging.WARNING)
     logging.getLogger("openai").setLevel(logging.WARNING)
     _CONFIGURED = True
 

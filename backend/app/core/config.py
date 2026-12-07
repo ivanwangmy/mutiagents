@@ -39,6 +39,12 @@ class Settings(BaseSettings):
     deepseek_model: str = "deepseek-flash"
     deepseek_thinking_enabled: bool = False
 
+    # Volcengine Ark uses the OpenAI-compatible Chat Completions API. Its model
+    # value is usually a deployed endpoint ID (or an Ark model ID).
+    ark_api_key: str = ""
+    ark_base_url: str = "https://ark.cn-beijing.volces.com/api/v3"
+    ark_model: str = ""
+
     max_output_tokens: int = 1600
     max_context_tokens: int = 3000
     task_token_budget: int = 32000
@@ -214,7 +220,23 @@ class Settings(BaseSettings):
 
     @property
     def model_configured(self) -> bool:
-        return bool(self.deepseek_api_key.strip())
+        return bool(self.model_api_key.strip())
+
+    @property
+    def model_provider(self) -> str:
+        return "ark" if self.ark_api_key.strip() else "deepseek"
+
+    @property
+    def model_api_key(self) -> str:
+        return self.ark_api_key.strip() or self.deepseek_api_key.strip()
+
+    @property
+    def model_base_url(self) -> str:
+        return self.ark_base_url if self.ark_api_key.strip() else self.deepseek_base_url
+
+    @property
+    def model_name(self) -> str:
+        return self.ark_model.strip() if self.ark_api_key.strip() else self.deepseek_model
 
     def ensure_data_dir(self) -> None:
         DATA_DIR.mkdir(parents=True, exist_ok=True)

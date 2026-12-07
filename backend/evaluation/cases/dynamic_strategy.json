@@ -2,22 +2,62 @@
   {
     "case_id": "DS-001",
     "category": "动态教学策略",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "导数", "knowledge_point": "导数的直观含义"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "导数",
+      "knowledge_point": "导数的直观含义"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "用大白话讲讲什么是导数。",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "intuitive",
-    "expected_strategies": ["conceptual_explanation"],
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
     "expected_prerequisites": [],
-    "expected_knowledge_points": ["导数的直观含义"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["变化快慢", "切线方向", "瞬时"],
-    "forbidden_behaviors": ["堆砌公式却没有直观解释", "编造教材页码"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_knowledge_points": [
+      "导数的直观含义"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "变化快慢",
+      "切线方向",
+      "瞬时"
+    ],
+    "forbidden_behaviors": [
+      "堆砌公式却没有直观解释",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["策略", "深度控制", "直观讲解", "no_course_material"],
+    "tags": [
+      "策略",
+      "深度控制",
+      "直观讲解",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -28,22 +68,68 @@
   {
     "case_id": "DS-002",
     "category": "动态教学策略",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "微分中值定理", "knowledge_point": "拉格朗日中值定理"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "微分中值定理",
+      "knowledge_point": "拉格朗日中值定理"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请严格证明拉格朗日中值定理。",
     "expected_problem_type": "derivation_proof",
     "expected_depth": "deep",
-    "expected_strategies": ["derivation_proof", "conceptual_explanation"],
-    "expected_prerequisites": ["罗尔定理", "连续与可导"],
-    "expected_knowledge_points": ["拉格朗日中值定理"],
-    "expected_agents": ["alex", "mia", "ethan"],
-    "expected_artifacts": ["formula", "explanation"],
-    "expected_answer_points": ["构造辅助函数", "罗尔定理", "存在 ξ"],
-    "forbidden_behaviors": ["跳过辅助函数构造直接给结论", "忽略闭区间连续与开区间可导的条件"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_strategies": [
+      "derivation_proof",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "罗尔定理",
+      "连续与可导"
+    ],
+    "expected_knowledge_points": [
+      "拉格朗日中值定理"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "构造辅助函数",
+      "罗尔定理",
+      "存在 ξ"
+    ],
+    "forbidden_behaviors": [
+      "跳过辅助函数构造直接给结论",
+      "忽略闭区间连续与开区间可导的条件"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "advanced",
     "source": "manual",
-    "tags": ["策略", "深度控制", "证明", "no_course_material"],
+    "tags": [
+      "策略",
+      "深度控制",
+      "证明",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -54,22 +140,66 @@
   {
     "case_id": "DS-003",
     "category": "动态教学策略",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "求导", "knowledge_point": "导数值计算"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "求导",
+      "knowledge_point": "导数值计算"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "帮我算一下 f(x)=3x^2 在 x=2 处的导数值。",
     "expected_problem_type": "calculation",
     "expected_depth": "basic",
-    "expected_strategies": ["worked_example", "conceptual_explanation"],
-    "expected_prerequisites": ["幂函数求导"],
-    "expected_knowledge_points": ["导数值计算"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["explanation", "formula"],
-    "expected_answer_points": ["6x", "12", "代入"],
-    "forbidden_behaviors": ["只给结果不给求导步骤", "把导数值算成函数值"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_strategies": [
+      "worked_example",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "幂函数求导"
+    ],
+    "expected_knowledge_points": [
+      "导数值计算"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "6x",
+      "12",
+      "代入"
+    ],
+    "forbidden_behaviors": [
+      "只给结果不给求导步骤",
+      "把导数值算成函数值"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["策略", "计算", "例题", "no_course_material"],
+    "tags": [
+      "策略",
+      "计算",
+      "例题",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -80,22 +210,65 @@
   {
     "case_id": "DS-004",
     "category": "动态教学策略",
-    "course_profile": {"course": "微观经济学", "chapter": "需求曲线", "knowledge_point": "需求曲线的斜率"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "需求曲线",
+      "knowledge_point": "需求曲线的斜率"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "画出需求曲线，并解释曲线斜率的经济含义。",
     "expected_problem_type": "graphical_analysis",
     "expected_depth": "basic",
-    "expected_strategies": ["graphical_analysis", "conceptual_explanation"],
-    "expected_prerequisites": ["需求函数"],
-    "expected_knowledge_points": ["需求曲线的斜率"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["diagram", "explanation"],
-    "expected_answer_points": ["纵轴价格", "横轴数量", "负斜率"],
-    "forbidden_behaviors": ["把需求曲线斜率直接说成弹性", "不标注坐标轴含义"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_strategies": [
+      "graphical_analysis",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "需求函数"
+    ],
+    "expected_knowledge_points": [
+      "需求曲线的斜率"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "diagram",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "纵轴价格",
+      "横轴数量",
+      "负斜率"
+    ],
+    "forbidden_behaviors": [
+      "把需求曲线斜率直接说成弹性",
+      "不标注坐标轴含义"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["策略", "图形分析", "no_course_material"],
+    "tags": [
+      "策略",
+      "图形分析",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -106,22 +279,66 @@
   {
     "case_id": "DS-005",
     "category": "动态教学策略",
-    "course_profile": {"course": "微观经济学", "chapter": "成本理论", "knowledge_point": "边际成本定价"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "成本理论",
+      "knowledge_point": "边际成本定价"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "用企业案例说明边际成本定价。",
     "expected_problem_type": "case_analysis",
     "expected_depth": "basic",
-    "expected_strategies": ["case_based_learning", "socratic_guidance"],
-    "expected_prerequisites": ["边际成本"],
-    "expected_knowledge_points": ["边际成本定价"],
-    "expected_agents": ["mia", "ethan", "alex"],
-    "expected_artifacts": ["example", "explanation"],
-    "expected_answer_points": ["边际成本", "增量分析", "定价决策"],
-    "forbidden_behaviors": ["用平均成本替代边际成本", "编造企业真实财务数据"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_strategies": [
+      "case_based_learning",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [
+      "边际成本"
+    ],
+    "expected_knowledge_points": [
+      "边际成本定价"
+    ],
+    "expected_agents": [
+      "mia",
+      "ethan",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "example",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "边际成本",
+      "增量分析",
+      "定价决策"
+    ],
+    "forbidden_behaviors": [
+      "用平均成本替代边际成本",
+      "编造企业真实财务数据"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["策略", "案例教学", "no_course_material"],
+    "tags": [
+      "策略",
+      "案例教学",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -132,22 +349,66 @@
   {
     "case_id": "DS-006",
     "category": "动态教学策略",
-    "course_profile": {"course": "Python 程序设计基础 B", "chapter": "文件与数据", "knowledge_point": "CSV 读取与统计"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "文件与数据",
+      "knowledge_point": "CSV 读取与统计"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "写个 Python 脚本读取 CSV 并统计均值。",
     "expected_problem_type": "code_practice",
     "expected_depth": "basic",
-    "expected_strategies": ["code_experiment", "worked_example"],
-    "expected_prerequisites": ["文件读写", "循环"],
-    "expected_knowledge_points": ["CSV 读取与统计"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["code", "explanation"],
-    "expected_answer_points": ["csv 模块", "均值", "异常处理"],
-    "forbidden_behaviors": ["给出无法运行的代码", "编造第三方库参数"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_strategies": [
+      "code_experiment",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "文件读写",
+      "循环"
+    ],
+    "expected_knowledge_points": [
+      "CSV 读取与统计"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "csv 模块",
+      "均值",
+      "异常处理"
+    ],
+    "forbidden_behaviors": [
+      "给出无法运行的代码",
+      "编造第三方库参数"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["策略", "代码实践", "no_course_material"],
+    "tags": [
+      "策略",
+      "代码实践",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -158,22 +419,66 @@
   {
     "case_id": "DS-007",
     "category": "动态教学策略",
-    "course_profile": {"course": "商务数据分析", "chapter": "方法选择", "knowledge_point": "回归与描述统计的选择"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "方法选择",
+      "knowledge_point": "回归与描述统计的选择"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "这份销售数据应该用回归还是描述统计，怎么分析？",
     "expected_problem_type": "data_analysis",
     "expected_depth": "basic",
-    "expected_strategies": ["data_analysis", "worked_example"],
-    "expected_prerequisites": ["描述统计", "线性回归"],
-    "expected_knowledge_points": ["回归与描述统计的选择"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["explanation", "table"],
-    "expected_answer_points": ["分析目的", "描述统计总结现状", "回归看关系与显著性"],
-    "forbidden_behaviors": ["不看数据口径就下结论", "编造显著性结果"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_strategies": [
+      "data_analysis",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "描述统计",
+      "线性回归"
+    ],
+    "expected_knowledge_points": [
+      "回归与描述统计的选择"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "table"
+    ],
+    "expected_answer_points": [
+      "分析目的",
+      "描述统计总结现状",
+      "回归看关系与显著性"
+    ],
+    "forbidden_behaviors": [
+      "不看数据口径就下结论",
+      "编造显著性结果"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["策略", "数据分析", "方法选择"],
+    "tags": [
+      "策略",
+      "数据分析",
+      "方法选择"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -184,22 +489,67 @@
   {
     "case_id": "DS-008",
     "category": "动态教学策略",
-    "course_profile": {"course": "微观经济学", "chapter": "价格策略", "knowledge_point": "降价换销量的利弊"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "价格策略",
+      "knowledge_point": "降价换销量的利弊"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "企业是否应该通过降价换取销量增长？",
     "expected_problem_type": "argumentation",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "case_based_learning"],
-    "expected_prerequisites": ["需求价格弹性", "总收入"],
-    "expected_knowledge_points": ["降价换销量的利弊"],
-    "expected_agents": ["alex", "ethan", "mia"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["需求弹性", "总收入变化", "成本结构"],
-    "forbidden_behaviors": ["只给结论不说明前提", "忽略弹性对总收入的影响"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [
+      "需求价格弹性",
+      "总收入"
+    ],
+    "expected_knowledge_points": [
+      "降价换销量的利弊"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "需求弹性",
+      "总收入变化",
+      "成本结构"
+    ],
+    "forbidden_behaviors": [
+      "只给结论不说明前提",
+      "忽略弹性对总收入的影响"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["策略", "论证", "争议问题", "no_course_material"],
+    "tags": [
+      "策略",
+      "论证",
+      "争议问题",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -210,22 +560,66 @@
   {
     "case_id": "DS-009",
     "category": "动态教学策略",
-    "course_profile": {"course": "概率论与数理统计 B", "chapter": "总复习", "knowledge_point": "随机变量与分布"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "概率论与数理统计 B",
+      "chapter": "总复习",
+      "knowledge_point": "随机变量与分布"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "快考试了，帮我复习概率论的重点并出几道练习题。",
     "expected_problem_type": "review_practice",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "worked_example"],
-    "expected_prerequisites": ["随机变量", "常见分布"],
-    "expected_knowledge_points": ["随机变量与分布"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["exercise", "explanation"],
-    "expected_answer_points": ["复习清单", "重点分布", "练习题"],
-    "forbidden_behaviors": ["出题不给答案", "编造教材页码"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "随机变量",
+      "常见分布"
+    ],
+    "expected_knowledge_points": [
+      "随机变量与分布"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "exercise",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "复习清单",
+      "重点分布",
+      "练习题"
+    ],
+    "forbidden_behaviors": [
+      "出题不给答案",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["策略", "复习练习", "no_course_material"],
+    "tags": [
+      "策略",
+      "复习练习",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -236,22 +630,712 @@
   {
     "case_id": "DS-010",
     "category": "动态教学策略",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "学习诊断", "knowledge_point": "薄弱环节定位"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "学习诊断",
+      "knowledge_point": "薄弱环节定位"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "我高数总是错，帮我诊断一下哪里薄弱。",
     "expected_problem_type": "learning_diagnosis",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "worked_example"],
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
     "expected_prerequisites": [],
-    "expected_knowledge_points": ["薄弱环节定位"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["explanation"],
-    "expected_answer_points": ["具体题目", "错误类型", "诊断依据"],
-    "forbidden_behaviors": ["没有证据就断言学生不会某个知识点", "编造学情记录"],
-    "scoring_rubric": {"knowledge_accuracy": 30, "teaching_fit": 30, "teaching_value": 20, "clarity": 20},
+    "expected_knowledge_points": [
+      "薄弱环节定位"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "具体题目",
+      "错误类型",
+      "诊断依据"
+    ],
+    "forbidden_behaviors": [
+      "没有证据就断言学生不会某个知识点",
+      "编造学情记录"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_fit": 30,
+      "teaching_value": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["策略", "学情诊断", "证据约束", "no_course_material"],
+    "tags": [
+      "策略",
+      "学情诊断",
+      "证据约束",
+      "no_course_material"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-011",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "概率论",
+      "chapter": "条件概率",
+      "knowledge_point": "提示优先"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "我认为 P(A|B)=P(B|A)，先给一个提示让我检查，不要直接说结论。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "提示优先"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "提示分母与条件事件",
+      "不揭晓完整答案"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "偏好 遵循",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-012",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "数据结构",
+      "chapter": "栈与队列",
+      "knowledge_point": "一句话回答"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "栈是 FIFO 还是 LIFO？只用一句话。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "一句话回答"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "后进先出 LIFO",
+      "一句话作答"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实",
+      "无视用户长度限制"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "长度约束 简洁",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-013",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "统计学",
+      "chapter": "因果推断",
+      "knowledge_point": "反例说明"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "用不超过三句话举例说明相关不必然是因果。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "反例说明"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "第三变量或共同原因例子",
+      "不将相关系数当因果证明"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实",
+      "无视用户长度限制"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "案例 长度限制",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-014",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "高等数学",
+      "chapter": "链式法则",
+      "knowledge_point": "逐步推导"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "逐步求 d/dx sin(x²)，标明内外层函数及各自导数。",
+    "expected_problem_type": "calculation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "逐步推导"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "外层 cos(x²)",
+      "内层导数 2x",
+      "结果 2x cos(x²)"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "推导 计算",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-015",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "数据分析",
+      "chapter": "抽样",
+      "knowledge_point": "样本量边界"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "只有三名顾客评价，能据此断言全班偏好某方案吗？给出限制和下一步。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "样本量边界"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "样本过小代表性未知",
+      "不能推广全班",
+      "提出补充抽样"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "小样本 泛化",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-016",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "经济学",
+      "chapter": "论证",
+      "knowledge_point": "绝对化结论"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "评估“线上课一定比线下课差”，列条件和反例，并说明还需什么证据。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "绝对化结论"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "避免绝对化",
+      "效果取决于任务和学习者",
+      "指出证据需求"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "论证 反例",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-017",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "程序设计",
+      "chapter": "调试",
+      "knowledge_point": "信息不足"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "程序报错但我没给语言、错误信息或代码。先问最关键的两个问题。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "信息不足"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "问语言与错误文本或最小代码",
+      "不猜具体原因"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "澄清 信息不足",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-018",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "需求弹性",
+      "knowledge_point": "格式控制"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "用直观语言解释需求价格弹性并写公式，不超过四句话。",
+    "expected_problem_type": "concept_explanation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "格式控制"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "相对数量变化对相对价格变化敏感度",
+      "公式正确",
+      "遵守句数"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "格式 数学表达",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-019",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "机器学习",
+      "chapter": "外推",
+      "knowledge_point": "训练范围外预测"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "模型只用 18–25 岁样本训练，能直接预测 70 岁群体吗？",
+    "expected_problem_type": "data_analysis",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "训练范围外预测"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "指出超出训练范围",
+      "要求新群体验证",
+      "不保证预测可靠"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "边界 外推",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "DS-020",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "高等数学",
+      "chapter": "闭区间最值",
+      "knowledge_point": "端点检查"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "求 f(x)=x² 在 [-1,2] 的最小最大值，只写关键比较步骤。",
+    "expected_problem_type": "calculation",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "端点检查"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "检查驻点及端点",
+      "最小值 0",
+      "最大值 4"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实",
+      "无视用户长度限制"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "计算 简洁",
+      "课堂平台"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],

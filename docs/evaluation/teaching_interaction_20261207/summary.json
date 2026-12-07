@@ -1,0 +1,40 @@
+{
+  "status": "budget_stopped",
+  "planned_tasks": 6,
+  "completed_tasks": 3,
+  "interrupted_tasks": 1,
+  "not_started": [
+    {
+      "group": "INT-03",
+      "turn": 1
+    },
+    {
+      "group": "INT-04",
+      "turn": 1
+    }
+  ],
+  "actual_api_requests": 11,
+  "observed_tokens": 135322,
+  "reserved_tokens": 0,
+  "unknown_usage_requests": 0,
+  "elapsed_ms_sum_including_interrupted": 56020,
+  "public_characters_including_interrupted": 5281,
+  "frozen_files_unchanged": true,
+  "deterministic_checks": {
+    "f_at_3": 9,
+    "derivative_at_3": 6,
+    "delta_exact": "6001/1000000",
+    "difference_quotient_exact": "6001/1000",
+    "invertibility_does_not_imply_identity": {
+      "b": 3,
+      "a_equals_2b": 6
+    }
+  },
+  "task_request_sum_matches_budget": true,
+  "task_token_sum_matches_budget": true,
+  "original_fixture_unchanged": true,
+  "quality_verdict": "not_passed; see visible review; no numerical score",
+  "rule_score": "not_applicable_new_interaction_suite",
+  "r6_3_judge": "not_run",
+  "configured_secret_scan_matches": []
+}

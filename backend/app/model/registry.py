@@ -6,6 +6,7 @@ from app.model.deepseek import DeepSeekProvider
 
 PROVIDER_CLASSES: dict[str, type[DeepSeekProvider]] = {
     "deepseek": DeepSeekProvider,
+    "ark": DeepSeekProvider,
 }
 
 
@@ -19,11 +20,18 @@ class ModelRegistry:
     def config_for(
         *, model: str | None = None, temperature: float = 0.5, max_tokens: int | None = None
     ) -> ModelConfig:
+        # Ark API keys address a deployed inference endpoint, so persona-level
+        # DeepSeek model names must resolve to the configured Ark endpoint ID.
+        effective_model = (
+            settings.model_name
+            if settings.model_provider == "ark"
+            else model or settings.model_name
+        )
         return ModelConfig(
-            provider="deepseek",
-            model=model or settings.deepseek_model,
-            base_url=settings.deepseek_base_url,
-            api_key=settings.deepseek_api_key,
+            provider=settings.model_provider,
+            model=effective_model,
+            base_url=settings.model_base_url,
+            api_key=settings.model_api_key,
             temperature=temperature,
             max_tokens=max_tokens or settings.max_output_tokens,
             thinking_enabled=settings.deepseek_thinking_enabled,
@@ -43,7 +51,12 @@ class ModelRegistry:
         temperature: float = 0.5,
         max_tokens: int | None = None,
     ) -> ModelProvider:
-        key = f"{model or settings.deepseek_model}:{temperature}:{max_tokens or settings.max_output_tokens}"
+        effective_model = (
+            settings.model_name
+            if settings.model_provider == "ark"
+            else model or settings.model_name
+        )
+        key = f"{settings.model_provider}:{effective_model}:{temperature}:{max_tokens or settings.max_output_tokens}"
         provider = self._cache.get(key)
         if provider is None:
             provider = self.create(

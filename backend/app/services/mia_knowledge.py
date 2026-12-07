@@ -54,6 +54,8 @@ async def search_for_current_user(
         if user is None:
             return {
                 "unknown": True,
+                "retrieval_status": "access_denied",
+                "reason": "unauthenticated",
                 "count": 0,
                 "scoped": False,
                 "message": UNSCOPED_MESSAGE,
@@ -75,12 +77,15 @@ async def search_for_current_user(
         except KnowledgeSearchError as exc:
             return {
                 "unknown": True,
+                "retrieval_status": "access_denied" if exc.kind == "permission" else "invalid_request",
+                "reason": exc.kind,
                 "count": 0,
                 "scoped": True,
                 "message": f"专业知识检索被拒绝：{exc}",
                 "results": [],
             }
     data["scoped"] = True
+    data["scope"] = {"school_id": user.school_id, "effective_course_filter": course_id or None}
     data["caller"] = {
         "user_id": user.id,
         "role": user.role,
@@ -107,6 +112,10 @@ def compact_hit(hit: dict[str, Any]) -> dict[str, Any]:
         if item.get("evidence")
     ][:8]
     return {
+        "chunk_id": hit.get("chunk_id"),
+        "knowledge_point_id": point.get("id") if point else None,
+        "course_id": (hit.get("course") or {}).get("id"),
+        "chapter_id": chapter.get("id") or location.get("chapter_id"),
         "knowledge_point": point.get("name") if point else None,
         "point_status": point.get("status") if point else None,
         "snippet": hit.get("content"),
@@ -115,6 +124,7 @@ def compact_hit(hit: dict[str, Any]) -> dict[str, Any]:
         "semantic_score": hit.get("semantic_score"),
         "trust_status": hit.get("trust_status"),
         "source": {
+            "id": source.get("id"),
             "title": source.get("title"),
             "source_type": source.get("source_type"),
             "source_version": source.get("source_version"),

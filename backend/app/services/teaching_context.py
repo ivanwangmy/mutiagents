@@ -616,7 +616,7 @@ def render_for_agent(ctx: TeachingContext, agent_id: str) -> str:
                 + (f"（来源第 {source} 页）" if source else "")
             )
         if ctx.prerequisites:
-            lines.append("已审核先修知识：")
+            lines.append("已审核先修知识（仅知识点层面，不是培养方案先修课程）：")
             for item in ctx.prerequisites:
                 point = item.get("point") or {}
                 lines.append(
@@ -624,7 +624,7 @@ def render_for_agent(ctx: TeachingContext, agent_id: str) -> str:
                     f"证据：{(item.get('evidence') or '无')[:80]}）"
                 )
         else:
-            lines.append("先修关系：无已审核记录，不要虚构先修链。")
+            lines.append("本次自动上下文未匹配先修知识点关系；不代表课程关系表或整个资料库无记录，不要虚构先修链。")
         if ctx.ppt:
             lines.append(f"课件当前页：第 {ctx.ppt.get('current_slide_index')} 页")
     elif agent_id == "mia":

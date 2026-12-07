@@ -88,6 +88,10 @@ async def _handler(arguments: dict[str, Any]) -> dict[str, Any]:
         "mode": data.get("mode", arguments.get("mode", "hybrid")),
         "count": data.get("count", 0),
         "unknown": data.get("unknown", True),
+        "retrieval_status": data.get("retrieval_status"),
+        "reason": data.get("reason"),
+        "coverage": data.get("coverage"),
+        "scope": data.get("scope"),
         "message": data.get("message"),
         "results": hits,
         "retrieval": {
@@ -96,7 +100,10 @@ async def _handler(arguments: dict[str, Any]) -> dict[str, Any]:
             "fallback_reason": retrieval.get("fallback_reason"),
             "semantic_notice": retrieval.get("semantic_notice"),
             "candidate_count": retrieval.get("candidate_count"),
-            "candidate_truncated": retrieval.get("candidate_truncated", False),
+            "candidate_truncated": retrieval.get("candidates_truncated", False),
+            "candidates_truncated": retrieval.get("candidates_truncated"),
+            "keyword_backend": retrieval.get("keyword_backend"),
+            "semantic_backend": retrieval.get("semantic_backend"),
         },
     }
 

@@ -46,6 +46,12 @@ def _payload(scores: dict | None = None, **overrides) -> str:
     return json.dumps(body, ensure_ascii=False)
 
 
+def test_judge_prompt_verifies_delivered_artifacts_not_mentions() -> None:
+    assert "只说“我会出题”“这里有三道题”，或只提到题目主题，不算完成" in JUDGE_SYSTEM_PROMPT
+    assert "工具调用成功不等于用户要求的内容已交付" in JUDGE_SYSTEM_PROMPT
+    assert "明确指出哪些产物已交付、哪些缺失" in JUDGE_SYSTEM_PROMPT
+
+
 class FakeJudge:
     name = "fake-judge"
     supports_native_tools = False
@@ -225,3 +231,18 @@ def test_render_case_prompt_contains_expectations_and_plan() -> None:
 def test_build_messages_without_repair_hint_has_two_messages() -> None:
     messages = build_judge_messages(CASE, actual_output=ANSWER)
     assert [item["role"] for item in messages] == ["system", "user"]
+
+
+def test_judge_receives_learning_evidence_and_classroom_context() -> None:
+    case = copy.deepcopy(CASE)
+    case["context"].update({
+        "scene": "classroom",
+        "ppt_page": 12,
+        "preference": {"style": "hint_first"},
+        "student_evidence": [{"question": "求 x² 的导数", "answer": "x", "correct": False}],
+        "prior_messages": ["我还没有学过乘积法则"],
+    })
+    prompt = render_case_prompt(case, actual_output=ANSWER)
+    payload = json.JSONDecoder().raw_decode(prompt[prompt.index("{"):])[0]
+    assert payload["用例上下文"] == case["context"]
+    assert payload["用例上下文"]["student_evidence"][0]["correct"] is False

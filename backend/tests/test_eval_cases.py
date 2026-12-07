@@ -25,20 +25,20 @@ from evaluation.schema import (
 CASES = load_all_cases()
 
 
-def test_dataset_total_is_60() -> None:
-    assert len(CASES) == 60
+def test_dataset_total_is_150() -> None:
+    assert len(CASES) == 150
 
 
 def test_category_counts_match_spec() -> None:
     counts = category_counts(CASES)
     expected = {
-        "课程知识教学": 15,
-        "动态教学策略": 10,
-        "教学材料生成": 8,
-        "先修知识与知识关联": 10,
-        "个性化教学与错误诊断": 7,
-        "多 Agent 协作与连续学习": 6,
-        "Agent 成长与回归": 4,
+        "课程知识教学": 30,
+        "动态教学策略": 20,
+        "教学材料生成": 20,
+        "先修知识与知识关联": 20,
+        "个性化教学与错误诊断": 22,
+        "多 Agent 协作与连续学习": 20,
+        "Agent 成长与回归": 18,
     }
     assert counts == expected
 

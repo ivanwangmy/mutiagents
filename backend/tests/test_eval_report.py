@@ -78,6 +78,16 @@ def test_summary_prefers_independent_judge_score() -> None:
     assert score_of(_case("KT-001", judge=72)) == (72.0, "judge")
 
 
+def test_operational_failure_does_not_lower_answer_quality_even_in_historical_data() -> None:
+    failed = _case("CO-004", status="failed", rule=13)
+    report = summarize_run(_run([_case("KT-001", judge=80), failed]))
+    assert score_of(failed) == (None, "operational_failure")
+    assert report["overall"]["avg_score"] == 80
+    assert report["overall"]["avg_rule_score"] == 90
+    assert report["overall"]["operational_failed"] == 1
+    assert report["overall"]["execution_success_rate"] == 0.5
+
+
 def test_failed_case_detection() -> None:
     assert outcome(_case("A")) == "passed"
     assert outcome(_case("B", labels=["format_error"])) == "failed"
@@ -177,3 +187,19 @@ def test_empty_summary_does_not_crash() -> None:
     report = compare_runs({"results": []}, {"results": []})
     assert report["verdict"] == "stable"
     assert report["overall_delta"] is None
+
+
+def test_recovered_and_failed_calls_are_reported_separately_from_quality() -> None:
+    report = summarize_run({"results": [
+        {"status": "completed", "rule_total_score": 90, "failure_labels": [], "model_diagnostics": [
+            {"call_id": "a", "attempt": 1, "outcome": "failed"},
+            {"call_id": "a", "attempt": 2, "outcome": "success"}]},
+        {"status": "failed", "stop_reason": "auth_error", "rule_total_score": 0, "model_diagnostics": [
+            {"call_id": "b", "attempt": 1, "outcome": "failed"}]}
+    ]})["overall"]
+    assert report["model_attempts_observed"] == 3
+    assert report["model_calls_observed"] == 2
+    assert report["model_calls_recovered"] == report["model_calls_failed"] == 1
+    assert report["operational_failed"] == 1 and report["quality_failed"] == 0
+    assert report["operational_failure_reasons"] == {"auth_error": 1}
+    assert report["avg_score"] == 90

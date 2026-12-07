@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿r"""真实探测 DeepSeek 模型能力：模型列表、文本、流式、原生 Tool Calling、JSON 输出。
+r"""真实探测 DeepSeek 模型能力：模型列表、文本、流式、原生 Tool Calling、JSON 输出。
 
 用法：backend\.venv\Scripts\python.exe scripts\probe_model.py
 只输出能力结果，不输出 API Key；同时写入 data\model_capabilities.json 供 /api/system/config-status 使用。
@@ -6,28 +6,35 @@
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 
-from dotenv import load_dotenv
-from openai import OpenAI
-
 ROOT = Path(__file__).resolve().parents[1]
-load_dotenv(ROOT / ".env")
+sys.path.insert(0, str(ROOT))
 
-api_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
-base_url = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").strip()
-model = os.getenv("DEEPSEEK_MODEL", "deepseek-chat").strip()
+from openai import OpenAI
+from app.core.config import settings
+
+api_key = settings.model_api_key
+base_url = settings.model_base_url
+model = settings.model_name
 
 if not api_key:
-    print(json.dumps({"ok": False, "error": "缺少 DEEPSEEK_API_KEY"}, ensure_ascii=False))
+    print(json.dumps({"ok": False, "error": "缺少 ARK_API_KEY 或 DEEPSEEK_API_KEY"}, ensure_ascii=False))
+    sys.exit(1)
+if not model:
+    print(json.dumps({"ok": False, "error": "缺少 ARK_MODEL（火山方舟推理接入点 ID）"}, ensure_ascii=False))
     sys.exit(1)
 
 client = OpenAI(api_key=api_key, base_url=base_url, timeout=60.0, max_retries=0)
-thinking_on = os.getenv("DEEPSEEK_THINKING_ENABLED", "false").lower() in {"1", "true", "yes"}
+thinking_on = settings.deepseek_thinking_enabled
 extra_body = None if thinking_on else {"thinking": {"type": "disabled"}}
-result: dict = {"base_url": base_url, "configured_model": model, "thinking_enabled": thinking_on}
+result: dict = {
+    "provider": settings.model_provider,
+    "base_url": base_url,
+    "configured_model": model,
+    "thinking_enabled": thinking_on,
+}
 
 try:
     models = client.models.list()

@@ -5,6 +5,7 @@ import { AgentAvatar } from './AgentAvatar'
 import { MessageBubble } from './MessageBubble'
 import { Button } from '../ui/button'
 import { Skeleton } from '../ui/skeleton'
+import { messageSections, primaryAnswer, hasPublicationFailure } from '../../lib/answerPresentation'
 
 export function MessageList({
   onNewConversation,
@@ -114,9 +115,40 @@ export function MessageList({
   return (
     <div ref={scrollRef} onScroll={handleScroll} className="min-h-0 flex-1 overflow-y-auto scrollbar-thin">
       <div className="mx-auto w-full max-w-[720px] space-y-5 px-4 py-5">
-        {messages.map((message) => (
-          <MessageBubble key={message.id} message={message} agents={agents} />
-        ))}
+        {messageSections(messages).map((section) => {
+          if (section.kind === 'message') {
+            return <MessageBubble key={section.key} message={section.message} agents={agents} />
+          }
+          const pending = isRunning && section.messages[0].task_id === task?.id
+          const answer = pending ? undefined : primaryAnswer(section.messages)
+          const history = section.messages.filter((message) => message.id !== answer?.id)
+          const challenged = section.messages.some((message) => message.message_type === 'challenge')
+          return (
+            <div key={section.key} className="space-y-3">
+              {answer ? <MessageBubble message={answer} agents={agents} /> : null}
+              {hasPublicationFailure(section.messages) ? (
+                <p className="rounded-md border border-warning/30 px-3 py-2 text-xs text-muted-foreground">
+                  本任务有内容未通过发布前核验。请查看协作记录中的未完成项；折叠记录不代表问题已解决。
+                </p>
+              ) : null}
+              {challenged ? (
+                <p className="rounded-md border border-warning/30 px-3 py-2 text-xs text-muted-foreground">
+                  协作记录包含质疑或纠错，请同时核对最终结论及依据。
+                </p>
+              ) : null}
+              {history.length > 0 ? (
+                <details className="rounded-lg border border-border px-3 py-2">
+                  <summary className="cursor-pointer text-xs text-muted-foreground">
+                    {pending ? '正在协作' : answer ? '查看协作记录与来源' : '尚无整合答案，查看已有记录'}（{history.length} 条）
+                  </summary>
+                  <div className="mt-4 space-y-5">
+                    {history.map((message) => <MessageBubble key={message.id} message={message} agents={agents} />)}
+                  </div>
+                </details>
+              ) : null}
+            </div>
+          )
+        })}
 
         {isRunning ? (
           <div className="flex items-center gap-2.5">

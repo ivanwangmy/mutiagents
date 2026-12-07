@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import copy
+from unittest.mock import AsyncMock, Mock
+import pytest
 
 from app.models import EvaluationRecord, Message, TaskEvent
 from evaluation.loader import load_all_cases
@@ -12,8 +14,11 @@ from evaluation.runner import (
     blocked_reason,
     collect_messages,
     collect_tool_trace,
+    collect_model_diagnostics,
+    unscored_task_failure,
     join_output,
     mock_answer,
+    _ScriptedProvider,
 )
 from evaluation.store import list_case_results, save_case_result
 from tests.test_memory_layers import layer_env  # noqa: F401
@@ -21,6 +26,81 @@ from tests.test_memory_layers import layer_env  # noqa: F401
 CASE = copy.deepcopy(
     next(case for case in load_all_cases() if case["case_id"] == "KT-001")
 )
+
+
+def test_operational_failure_is_unscored_and_keeps_diagnostics() -> None:
+    rules, judge = unscored_task_failure()
+    assert rules.get("total_score") is None
+    assert rules["failure_labels"] == []
+    assert judge["weighted_score"] is None
+    assert judge["reason"] == "task_failed"
+    attempt = {"attempt": 1, "phase": "complete", "outcome": "failed", "status_code": 401}
+    events = [TaskEvent(event_type="model_call_diagnostics", conversation_id="c1", payload={"attempts": [attempt]})]
+    assert collect_model_diagnostics(events) == [attempt]
+
+
+@pytest.mark.parametrize("task_status", ["failed", "completed"])
+def test_failed_provider_call_is_persisted_without_invoking_quality_scorers(layer_env, monkeypatch, task_status) -> None:
+    from datetime import datetime, timezone
+    from app.events import broker as broker_module
+    from app.model.diagnostics import record_model_attempt
+    from app.model.base import ModelError
+    from app.models import TaskExecution
+    from app.services import task_service
+    from evaluation import runner
+
+    factory = layer_env["session_factory"]
+    for module in (runner, task_service, broker_module):
+        monkeypatch.setattr(module, "SessionLocal", factory)
+    fake_provider = AsyncMock()
+    fake_provider.complete.side_effect = ModelError("模型鉴权失败", kind="auth_error")
+
+    async def fail_inner(task_id, resume=False):
+        # Replace only execution with a fake Provider; exercise the real capture,
+        # task event persistence, Harness skip-scoring and evaluation store paths.
+        try:
+            await fake_provider.complete([])
+        except ModelError as exc:
+            record_model_attempt({"call_id": "failed-call", "provider": "ark", "model": "ep-test",
+                "phase": "complete", "attempt": 1, "outcome": "failed", "error_kind": exc.kind,
+                "status_code": 401, "latency_ms": 12, "retry": False})
+            async with factory() as db:
+                task = await db.get(TaskExecution, task_id)
+                task.status, task.stop_reason, task.error = task_status, exc.kind, str(exc)
+                task.finished_at = datetime.now(timezone.utc)
+                await db.commit()
+    monkeypatch.setattr(task_service, "_run_task_with_diagnostics", fail_inner)
+    monkeypatch.setattr(runner, "blocked_reason", lambda *args: None)
+    rules, judge = Mock(side_effect=AssertionError("must not score failed answer")), AsyncMock()
+    monkeypatch.setattr(runner, "run_rules", rules)
+    monkeypatch.setattr(runner, "evaluate_with_judge", judge)
+
+    async def exercise():
+        result = await runner.run_case(CASE, runner.RunOptions(mode="real", judge=True, keep_data=True))
+        async with factory() as db:
+            row = await db.get(EvaluationRecord, result["evaluation_id"])
+        return result, row
+
+    result, row = _run(exercise())
+    rules.assert_not_called()
+    judge.assert_not_awaited()
+    fake_provider.complete.assert_awaited_once()
+    assert result["status"] == row.status == "failed"
+    assert result["task_status"] == task_status
+    assert result["operational_failure_reason"] == "auth_error"
+    assert result["rule_total_score"] is None and result["judge_score"] is None
+    assert result["failure_labels"] == []
+    assert result["model_diagnostics"][0]["status_code"] == 401
+    assert row.metrics["model_diagnostics"] == result["model_diagnostics"]
+    assert row.metrics["judge_status"] == "skipped"
+
+
+def test_recovered_calls_do_not_suppress_quality_scoring() -> None:
+    from evaluation.runner import final_failed_model_calls
+    assert final_failed_model_calls([
+        {"call_id": "a", "attempt": 1, "outcome": "failed"},
+        {"call_id": "a", "attempt": 2, "outcome": "success"},
+    ]) == []
 
 RULE_OK = {
     "total_score": 100,
@@ -66,6 +146,7 @@ def test_save_case_result_persists_all_case_fields(layer_env: dict) -> None:
                 tool_trace=[{"name": "calculator", "ok": True}],
                 rule_report=RULE_OK,
                 judge_result=JUDGE_OK,
+                model_diagnostics=[{"call_id": "test-call", "attempt": 1, "outcome": "success", "latency_ms": 12}],
                 latency_ms=1234,
                 version_set={"planner": "hash"},
                 model_name="mock-scripted",
@@ -90,6 +171,7 @@ def test_save_case_result_persists_all_case_fields(layer_env: dict) -> None:
     assert row.status == "completed"
     assert row.passed is True
     assert row.failure_labels == []
+    assert row.metrics["model_diagnostics"][0]["call_id"] == "test-call"
 
 
 def test_rule_failure_marks_record_not_passed(layer_env: dict) -> None:
@@ -198,7 +280,7 @@ def test_collect_messages_keeps_only_agent_speakers() -> None:
     ]
     messages = collect_messages(rows)
     assert messages == [
-        {"agent_id": "alex", "message_type": "response", "content": "回答"}
+        {"agent_id": "alex", "message_type": "response", "content": "回答", "meta": {}}
     ]
 
 
@@ -262,3 +344,12 @@ def test_mock_answer_is_labeled_and_uses_expected_points() -> None:
     assert "mock 模式脚本化输出" in text
     assert "导数的几何意义" in text
     assert "切线斜率" in text
+
+
+def test_scripted_provider_supports_single_agent_streaming() -> None:
+    async def _collect():
+        return [chunk async for chunk in _ScriptedProvider("mock answer").stream([])]
+
+    chunks = _run(_collect())
+    assert [chunk.type for chunk in chunks] == ["text", "done"]
+    assert chunks[0].text == "mock answer"

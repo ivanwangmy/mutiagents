@@ -188,9 +188,9 @@ def test_knowledge_points_and_warnings_are_carried():
     assert plan.knowledge_points == ["kp-1"]
     assert "course_profile_limited" in plan.warnings
     assert "knowledge_points_unidentified" not in plan.warnings
-    assert [item["agent_id"] for item in plan.agents] == ["alex"]
-    assert plan.tools == {"alex": ["knowledge_retrieval"]}
-    assert plan.synthesis["required"] is False
+    assert [item["agent_id"] for item in plan.agents] == ["alex", "mia"]
+    assert plan.tools == {"alex": ["knowledge_retrieval"], "mia": ["course_profile_query", "knowledge_graph_query"]}
+    assert plan.synthesis["required"] is True
 
 
 def test_same_input_produces_stable_plan():

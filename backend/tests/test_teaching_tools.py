@@ -135,6 +135,8 @@ def test_exercise_generation_reports_unconfigured_model(
     from app.tools.builtin import exercise_generate
 
     monkeypatch.setattr(settings, "deepseek_api_key", "")
+    # Both supported configurations must be isolated from the developer's .env.
+    monkeypatch.setattr(settings, "ark_api_key", "")
 
     point = _macro_point(imported)
     with _runtime(imported["student_conv_id"]):

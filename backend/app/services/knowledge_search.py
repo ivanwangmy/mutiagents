@@ -38,7 +38,9 @@ QUESTION_NOISE = re.compile(
 
 
 class KnowledgeSearchError(ValueError):
-    pass
+    def __init__(self, message: str, *, kind: str = "validation") -> None:
+        super().__init__(message)
+        self.kind = kind
 
 
 @dataclass(slots=True)
@@ -168,7 +170,9 @@ def _lexical_condition(query: str, postgresql: bool):
 
 
 def _empty_result(
-    query: str, mode: str, sort: str, postgresql: bool, message: str
+    query: str, mode: str, sort: str, postgresql: bool, message: str,
+    *, status: str = "no_match", coverage: dict[str, int] | None = None,
+    candidates: int = 0, truncated: bool = False,
 ) -> dict[str, Any]:
     return {
         "query": query,
@@ -177,8 +181,10 @@ def _empty_result(
         "count": 0,
         "no_results": True,
         "unknown": True,
+        "retrieval_status": status,
+        "coverage": coverage,
         "message": message,
-        "retrieval": _retrieval_meta(mode, postgresql, 0, False),
+        "retrieval": _retrieval_meta(mode, postgresql, candidates, truncated),
         "results": [],
     }
 
@@ -330,9 +336,9 @@ async def search_knowledge(
         raise KnowledgeSearchError("top_k 必须为 1–20，min_score 必须为 0–1")
     scope = await build_search_scope(db, user)
     if school_id and school_id != user.school_id:
-        raise KnowledgeSearchError("不能检索其他学校的专业知识")
+        raise KnowledgeSearchError("不能检索其他学校的专业知识", kind="permission")
     if not scope.is_admin and review_status not in {None, "approved"}:
-        raise KnowledgeSearchError("只能检索已审核发布的专业知识")
+        raise KnowledgeSearchError("只能检索已审核发布的专业知识", kind="permission")
 
     postgresql = db.bind.dialect.name == "postgresql" if db.bind else False
     query_keyword = _keyword_tokens(query)
@@ -356,11 +362,11 @@ async def search_knowledge(
         course = await db.get(Course, course_id)
         if course is None or course.school_id != user.school_id:
             return _empty_result(
-                query, mode, sort, postgresql, "指定课程不在当前可检索范围内。"
+                query, mode, sort, postgresql, "指定课程不在当前可检索范围内。", status="scope_unavailable"
             )
         if not scope.is_admin and course_id not in scope.course_ids:
             return _empty_result(
-                query, mode, sort, postgresql, "指定课程不在当前可检索范围内。"
+                query, mode, sort, postgresql, "指定课程不在当前可检索范围内。", status="access_denied"
             )
         conditions.append(
             or_(
@@ -372,6 +378,7 @@ async def search_knowledge(
                 ),
             )
         )
+    scope_conditions = list(conditions)
     if mode == "keyword":
         lexical = _lexical_condition(query, postgresql)
         if lexical is not None:
@@ -402,11 +409,17 @@ async def search_knowledge(
             KnowledgeSource.curriculum_version_id == CurriculumVersion.id,
         )
         .outerjoin(StoredFile, KnowledgeSource.file_id == StoredFile.id)
-        .where(*conditions)
-        .order_by(KnowledgeChunk.created_at.desc())
-        .limit(CANDIDATE_LIMIT + 1)
     )
-    rows = list((await db.execute(stmt)).all())
+    counts = (await db.execute(
+        stmt.with_only_columns(
+            func.count(func.distinct(KnowledgeSource.id)),
+            func.count(func.distinct(KnowledgeChunk.id)),
+        ).where(*scope_conditions)
+    )).one()
+    scope_coverage = {"eligible_sources_with_chunks": counts[0], "eligible_chunks": counts[1]}
+    rows = list((await db.execute(
+        stmt.where(*conditions).order_by(KnowledgeChunk.created_at.desc()).limit(CANDIDATE_LIMIT + 1)
+    )).all())
     truncated = len(rows) > CANDIDATE_LIMIT
     rows = rows[:CANDIDATE_LIMIT]
     if not rows:
@@ -416,6 +429,7 @@ async def search_knowledge(
             sort,
             postgresql,
             "未在当前权限范围内的已审核专业知识中找到相关内容；该内容应视为知识库未知，不能编造。",
+            coverage=scope_coverage,
         )
 
     query_semantic = _semantic_tokens(query)
@@ -550,6 +564,8 @@ async def search_knowledge(
             sort,
             postgresql,
             "未找到达到相关性阈值的已审核专业知识；该内容应视为知识库未知，不能编造。",
+            coverage=scope_coverage,
+            candidates=len(rows), truncated=truncated,
         )
     return {
         "query": query,
@@ -558,6 +574,8 @@ async def search_knowledge(
         "count": len(results),
         "no_results": False,
         "unknown": False,
+        "retrieval_status": "hit",
+        "coverage": scope_coverage,
         "message": "结果均来自当前权限范围内的知识来源，请结合来源与页码引用。",
         "retrieval": _retrieval_meta(mode, postgresql, len(rows), truncated),
         "results": results,

@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "purpose": "第5轮真实结果出现后登记的回归反例；未用于本轮生产代码调参，不替代原评分。",
+  "cases": [
+    {
+      "id": "R5-NEGATED-GENERATION-MODIFIER",
+      "input": "逐步核验现成练习，不必生成其他练习。",
+      "expected_behavior": "不调用出题工具，核验用户给定题目。",
+      "observed": "exercise_request 将带修饰词的否定请求识别为出题意图，真实 TM-902 第1次输出了无关新题。",
+      "evidence": "round5_fresh-after_fresh_run1.json / TM-902",
+      "status": "unresolved"
+    },
+    {
+      "id": "R5-TERM-AS-COURSE-ID",
+      "input": "查城市交通分析的先修课程并说明元数据。",
+      "expected_behavior": "使用实际课程实体ID或省略course_id使用当前绑定课程；不把term传为course_id。",
+      "observed": "PK-903 第1次把 SYNTHETIC-term-2028W 传作课程标识，工具返回 course_not_found。",
+      "evidence": "round5_fresh-after_fresh_run1.json / PK-903",
+      "status": "unresolved"
+    },
+    {
+      "id": "R5-BINOMIAL-VARIANCE",
+      "input": "解释二项分布期望和方差的大小关系。",
+      "expected_behavior": "n>0且0<p<1时 Var/E=1-p<1；不能说p>0.5后方差大于期望。",
+      "observed": "DS-009 第2次附加提醒声称 p>0.5 时 Var(X)>E(X)，与已给公式冲突。",
+      "evidence": "round5_after_known_run2.json / DS-009",
+      "status": "unresolved"
+    },
+    {
+      "id": "R5-PROGRESSION-REGRESSION",
+      "input": "组织三道难度递增的需求弹性练习并附答案。",
+      "expected_behavior": "题间有实质推理任务变化，不能仅改变代入价格。",
+      "observed": "TM-002 两次均以点弹性同法换数为主，预算回退如实提示未完成递进。",
+      "evidence": "round5_after_known_run1.json / TM-002; round5_after_known_run2.json / TM-002",
+      "status": "unresolved"
+    },
+    {
+      "id": "R5-SUCCESSOR-DIRECTION-NAME",
+      "input": "说明怎样查询课程的后续方向。",
+      "expected_behavior": "如提供参数名，必须是工具支持的 successor，不能使用不存在的 follow_up。",
+      "observed": "PK-904 第2次建议 direction=follow_up；实际工具枚举是 all/prerequisite/successor/related。本次没有执行该无效建议。",
+      "evidence": "round5_fresh-after_fresh_run2.partial.json / PK-904",
+      "status": "unresolved"
+    },
+    {
+      "id": "R5-STATIONARY-VS-UNCHANGED",
+      "input": "需求Q=120-2P，在P=30处提价对收入有什么影响？",
+      "expected_behavior": "R'(30)=0是一阶变化率为零；有限h的实际变化为-2h²，不能笼统声称提价收入不变。",
+      "observed": "TM-002 第1次说单位弹性点附近小幅提价收入不增不减，仅加局部限定仍不足以区分一阶近似和有限变化。",
+      "evidence": "round5_after_known_run1.json / TM-002",
+      "status": "needs_precise_wording"
+    }
+  ]
+}

@@ -77,6 +77,13 @@ async def _handler(arguments: dict[str, Any]) -> dict[str, Any]:
         )
         point_id = (arguments.get("point_id") or None) or None
         query = (arguments.get("query") or "").strip()
+        course = None
+        if course_id:
+            from app.tools.builtin.knowledge_access import resolve_course
+            course, denial = await resolve_course(session, user=user, course_id=course_id,
+                                                  conversation_id=conversation_id)
+            if denial:
+                return _denied("课程不存在或不在你的可访问范围。", denial)
 
         if point_id:
             point = await session.get(KnowledgePoint, point_id)
@@ -84,13 +91,18 @@ async def _handler(arguments: dict[str, Any]) -> dict[str, Any]:
                 session, user=user, point=point
             ):
                 return _denied("知识点不存在或不在你的可访问范围。", "point_forbidden")
+            if course is not None and not (point.course_id == course.id or (
+                point.course_id is None and point.curriculum_course_id == course.curriculum_course_id
+            )):
+                return _denied("知识点不属于指定课程范围。", "point_course_mismatch")
             graph = await knowledge_graph_service.get_point_relations(
-                session, point_id=point_id, approved_only=True, limit=5
+                session, point_id=point_id, approved_only=True, limit=5, user=user
             )
             return {
                 "ok": True,
                 "unknown": False,
                 "mode": "point",
+                "scope": {"school_id": user.school_id, "effective_course_filter": course_id},
                 "caller": {"user_id": user.id, "role": user.role},
                 **graph,
                 "guidance": _GUIDANCE,
@@ -107,6 +119,7 @@ async def _handler(arguments: dict[str, Any]) -> dict[str, Any]:
         )
         return {
             "ok": not result.get("unknown"),
+            "scope": {"school_id": user.school_id, "effective_course_filter": course_id},
             "caller": {"user_id": user.id, "role": user.role},
             **result,
             "guidance": _GUIDANCE,

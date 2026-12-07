@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import operator
 import re
 import time
@@ -11,7 +12,16 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command
 
 from app.agents.config import AgentProfile
+from app.agents.evidence_semantics import present_evidence
+from app.agents.response_policy import response_guidance, task_tools
+from app.agents.concise_policy import use_concise_mode
+from app.agents.adaptive_routing import route_task, preferred_responder, routing_guidance
 from app.agents.registry import registry
+from app.agents.learning_delivery import (
+    ARTIFACT_CHARS, DELIVERY_INSTRUCTIONS, SYNTHESIS_INSTRUCTIONS,
+    artifact_request, course_prerequisite_request, delivery_gaps, exercise_blocks, exercise_request, forbid_new_exercises,
+    render_materials, tool_message,
+)
 from app.core.budget import needs_wrap_up, plan_model_call
 from app.core.config import settings
 from app.core.logging import get_logger
@@ -95,6 +105,8 @@ PROTOCOL = """## 多人课堂协作协议
 
 
 class DiscussionState(TypedDict, total=False):
+    delivery_repairs: int
+    publication_evidence: list[dict[str, Any]]
     question: str
     messages: Annotated[list[dict[str, Any]], operator.add]
     actions: Annotated[list[dict[str, Any]], operator.add]
@@ -176,7 +188,7 @@ def _salvage_content(text: str) -> str | None:
 
 
 def parse_decision(
-    text: str, agent_id: str, participants: list[str]
+    text: str, agent_id: str, participants: list[str], *, content_limit: int = MAX_CONTENT_CHARS
 ) -> dict[str, Any]:
     """解析 Agent 的结构化决策；解析失败时回退为真实文本发言，绝不编造。"""
     raw = _extract_json(text)
@@ -190,9 +202,9 @@ def parse_decision(
     if action not in ACTIONS:
         action = "RESPOND" if text.strip() else "WAIT"
 
-    content = str(data.get("content") or "").strip()[:MAX_CONTENT_CHARS]
+    content = str(data.get("content") or "").strip()[:content_limit]
     if not content and fallback and text.strip():
-        content = (_salvage_content(text) or text.strip())[:MAX_CONTENT_CHARS]
+        content = (_salvage_content(text) or text.strip())[:content_limit]
 
     receiver = data.get("receiver")
     receiver = receiver.strip().lower() if isinstance(receiver, str) else None
@@ -289,10 +301,34 @@ class DiscussionRunner:
             for agent_id in self.participants
         }
         # 教学计划：只读取后端持久化的快照，不接受前端传入。
-        self.teaching_plan = teaching_plan or {}
+        self.teaching_plan = dict(teaching_plan or {})
+        style = (self.teaching_plan.get('preference_applied') or {}).get('style', 'auto')
+        self.response_style = style
+        self.task_route = route_task(self.question, style=style,
+            course_names=[str(((teaching_context or {}).get('course') or {}).get('name') or '')])
+        # Ignore legacy numeric tiers; use current routing even for old snapshots.
+        self.collaborate = self.task_route.collaborate
+        self.concise_mode = use_concise_mode(self.question, style)
         self.teaching_context = teaching_context or {}
         self.plan_warnings: list[str] = []
+        self._publication_evidence: list[dict[str, Any]] = []
         self._plan_sequence = self._resolve_plan_sequence()
+        if not self.collaborate:
+            if self.participants:
+                owner = 'mia' if style == 'hint_first' else preferred_responder(self.task_route.category)
+                self._plan_sequence = [owner if owner in self.participants else self.participants[0]]
+        elif self.collaborate:
+            self._plan_sequence = self._plan_sequence[:3]
+            for candidate in [preferred_responder(self.task_route.category), *self.participants]:
+                if len(self._plan_sequence) >= 2:
+                    break
+                if candidate in self.participants and candidate not in self._plan_sequence:
+                    self._plan_sequence.append(candidate)
+            if self.teaching_plan and len(self._plan_sequence) >= 2:
+                self.teaching_plan['synthesis'] = {
+                    'required': True, 'agent_id': self._plan_sequence[0],
+                    'reason': '按实际需要协作后整合',
+                }
         self._student_memories: list[dict[str, Any]] = []
         self._student_memories_loaded = False
 
@@ -355,6 +391,8 @@ class DiscussionRunner:
         self, state: DiscussionState, after: str, preferred: str | None = None
     ) -> str | None:
         """有教学计划时只按计划候选推进；否则沿用旧的参与度轮转。"""
+        if not self.collaborate:
+            return None
         if self._plan_sequence:
             return self._next_planned(state, exclude=after, preferred=preferred)
         return self.next_agent(state, after, preferred)
@@ -393,6 +431,14 @@ class DiscussionRunner:
         return min(candidates, key=lambda item: (spoken.get(item, 0), order[item]))
 
     # ---------- prompt ----------
+    def _content_limit(self) -> int:
+        return ARTIFACT_CHARS if artifact_request(self.question) else MAX_CONTENT_CHARS
+
+    def _output_tokens(self, profile: AgentProfile) -> int:
+        # Reallocate within the existing global cap; no Provider policy change.
+        requested = max(profile.runtime.max_output_tokens, 1600) if artifact_request(self.question) else profile.runtime.max_output_tokens
+        return min(requested, settings.max_output_tokens)
+
     def _transcript(self, messages: list[dict[str, Any]]) -> tuple[str, dict[str, str]]:
         recent = messages[-MAX_TRANSCRIPT_MESSAGES:]
         aliases: dict[str, str] = {}
@@ -406,8 +452,9 @@ class DiscussionRunner:
                 sender_id = message.get("sender_agent_id") or ""
                 who = self._names.get(sender_id, sender_id or "参与者")
             content = str(message.get("content") or "").strip()
-            if len(content) > 320:
-                content = content[:320] + "…"
+            # Published turns are already bounded. Prefix-only summaries hid
+            # corrections and answers near the end of otherwise valid turns.
+            content = content[:ARTIFACT_CHARS]
             receiver = message.get("receiver_agent_id")
             target = f" → {self._names.get(receiver, receiver)}" if receiver else ""
             lines.append(
@@ -465,10 +512,19 @@ class DiscussionRunner:
             f"{profile.system_prompt}{skill_block}{memory_block}{experience_block}"
             f"{student_memory_block}\n\n"
             + PROTOCOL.format(participants=participants, tools=tool_lines)
+            + "\n\n" + DELIVERY_INSTRUCTIONS
         )
 
     def _turn_brief(self, state: DiscussionState, profile: AgentProfile) -> str:
         """按讨论状态生成每轮协作提示：分工、未决分歧、收束与能力重点。"""
+        if self.concise_mode:
+            prior = [item for item in state.get('messages') or []
+                     if item.get('sender_type') == 'agent' and item.get('content')]
+            return ('## 简洁协作\n' + routing_guidance(self.task_route) +
+                    ('当前已有主答。请核验；答案正确完整则WAIT且content为空，不重复答案，不只发表赞同。'
+                     if prior else '当前尚无主答，直接给出用户所需答案。'))
+        if not self.collaborate:
+            return '## 本轮完成要求\n' + routing_guidance(self.task_route)
         spoken = state.get("spoken_counts") or {}
         counts = "、".join(
             f"{self._names.get(agent_id, agent_id)} {spoken.get(agent_id, 0)} 次"
@@ -490,10 +546,8 @@ class DiscussionRunner:
         turn = state.get("turn", 0)
         if turn >= 2 or any(value >= 2 for value in spoken.values()):
             blocks.append(
-                "## 收束提示\n讨论已进行多轮。若你负责归纳，请用 information_summarization / "
-                "discussion_moderation / collaborative_synthesis 输出「已达成共识 / "
-                "仍有分歧 / 待解决问题」，并保留观点归属；否则只补充新信息，"
-                "没有新信息就 WAIT 或 FINISH。"
+                '收束提示：只交付用户要求的产物和必要依据，不逐人复述或套用共识分歧模板。'
+                '真实错误须明确撤回，只交代影响结论的分歧；无新信息时 WAIT。'
             )
         if profile.capability.collaboration_focus:
             blocks.append(
@@ -505,6 +559,8 @@ class DiscussionRunner:
 
     def _plan_block(self, profile: AgentProfile) -> str:
         """教学计划摘要：所有 Agent 共享，但分工按本人渲染。"""
+        if self.concise_mode:
+            return '## 本轮任务\n主答直接简答，其他参与者核验；无新证据或纠错时WAIT。不主动补讲先修、安排练习或重复总结。必要时依照原有权限核验来源。'
         plan = self.teaching_plan
         if not plan:
             return ""
@@ -563,6 +619,26 @@ class DiscussionRunner:
         transcript, aliases = self._transcript(state.get("messages") or [])
         spoken = (state.get("spoken_counts") or {}).get(profile.id, 0)
         blocks = [f"## 用户当前问题\n{self.question}"]
+        blocks.append(response_guidance(self.question, style=self.response_style))
+        blocks.append('## 本轮回答方式\n' + routing_guidance(self.task_route))
+        blocks.append("## 工具参数语义\ncourse_id 只能使用已确认的实际课程ID；当前绑定课程的查询省略course_id即可。"
+                      "不要传term、version_code、课程名称或curriculum_course_id替代course_id。"
+                      "方向仅all/prerequisite/successor/related，后续方向用successor，不用follow_up。"
+                      "关系查询失败不能推断全库无资料；交接前核对参与者真实工具权限。")
+        if forbid_new_exercises(self.question):
+            blocks.append("用户当前禁止新出题：只处理已有题目或提供提示，不调用exercise_generate，不另出检查题。")
+        if exercise_request(self.question):
+            blocks.append("## 练习证据要求\n现在调用 exercise_generate 生成有资料约束的练习。"
+                "根据原请求填写数量；递增要求传 progression=true，未限制答案时 include_answer=true。"
+                "保留题干、对应答案与步骤。generated=false 时不得改用内部知识编题。")
+        if course_prerequisite_request(self.question):
+            blocks.append(
+                "## 课程关系证据要求\n用户问的是课程层面的先修。"
+                "优先调用 course_relation_query 核验；本地项目文档检索未命中不代表课程库无记录。"
+                "若你无权使用该工具，请交给可用的参与者，不能先断言没有课程数据。"
+                "在本次课程关系工具证据出现前，不要把知识点名称当作课程名单公开；"
+                "无权限时简短提出核验交接即可。内部实体ID不是课程代码，代码未返回则保持未知。"
+            )
         plan_block = self._plan_block(profile)
         if plan_block:
             blocks.append(plan_block)
@@ -570,6 +646,8 @@ class DiscussionRunner:
         if context_block:
             blocks.append(context_block)
         blocks.append(f"## 公开讨论记录\n{transcript}")
+        if self._publication_evidence:
+            blocks.append('## 本次已实际取得的课程证据\n'+tool_message({'course_evidence':self._publication_evidence}))
         blocks.append(self._turn_brief(state, profile))
         blocks.append(
             f"## 你的状态\n你已经发言 {spoken} 次。"
@@ -654,6 +732,20 @@ class DiscussionRunner:
         reply_to: str | None,
         extra: dict[str, Any] | None = None,
     ) -> dict[str, Any] | None:
+        # Common last boundary covers native/JSON tools, synthesis and budget
+        # wrap-up as well as ordinary turns. Never certify a failed draft.
+        publication_gaps = delivery_gaps(self.question, content, self._publication_evidence)
+        if publication_gaps:
+            await event_broker.emit('publication_check_failed',conversation_id=self.conversation_id,
+                task_id=self.task_id,agent_id=agent_id,
+                payload={'gap_count':len(publication_gaps),'message_type':message_type,
+                         'status':'unverified','issues':publication_gaps,
+                         'candidate_sha256':hashlib.sha256(content.encode('utf-8')).hexdigest(),
+                         'candidate_characters':len(content)})
+            content = ('本条回答未通过发布前核验，暂不作为已核实结论。\n未完成项：'
+                       + '；'.join(publication_gaps)
+                       + '。本任务不再追加自动修复；相关专业结论仍需复核。')
+            extra = {**(extra or {}),'publication_check':{'status':'unverified','issues':publication_gaps}}
         # 课堂引用门控：仅当会话绑定课堂上下文（available_pages 非 None）时生效。
         # 命中非法页码则拒绝发布：不落库、不推送，仅发 citation_rejected 事件。
         if self.classroom_available_pages is not None:
@@ -683,6 +775,10 @@ class DiscussionRunner:
             "action": decision["action"],
             "reason": decision.get("reason", ""),
             "model": registry.get(agent_id).runtime.model,
+            "response_mode": "concise" if self.concise_mode else "standard",
+            "collaborate": self.collaborate,
+            "answer_style": self.task_route.answer_style,
+            "task_category": self.task_route.category,
         }
         if extra:
             metadata.update(extra)
@@ -698,6 +794,19 @@ class DiscussionRunner:
             metadata=metadata,
         )
         return bus_message.to_dict()
+
+    def _remember_publication_evidence(self, name: str, result: ToolResult) -> None:
+        if name != 'course_relation_query' or not result.ok or not isinstance(result.result,dict):
+            return
+        payload = result.result
+        if payload.get('ok') is True:
+            # Only permission-filtered course evidence; no prompt/documents or
+            # student profiles. Persist across turns/checkpoint resumes.
+            record = {key:payload[key] for key in ('ok','direction','course','curriculum_course',
+                      'prerequisites','follow_ups','curriculum') if key in payload}
+            if record not in self._publication_evidence:
+                self._publication_evidence.append(record)
+                self._publication_evidence = self._publication_evidence[-12:]
 
     # ---------- realtime events（只发送公开可观测信息，不含思维链） ----------
     async def _emit_status(self, agent_id: str, status: str, detail: str | None = None) -> None:
@@ -812,6 +921,8 @@ class DiscussionRunner:
         )
 
     async def _agent_turn(self, state: DiscussionState) -> Command:
+        if 'publication_evidence' in state:
+            self._publication_evidence = list(state['publication_evidence'])
         agent_id = state.get("active_agent") or self.participants[0]
         reason = self.check_budget(state)
         if reason:
@@ -843,7 +954,7 @@ class DiscussionRunner:
         messages, aliases = self._request_messages(
             profile, state, memories, experiences, student_memories
         )
-        max_tokens = min(profile.runtime.max_output_tokens, settings.max_output_tokens)
+        max_tokens = self._output_tokens(profile)
         context = ToolContext(
             agent_id=agent_id,
             task_id=self.task_id,
@@ -853,7 +964,7 @@ class DiscussionRunner:
             max_calls=self._tool_max_calls.get(agent_id, {}),
             total_max_calls=settings.task_max_tool_calls,
         )
-        tools = tool_permission_manager.tools_for(profile, context)
+        tools = task_tools(tool_permission_manager.tools_for(profile, context), self.question, self.teaching_context or {})
         schemas = [tool.to_openai_tool() for tool in tools.values()] or None
         native_tools = bool(schemas) and bool(
             getattr(provider, "supports_native_tools", False)
@@ -867,6 +978,8 @@ class DiscussionRunner:
         tool_rounds = 0
         tool_meta: dict[str, Any] | None = None
         response = None
+        delivery_repairs = state.get("delivery_repairs", 0)
+        delivery_results: list[dict[str, Any]] = []
 
         # 工具 schema 也占用真实 prompt token，预算估算必须计入
         schema_tokens = (
@@ -892,6 +1005,14 @@ class DiscussionRunner:
             )
 
         while True:
+            if model_calls >= settings.task_max_model_calls:
+                return Command(goto=END, update={
+                    "stop_reason": "max_model_calls", "model_calls": model_calls,
+                    "prompt_tokens": spent_prompt, "completion_tokens": spent_completion,
+                    "tool_call_counts": dict(context.call_counts),
+                    "tool_success_counts": dict(context.success_counts),
+                    "delivery_repairs": delivery_repairs,
+                })
             allow_tools = native_tools and tool_rounds < MAX_NATIVE_TOOL_ROUNDS
             plan = plan_model_call(
                 spent_tokens=spent_prompt + spent_completion,
@@ -905,14 +1026,28 @@ class DiscussionRunner:
                 return await self._wrap_up_turn(
                     profile=profile,
                     agent_id=agent_id,
-                    state=state,
+                    state={**state, "model_calls": model_calls, "prompt_tokens": spent_prompt,
+                           "completion_tokens": spent_completion, "delivery_repairs": delivery_repairs,
+                           "tool_call_counts": dict(context.call_counts), "tool_success_counts": dict(context.success_counts)},
                     spent_tokens=spent_prompt + spent_completion,
+                    materials=delivery_results,
                 )
             try:
+                tool_choice = "auto" if allow_tools else None
+                if (allow_tools and tool_rounds == 0 and course_prerequisite_request(self.question)
+                        and "course_relation_query" in tools):
+                    # Task-specific routing, still through normal permission and
+                    # execution checks. No forced search for unrelated questions.
+                    tool_choice = {"type": "function", "function": {"name": "course_relation_query"}}
+                elif (allow_tools and tool_rounds == 0 and exercise_request(self.question)
+                        and "exercise_generate" in tools
+                        and not any(exercise_blocks(str(m.get("content") or ""))
+                                    for m in state.get("messages") or [] if m.get("sender_type") == "agent")):
+                    tool_choice = {"type": "function", "function": {"name": "exercise_generate"}}
                 response = await provider.complete(
                     working,
                     tools=schemas if allow_tools else None,
-                    tool_choice="auto" if allow_tools else None,
+                    tool_choice=tool_choice,
                     response_format=None if allow_tools else {"type": "json_object"},
                     max_tokens=plan.max_tokens,
                     temperature=profile.runtime.temperature,
@@ -924,7 +1059,7 @@ class DiscussionRunner:
                 response = await provider.complete(
                     working,
                     tools=schemas if allow_tools else None,
-                    tool_choice="auto" if allow_tools else None,
+                    tool_choice=tool_choice,
                     max_tokens=plan.max_tokens,
                     temperature=profile.runtime.temperature,
                 )
@@ -933,6 +1068,44 @@ class DiscussionRunner:
             spent_completion += response.usage.completion_tokens
 
             if not allow_tools or not response.tool_calls:
+                draft = parse_decision(response.content, agent_id, self.participants,
+                                       content_limit=self._content_limit())
+                denied_materials = [r for r in delivery_results if r.get("generated") is False]
+                if (exercise_request(self.question) and denied_materials
+                        and not any(r.get("generated") for r in delivery_results)
+                        and exercise_blocks(draft.get("content", ""))):
+                    response.content = json.dumps({"action": "RESPOND", "content": (
+                        "本次未交付练习：出题工具未返回有依据的题目。"
+                        + str(denied_materials[-1].get("message") or "请补充可访问的课程资料后再试。")
+                    )}, ensure_ascii=False)
+                    draft = parse_decision(response.content, agent_id, self.participants)
+                gaps = delivery_gaps(self.question, draft.get("content", ""), [*self._publication_evidence,*delivery_results])
+                if (gaps and draft["action"] in {"RESPOND", "FINISH"}
+                        and delivery_repairs < 1
+                        and model_calls < settings.task_max_model_calls
+                        and time.monotonic() - (state.get("started_at") or time.monotonic()) < settings.task_max_seconds):
+                    repair_messages = [*working, {"role": "assistant", "content": response.content},
+                        {"role": "user", "content": (
+                            "交付检查发现明确缺口：" + "；".join(gaps)
+                            + "。这是本任务唯一一次补全机会。按原请求和来源约束补全正文；"
+                            "只修复指出的缺口，保留其余已正确的题目、数据和答案，不重新组织全套练习。"
+                            "已有工具结果请复用，未执行的检索现在调用允许的工具。"
+                            "受限或缺资料则说明实际缺口，不伪造结果。仍按协作 JSON 协议返回。"
+                        )}]
+                    repair_plan = plan_model_call(spent_tokens=spent_prompt + spent_completion,
+                        prompt_tokens=estimate_messages_tokens(repair_messages) + (schema_tokens if allow_tools else 0),
+                        requested_tokens=max_tokens, budget=settings.task_token_budget)
+                    if repair_plan.allowed:
+                        delivery_repairs += 1
+                        working = repair_messages
+                        await event_broker.emit("delivery_repair_started", conversation_id=self.conversation_id,
+                            task_id=self.task_id, agent_id=agent_id,
+                            payload={"attempt": delivery_repairs, "max_attempts": 1, "gap_count": len(gaps)})
+                        continue
+                if gaps:
+                    await event_broker.emit("delivery_incomplete", conversation_id=self.conversation_id,
+                        task_id=self.task_id, agent_id=agent_id,
+                        payload={"repair_attempts": delivery_repairs, "gap_count": len(gaps)})
                 break
 
             tool_rounds += 1
@@ -963,12 +1136,21 @@ class DiscussionRunner:
             )
             for call, result in zip(response.tool_calls, results):
                 await self._publish_tool_result(profile, call, result)
+                if result.ok and isinstance(result.result, dict):
+                    delivery_results.append(result.result)
+                    usage = result.result.get("usage") if call.name == "exercise_generate" else None
+                    if isinstance(usage, dict):
+                        await event_broker.emit("material_generation_usage", conversation_id=self.conversation_id,
+                            task_id=self.task_id, agent_id=agent_id,
+                            payload={"tool_call_id": call.id,
+                                "prompt_tokens": max(0, int(usage.get("prompt_tokens") or 0)),
+                                "completion_tokens": max(0, int(usage.get("completion_tokens") or 0))})
                 working.append(
                     {
                         "role": "tool",
                         "tool_call_id": call.id,
                         "name": call.name,
-                        "content": json.dumps(result.to_payload(), ensure_ascii=False)[:1500],
+                        "content": tool_message(present_evidence(result.to_payload(), call.name)),
                     }
                 )
                 tool_meta = {
@@ -980,7 +1162,8 @@ class DiscussionRunner:
 
         assert response is not None
         # 原生工具循环结束后，若最后一条不是 JSON 决策，再补一次纯 JSON 决策调用
-        if native_tools and tool_rounds > 0 and _extract_json(response.content) is None:
+        if (native_tools and tool_rounds > 0 and _extract_json(response.content) is None
+                and model_calls < settings.task_max_model_calls):
             plan = plan_model_call(
                 spent_tokens=spent_prompt + spent_completion,
                 prompt_tokens=estimate_messages_tokens(working),
@@ -1011,12 +1194,17 @@ class DiscussionRunner:
                 return await self._wrap_up_turn(
                     profile=profile,
                     agent_id=agent_id,
-                    state=state,
+                    state={**state, "model_calls": model_calls, "prompt_tokens": spent_prompt,
+                           "completion_tokens": spent_completion, "delivery_repairs": delivery_repairs,
+                           "tool_call_counts": dict(context.call_counts), "tool_success_counts": dict(context.success_counts)},
                     spent_tokens=spent_prompt + spent_completion,
+                    materials=delivery_results,
                 )
 
         turn = state.get("turn", 0) + 1
         update: dict[str, Any] = {
+            "delivery_repairs": delivery_repairs,
+            "publication_evidence": list(self._publication_evidence),
             "turn": turn,
             "model_calls": model_calls,
             "prompt_tokens": spent_prompt,
@@ -1024,7 +1212,8 @@ class DiscussionRunner:
             "tool_call_counts": dict(context.call_counts),
             "tool_success_counts": dict(context.success_counts),
         }
-        decision = parse_decision(response.content, agent_id, self.participants)
+        decision = parse_decision(response.content, agent_id, self.participants,
+                                  content_limit=self._content_limit())
 
         decision_meta: dict[str, Any] | None = None
         if decision["action"] == "USE_TOOL":
@@ -1036,6 +1225,21 @@ class DiscussionRunner:
             update["completion_tokens"] += followup_usage[1]
             tool_meta = decision_meta or tool_meta
 
+        if (decision['action'] in {'RESPOND', 'FINISH'}
+                and not decision.get('reply_to') and not decision.get('receiver')):
+            # Exact duplicates provide no new contribution. Preserve challenges,
+            # substantive corrections and all nonidentical answers for inspection.
+            body = re.sub(r'\s+', '', str(decision.get('content') or '')).strip('。.!！')
+            previous = [item for item in state.get('messages') or []
+                        if item.get('sender_type') == 'agent'
+                        and item.get('sender_agent_id') != agent_id]
+            if body and any(body == re.sub(r'\s+', '', str(item.get('content') or '')).strip('。.!！')
+                            for item in previous):
+                decision = {**decision, 'action': 'WAIT', 'content': '',
+                            'reason': '核验结果重复已有答案，无新增贡献，跳过公开发言'}
+                await event_broker.emit('duplicate_answer_skipped', conversation_id=self.conversation_id,
+                                       task_id=self.task_id, agent_id=agent_id,
+                                       payload={'reason': 'identical_answer'})
         await self._record_decision(agent_id, decision, turn)
         update["actions"] = [
             {
@@ -1226,6 +1430,7 @@ class DiscussionRunner:
     async def _publish_tool_result(
         self, profile: AgentProfile, call: ToolCallRequest, result: ToolResult
     ) -> None:
+        self._remember_publication_evidence(call.name,result)
         if call.name == "use_skill":
             skill_payload = result.result if isinstance(result.result, dict) else {}
             await event_broker.emit(
@@ -1278,7 +1483,7 @@ class DiscussionRunner:
         name = str(tool_spec.get("name", ""))
         arguments = tool_spec.get("arguments") or {}
         call_id = f"{self.task_id}:{profile.id}:{update.get('turn', 0)}:{name}"
-        tools = tool_permission_manager.tools_for(profile, context)
+        tools = task_tools(tool_permission_manager.tools_for(profile, context), self.question, self.teaching_context or {})
         await event_broker.emit(
             "agent_tool_call",
             conversation_id=self.conversation_id,
@@ -1320,6 +1525,8 @@ class DiscussionRunner:
             conversation_id=self.conversation_id,
             call_id=call_id,
         )
+        self._remember_publication_evidence(name,result)
+        update['publication_evidence'] = list(self._publication_evidence)
         if name == "use_skill":
             skill_payload = result.result if isinstance(result.result, dict) else {}
             evaluation = skill_payload.get("evaluation") or {}
@@ -1387,7 +1594,7 @@ class DiscussionRunner:
                 "role": "user",
                 "content": (
                     "工具真实执行结果：\n"
-                    + json.dumps(result.to_payload(), ensure_ascii=False)[:1500]
+                    + tool_message(result.to_payload())
                     + "\n请基于该结果，用自然的课堂语言给出最终发言正文。"
                     "只输出正文，不要输出 JSON，不要编造工具未返回的数据。"
                 ),
@@ -1399,7 +1606,7 @@ class DiscussionRunner:
             "error": result.error,
             "duration_ms": result.duration_ms,
         }
-        max_tokens = min(profile.runtime.max_output_tokens, settings.max_output_tokens)
+        max_tokens = self._output_tokens(profile)
         plan = plan_model_call(
             spent_tokens=update["prompt_tokens"] + update["completion_tokens"],
             prompt_tokens=estimate_messages_tokens(followup),
@@ -1410,7 +1617,7 @@ class DiscussionRunner:
             # 预算不足时不再发起模型调用，直接回传真实工具结果，避免编造
             content = (
                 f"工具 {name} 的真实返回："
-                + json.dumps(result.to_payload(), ensure_ascii=False)[:600]
+                + tool_message(result.to_payload())
             )
             return (
                 {
@@ -1438,7 +1645,7 @@ class DiscussionRunner:
         decision = {
             **decision,
             "action": "RESPOND",
-            "content": content[:MAX_CONTENT_CHARS],
+            "content": content[:self._content_limit()],
             "receiver": None,
         }
         return decision, (
@@ -1453,9 +1660,24 @@ class DiscussionRunner:
         agent_id: str,
         state: DiscussionState,
         spent_tokens: int,
+        materials: list[dict[str, Any]] | None = None,
     ) -> Command:
         """预算收尾：用紧凑 prompt 生成最终结论，而不是让讨论被硬截断。"""
-        max_tokens = min(profile.runtime.max_output_tokens, settings.max_output_tokens)
+        visible_materials = render_materials(materials or [], self.question)
+        if visible_materials:
+            published = await self._publish(agent_id=agent_id, message_type="conclusion",
+                content=visible_materials[:self._content_limit()], receiver=None,
+                decision={"action": "FINISH", "reason": "预算不足，直接交付已生成材料"},
+                reply_to=None, extra={"material_fallback": True})
+            return Command(goto=END, update={
+                **{k: state.get(k, 0) for k in ("model_calls", "prompt_tokens", "completion_tokens", "delivery_repairs")},
+                "tool_call_counts": state.get("tool_call_counts") or {},
+                "tool_success_counts": state.get("tool_success_counts") or {},
+                "stop_reason": "budget_material_delivery", "turn": state.get("turn", 0) + 1,
+                "sent_count": state.get("sent_count", 0) + bool(published),
+                "messages": [published] if published else [],
+            })
+        max_tokens = self._output_tokens(profile)
         # 收尾只带最近讨论与本人分工，避免完整 System Prompt 与工具 schema 挤占预算
         transcript, _aliases = self._transcript((state.get("messages") or [])[-6:])
         focus = "、".join(profile.capability.collaboration_focus) or "最终结论"
@@ -1465,6 +1687,7 @@ class DiscussionRunner:
                 "content": (
                     f"你是{profile.name}（{profile.role_label}）。"
                     "现在只需收尾，不调用工具，不冒充其他参与者。"
+                    + SYNTHESIS_INSTRUCTIONS + "\n" + response_guidance(self.question, style=self.response_style)
                 ),
             },
             {
@@ -1510,7 +1733,7 @@ class DiscussionRunner:
             )
         decision = parse_decision(response.content, agent_id, self.participants)
         content = (decision.get("content") or response.content or "").strip()
-        content = content[:MAX_CONTENT_CHARS]
+        content = content[:self._content_limit()]
         turn = state.get("turn", 0) + 1
         update: dict[str, Any] = {
             "turn": turn,
@@ -1590,6 +1813,8 @@ class DiscussionRunner:
 
     async def _finalize(self, state: DiscussionState) -> Command:
         """质量检查 + 必要时的最终答案整合；失败不伪造结论。"""
+        if 'publication_evidence' in state:
+            self._publication_evidence = list(state['publication_evidence'])
         if state.get("finalized"):
             return Command(
                 goto=END, update={"stop_reason": state.get("stop_reason") or "finish"}
@@ -1635,7 +1860,7 @@ class DiscussionRunner:
             if item.get("sender_type") == "agent" and item.get("sender_agent_id")
         ]
         synthesis = plan.get("synthesis") or {}
-        if synthesis.get("required") and len({item["sender_agent_id"] for item in speakers}) >= 2:
+        if self.collaborate and synthesis.get("required") and len({item["sender_agent_id"] for item in speakers}) >= 2:
             await self._synthesize(state, plan, speakers, update)
         return Command(goto=END, update=update)
 
@@ -1646,6 +1871,10 @@ class DiscussionRunner:
         speakers: list[dict[str, Any]],
         update: dict[str, Any],
     ) -> None:
+        if state.get("model_calls", 0) >= settings.task_max_model_calls:
+            await event_broker.emit("synthesis_failed", conversation_id=self.conversation_id,
+                task_id=self.task_id, payload={"reason": "max_model_calls"})
+            return
         synthesis = plan.get("synthesis") or {}
         agent_id = synthesis.get("agent_id")
         if agent_id not in self.participants:
@@ -1664,7 +1893,7 @@ class DiscussionRunner:
         for message in speakers[-6:]:
             sender = message.get("sender_agent_id")
             who = self._names.get(sender, sender or "参与者")
-            content = str(message.get("content") or "").strip()[:400]
+            content = str(message.get("content") or "").strip()[:ARTIFACT_CHARS]
             lines.append(
                 f"[{message.get('id')}] {who}（{message.get('message_type')}）：{content}"
             )
@@ -1674,6 +1903,8 @@ class DiscussionRunner:
                 "content": (
                     f"你是{profile.name}（{profile.role_label}）。现在负责整合本轮课堂讨论。"
                     "只能使用给出的真实发言，不得引入新事实、新数据或新来源。"
+                    + SYNTHESIS_INSTRUCTIONS + "\n" + response_guidance(self.question, style=self.response_style)
+                    + '\n' + routing_guidance(self.task_route)
                 ),
             },
             {
@@ -1683,14 +1914,16 @@ class DiscussionRunner:
                     f"## 教学计划\n问题类型：{plan.get('problem_type')}；"
                     f"深度：{plan.get('depth')}；目标：{plan.get('teaching_goal')}\n\n"
                     f"## 本轮真实发言\n" + "\n".join(lines) + "\n\n"
+                    + '## 本次已实际取得的课程证据\n' + tool_message({'course_evidence':self._publication_evidence}) + '\n\n'
+                    +
                     "请只输出一个 JSON 对象：{\"content\":\"...\"}。"
-                    "content 必须分四段：「结论 / 依据 / 仍存分歧 / 下一步」，"
-                    "保留观点归属（谁提出、谁反对）；没有实质分歧时写「暂无实质分歧」。"
+                    "content 优先给出修正后的最终答案，保留有依据的纠错及其归属；"
+                    "有分歧或已解决的分歧须如实说明，不能宣称原先完全一致。"
                     "不要输出 JSON 以外的内容。"
                 ),
             },
         ]
-        max_tokens = min(profile.runtime.max_output_tokens, settings.max_output_tokens)
+        max_tokens = self._output_tokens(profile)
         spent = state.get("prompt_tokens", 0) + state.get("completion_tokens", 0)
         plan_call = plan_model_call(
             spent_tokens=spent,
@@ -1777,7 +2010,7 @@ class DiscussionRunner:
         published = await self._publish(
             agent_id=agent_id,
             message_type="conclusion",
-            content=content[:MAX_CONTENT_CHARS],
+            content=content[:self._content_limit()],
             receiver=None,
             decision={"action": "FINISH", "reason": "最终答案整合", "fallback": False},
             reply_to=None,

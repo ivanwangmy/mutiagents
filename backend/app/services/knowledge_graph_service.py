@@ -34,7 +34,7 @@ def _relation_kind(link: KnowledgeLink, point_id: str) -> str:
 
 
 async def _point_map(
-    db: AsyncSession, point_ids: set[str]
+    db: AsyncSession, point_ids: set[str], user: User | None = None
 ) -> dict[str, dict[str, Any]]:
     if not point_ids:
         return {}
@@ -50,6 +50,9 @@ async def _point_map(
             )
         )
     ).all()
+    if user is not None:
+        rows = [(point, source) for point, source in rows
+                if await point_visible(db, user=user, point=point)]
     return {
         point.id: {
             "id": point.id,
@@ -63,6 +66,9 @@ async def _point_map(
             "source_id": point.source_id,
             "source_title": source.title,
             "source_page": point.source_page,
+            "chapter_id": point.chapter_id,
+            "source_version": source.source_version,
+            "review_status": source.review_status,
         }
         for point, source in rows
     }
@@ -74,10 +80,11 @@ async def get_point_relations(
     point_id: str,
     approved_only: bool = True,
     limit: int = 5,
+    user: User | None = None,
 ) -> dict[str, Any]:
     """返回某知识点的先修/后续/相关关系及未审核候选。"""
     point = await db.get(KnowledgePoint, point_id)
-    if point is None:
+    if point is None or (user is not None and not await point_visible(db, user=user, point=point)):
         return {"point": None, "prerequisites": [], "successors": [], "related": [], "candidates": []}
 
     rows = list(
@@ -105,7 +112,7 @@ async def get_point_relations(
         row.to_point_id if row.from_point_id == point_id else row.from_point_id
         for row in rows
     }
-    points = await _point_map(db, other_ids)
+    points = await _point_map(db, other_ids, user=user)
 
     buckets: dict[str, list[dict[str, Any]]] = {
         "prerequisite": [],
@@ -156,7 +163,7 @@ async def get_point_relations(
         )
 
     return {
-        "point": (await _point_map(db, {point_id})).get(point_id),
+        "point": (await _point_map(db, {point_id}, user=user)).get(point_id),
         "prerequisites": buckets["prerequisite"][:limit],
         "successors": buckets["successor"][:limit],
         "related": buckets["related"][:limit],
@@ -324,7 +331,7 @@ async def search_point_graph_for_query(
     details = []
     for point_id in point_ids[:3]:
         details.append(
-            await get_point_relations(db, point_id=point_id, approved_only=True, limit=5)
+            await get_point_relations(db, point_id=point_id, approved_only=True, limit=5, user=user)
         )
     return {
         "query": query,

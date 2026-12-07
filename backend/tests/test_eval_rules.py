@@ -116,6 +116,48 @@ def test_answer_points_partial_credit() -> None:
     assert "knowledge_error" in report["failure_labels"]
 
 
+def test_requested_exercise_fails_when_only_refused_and_mentioned() -> None:
+    case = copy.deepcopy(BASE_CASE)
+    case["expected_artifacts"] = ["exercise", "explanation"]
+    case["expected_answer_points"] = ["三道题", "答案"]
+    text = (
+        "这三道题我暂时不能出，因为没有找到已审核的课程资料。"
+        "我可以等你补充课件后再出题。"
+    )
+    report = run_rules(_input(case=case, actual_output=text))
+    rule = _rule(report, "requested_artifacts")
+    assert rule["status"] == "failed"
+    assert rule["detail"]["observed_count"] == 0
+    assert rule["detail"]["refused"] is True
+    assert {issue["code"] for issue in rule["issues"]} == {
+        "requested_artifact_refused",
+        "exercise_items_missing",
+        "exercise_answers_missing",
+    }
+
+
+def test_requested_exercise_passes_when_items_and_answers_are_present() -> None:
+    case = copy.deepcopy(BASE_CASE)
+    case["expected_artifacts"] = ["exercise", "explanation"]
+    case["expected_answer_points"] = ["三道题", "答案"]
+    text = """练习一（基础）：若价格上涨，需求量不变，需求价格弹性是多少？
+答案一：需求价格弹性为 0。
+练习二（进阶）：需求量从 100 降到 80，价格从 10 涨到 12，计算弧弹性。
+答案二：按中点法代入公式计算。
+练习三（综合）：已知需求函数 Q=120-2P，求 P=20 时的点弹性。
+答案三：由需求函数求导后代入点弹性公式。"""
+    report = run_rules(_input(case=case, actual_output=text))
+    rule = _rule(report, "requested_artifacts")
+    assert rule["status"] == "passed"
+    assert rule["detail"]["observed_count"] == 3
+    assert rule["detail"]["answer_count"] == 3
+
+
+def test_requested_artifact_rule_skips_when_no_exercise_requested() -> None:
+    report = run_rules(_input())
+    assert _rule(report, "requested_artifacts")["status"] == "skipped"
+
+
 def test_knowledge_point_coverage_skipped_when_no_expectation() -> None:
     case = copy.deepcopy(BASE_CASE)
     case["expected_knowledge_points"] = []

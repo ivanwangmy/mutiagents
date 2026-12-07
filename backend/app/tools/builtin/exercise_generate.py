@@ -84,6 +84,11 @@ _PARAMETERS: dict[str, Any] = {
             "default": True,
             "description": "是否在输出中给出参考答案。",
         },
+        "progression": {
+            "type": "boolean",
+            "default": False,
+            "description": "用户要求难度递增时设为 true；题间改变推理层次或迁移任务，不能只是换数。",
+        },
     },
     "required": ["kind"],
 }
@@ -106,6 +111,12 @@ _SYSTEM_PROMPT = """你是教学材料生成器。只能使用用户提供的资
 1. kind=example 时给出完整解题步骤；kind=practice 时题目与答案分离，可给简短提示。
 2. 每道题必须填写 source_refs，只能使用给定编号（如 s1、s2），至少一个有效编号。
 3. 不要编造资料中没有的数字、定义或页码；资料不足时返回空 items 并说明原因。
+3.1 progression=true 时，在给定资料支持的范围内由直接运用到反向求解、比较/解释或情境迁移；每题说明新增要求。只换数字不是递进。资料不足以支持递进时如实在 notes 中说明，不伪造教学效果。
+3.1a 先选择不同的解题任务，再组织题干。三题不能都是代入同一个点弹性公式；可分别计算、比较或反向推断、分析条件与结论，前提是给定资料支持。使用资料已有数字与公式，不创造未经来源支持的新数据。最终逐题检查所需操作是否实际不同，难度标签不能替代任务变化。
+3.2 这些是依据资料组织的新练习，不是资料原题；SYNTHETIC 是合成测试资料，approved 不代表真人审核。
+3.3 include_answer=false 时不返回答案和完整解题步骤，只保留题干及必要提示。
+3.4 各题默认独立情境；只有逐个观测点均满足同一函数时才声明共用情境。不同片段的观测数据与函数不得擅自合并。逐题代入核对参数、单位、定义域和答案；原始条件矛盾应说明，不改写资料数字来消除冲突。
+3.5 收入最大化不等于利润最大化；没有成本信息不能给出利润最优结论。不同题之间可增加推理要求，不必强行使用同一组数据。
 4. 只输出一个 JSON 对象，不要 markdown 代码块：
 {"items":[{"question":"题目","steps":["步骤"],"answer":"参考答案","source_refs":["s1"],"difficulty":"basic"}],"notes":"补充说明"}
 """
@@ -214,6 +225,7 @@ async def _generate_items(
     include_answer: bool,
     topic: str | None,
     sources: list[dict[str, Any]],
+    progression: bool = False,
 ) -> tuple[list[dict[str, Any]], str, dict[str, int]]:
     """调用真实模型生成原始题目；解析与来源校验由调用方完成。"""
     reference_lines = []
@@ -226,11 +238,12 @@ async def _generate_items(
     user_prompt = (
         f"类型：{kind}\n难度：{difficulty}\n数量：{count}\n"
         f"是否给出答案：{'是' if include_answer else '否'}\n"
+        f"progression={'true' if progression else 'false'}（为 true 时每题增加推理或迁移要求）\n"
         f"主题：{topic or '见资料片段'}\n\n"
         "资料片段：\n" + "\n\n".join(reference_lines)
     )
     provider = model_registry.get(
-        model=settings.deepseek_model,
+        model=settings.model_name,
         temperature=0.4,
         max_tokens=min(_MODEL_MAX_TOKENS, settings.max_output_tokens),
     )
@@ -250,7 +263,7 @@ async def _generate_items(
         "prompt_tokens": response.usage.prompt_tokens,
         "completion_tokens": response.usage.completion_tokens,
     }
-    return items, response.model or settings.deepseek_model, usage
+    return items, response.model or settings.model_name, usage
 
 
 def _validate_items(
@@ -290,8 +303,8 @@ def _validate_items(
         items.append(
             {
                 "question": question,
-                "steps": steps,
-                "answer": answer or None,
+                "steps": steps if include_answer else [],
+                "answer": (answer or None) if include_answer else None,
                 "difficulty": str(raw.get("difficulty") or difficulty),
                 "source_refs": refs,
                 "sources": [
@@ -319,6 +332,7 @@ async def _handler(arguments: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("difficulty 必须是 basic、medium 或 advanced")
     count = max(1, min(MAX_ITEMS, int(arguments.get("count") or 1)))
     include_answer = bool(arguments.get("include_answer", True))
+    progression = bool(arguments.get("progression", False))
     topic = str(arguments.get("topic") or "").strip() or None
     point_id = str(arguments.get("knowledge_point_id") or "").strip() or None
     course_id_arg = str(arguments.get("course_id") or "").strip() or None
@@ -411,6 +425,7 @@ async def _handler(arguments: dict[str, Any]) -> dict[str, Any]:
                 include_answer=include_answer,
                 topic=grounding_topic,
                 sources=sources,
+                progression=progression,
             )
         except ModelError as exc:
             logger.warning("题目生成模型调用失败：%s", exc)

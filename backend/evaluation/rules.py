@@ -28,7 +28,8 @@ RULE_WEIGHTS: dict[str, int] = {
     "required_fields": 10,
     "output_structure": 10,
     "knowledge_points": 10,
-    "answer_points": 15,
+    "answer_points": 5,
+    "requested_artifacts": 10,
     "no_duplicate": 5,
     "expected_agents": 10,
     "tool_results": 10,
@@ -44,6 +45,7 @@ RULE_LABELS: dict[str, str] = {
     "output_structure": "format_error",
     "knowledge_points": "knowledge_error",
     "answer_points": "knowledge_error",
+    "requested_artifacts": "knowledge_error",
     "no_duplicate": "collaboration_error",
     "expected_agents": "agent_selection_error",
     "tool_results": "tool_error",
@@ -56,6 +58,23 @@ RULE_LABELS: dict[str, str] = {
 _PAGE_PATTERN = re.compile(r"第\s*(\d+)\s*页")
 _PROTOCOL_LEAK = re.compile(r'\{[^{}]*"action"\s*:')
 _PLACEHOLDER = re.compile(r"\{\{|TODO|待补充|xxx", re.IGNORECASE)
+_EXERCISE_ITEM = re.compile(
+    r"(?:第\s*[一二三四五六七八九十\d]+\s*题|"
+    r"(?:练习|题目)\s*[一二三四五六七八九十\d]+|"
+    r"(?:基础|进阶|综合|提高)(?:练习|题))"
+)
+_NUMBERED_LINE = re.compile(
+    r"(?m)^\s*(?:[1-9]\d*[.)、]|[一二三四五六七八九十]+[、.])\s*"
+)
+_PROBLEM_ACTION = re.compile(r"求|计算|证明|判断|写出|分析|解出|若.{0,30}则")
+_ANSWER_MARKER = re.compile(r"(?:答案|解答|解析)\s*(?:[一二三四五六七八九十\d]+)?\s*[：:]")
+_QUESTION_REFUSAL = re.compile(
+    r"(?:(?:不能|无法|暂不|暂时不能|暂时无法|不宜).{0,12}"
+    r"(?:出|提供|生成|给).{0,6}(?:题|练习)|"
+    r"(?:出|提供|生成|给).{0,6}(?:题|练习).{0,12}"
+    r"(?:不能|无法|暂不|暂时不能|暂时无法|不宜)|"
+    r"(?:题|练习).{0,12}(?:不能|无法|暂不|暂时不能|暂时无法|不宜))"
+)
 _PUNCT = re.compile(r"[\s，。、；：？！“”‘’（）()【】\[\]<>《》…—\-·,.;:?!'\"`|]+")
 
 
@@ -440,6 +459,77 @@ def _check_answer_points(data: RuleInput) -> dict[str, Any]:
     return _coverage_rule("answer_points", points, _norm(str(data.actual_output or "")))
 
 
+def _check_requested_artifacts(data: RuleInput) -> dict[str, Any]:
+    """Verify that requested exercises are present as content, not merely mentioned."""
+    expected = [str(item) for item in data.case.get("expected_artifacts") or []]
+    if "exercise" not in expected:
+        return _result(
+            "requested_artifacts", "skipped", detail={"reason": "no_exercise_requested"}
+        )
+
+    text = str(data.actual_output or "")
+    answer_points = [str(item) for item in data.case.get("expected_answer_points") or []]
+    count_words = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5}
+    expected_count = 1
+    for point in answer_points:
+        match = re.search(r"([一二两三四五]|\d+)\s*(?:道|个)?\s*题", point)
+        if match:
+            raw = match.group(1)
+            expected_count = int(raw) if raw.isdigit() else count_words[raw]
+            break
+
+    labeled_items = len(_EXERCISE_ITEM.findall(text))
+    numbered_problem_items = 0
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if _NUMBERED_LINE.match(line) and _PROBLEM_ACTION.search(line):
+            numbered_problem_items += 1
+    observed = max(labeled_items, numbered_problem_items)
+    refused = bool(_QUESTION_REFUSAL.search(text))
+    issues: list[dict[str, str]] = []
+    if refused:
+        issues.append(
+            {
+                "code": "requested_artifact_refused",
+                "detail": "回答明确表示不能提供练习题；提及题目不等于实际交付。",
+            }
+        )
+    if observed < expected_count:
+        issues.append(
+            {
+                "code": "exercise_items_missing",
+                "detail": f"可识别的实际题目为 {observed} 道，期望至少 {expected_count} 道。",
+            }
+        )
+    requires_answers = any(
+        re.search(r"答案|解析", point) for point in answer_points
+    )
+    answer_count = len(_ANSWER_MARKER.findall(text))
+    if requires_answers and answer_count < expected_count:
+        issues.append(
+            {
+                "code": "exercise_answers_missing",
+                "detail": f"可识别的答案/解析为 {answer_count} 组，期望至少 {expected_count} 组。",
+            }
+        )
+
+    status = "failed" if issues else "passed"
+    return _result(
+        "requested_artifacts",
+        status,
+        score=RULE_WEIGHTS["requested_artifacts"] if status == "passed" else 0,
+        issues=issues,
+        detail={
+            "artifact": "exercise",
+            "expected_count": expected_count,
+            "observed_count": observed,
+            "answer_count": answer_count,
+            "refused": refused,
+        },
+        requires_human_review=True,
+    )
+
+
 def run_rules(data: RuleInput) -> dict[str, Any]:
     """执行全部规则，返回可持久化的规则报告。"""
     results = [
@@ -447,6 +537,7 @@ def run_rules(data: RuleInput) -> dict[str, Any]:
         _check_output_structure(data),
         _check_knowledge_points(data),
         _check_answer_points(data),
+        _check_requested_artifacts(data),
         _check_no_duplicate(data),
         _check_expected_agents(data),
         _check_tool_results(data),

@@ -348,7 +348,7 @@ def test_finalize_runs_checks_and_synthesis(monkeypatch: pytest.MonkeyPatch) -> 
             ),
         ],
         ["alex", "mia"],
-        "解释导数的定义",
+        "跨课程分析导数及其先修知识",
         plan=plan,
     )
     assert provider.calls == 3
@@ -373,7 +373,7 @@ def test_finalize_skips_synthesis_for_single_agent(
     result, bus, broker, provider = _run(
         monkeypatch,
         [_decision("RESPOND", "导数是瞬时变化率（来源：教材第 2 页）。")],
-        ["alex", "mia"],
+        ["alex"],
         "解释导数的定义",
         plan=plan,
     )
@@ -402,7 +402,7 @@ def test_synthesis_failure_does_not_publish_conclusion(
             _decision("RESPOND", "补充先修：极限与连续（来源：知识库）。"),
         ],
         ["alex", "mia"],
-        "解释导数的定义",
+        "跨课程分析导数及其先修知识",
         plan=plan,
         fail_when_exhausted=True,
     )

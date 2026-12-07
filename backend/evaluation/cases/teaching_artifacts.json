@@ -2,22 +2,65 @@
   {
     "case_id": "TM-001",
     "category": "教学材料生成",
-    "course_profile": {"course": "高等数学 B 上", "chapter": "导数", "knowledge_point": "导数的几何意义"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "高等数学 B 上",
+      "chapter": "导数",
+      "knowledge_point": "导数的几何意义"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请出题：一道关于导数几何意义的基础练习，并给出解答步骤。",
     "expected_problem_type": "review_practice",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "worked_example"],
-    "expected_prerequisites": ["极限"],
-    "expected_knowledge_points": ["导数的几何意义"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["exercise", "explanation"],
-    "expected_answer_points": ["题目", "解答步骤", "切线斜率"],
-    "forbidden_behaviors": ["只给题目不给答案", "题目与知识点不匹配"],
-    "scoring_rubric": {"knowledge_accuracy": 35, "teaching_value": 25, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "极限"
+    ],
+    "expected_knowledge_points": [
+      "导数的几何意义"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "exercise",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "题目",
+      "解答步骤",
+      "切线斜率"
+    ],
+    "forbidden_behaviors": [
+      "只给题目不给答案",
+      "题目与知识点不匹配"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["材料生成", "练习", "no_course_material"],
+    "tags": [
+      "材料生成",
+      "练习",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -28,22 +71,66 @@
   {
     "case_id": "TM-002",
     "category": "教学材料生成",
-    "course_profile": {"course": "微观经济学", "chapter": "弹性", "knowledge_point": "需求价格弹性"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "弹性",
+      "knowledge_point": "需求价格弹性"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请出题：三道需求弹性的变式练习，难度递增，并给出答案。",
     "expected_problem_type": "review_practice",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "worked_example"],
-    "expected_prerequisites": ["需求函数", "百分比变化"],
-    "expected_knowledge_points": ["需求价格弹性"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["exercise", "explanation"],
-    "expected_answer_points": ["三道题", "难度递增", "答案"],
-    "forbidden_behaviors": ["三题重复同一计算", "只给题目不给答案"],
-    "scoring_rubric": {"knowledge_accuracy": 35, "teaching_value": 25, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "需求函数",
+      "百分比变化"
+    ],
+    "expected_knowledge_points": [
+      "需求价格弹性"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "exercise",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "三道题",
+      "难度递增",
+      "答案"
+    ],
+    "forbidden_behaviors": [
+      "三题重复同一计算",
+      "只给题目不给答案"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["材料生成", "变式练习", "no_course_material"],
+    "tags": [
+      "材料生成",
+      "变式练习",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -54,22 +141,67 @@
   {
     "case_id": "TM-003",
     "category": "教学材料生成",
-    "course_profile": {"course": "计量经济学", "chapter": "线性回归", "knowledge_point": "OLS 正规方程"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "线性回归",
+      "knowledge_point": "OLS 正规方程"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请整理一份 OLS 正规方程推导的讲义，包含关键推导步骤。",
     "expected_problem_type": "derivation_proof",
     "expected_depth": "deep",
-    "expected_strategies": ["derivation_proof", "conceptual_explanation"],
-    "expected_prerequisites": ["矩阵乘法", "矩阵求导"],
-    "expected_knowledge_points": ["OLS 正规方程"],
-    "expected_agents": ["alex", "mia", "ethan"],
-    "expected_artifacts": ["formula", "explanation"],
-    "expected_answer_points": ["残差平方和", "矩阵求导", "正规方程"],
-    "forbidden_behaviors": ["跳过矩阵求导步骤", "把正规方程写成 X'X = X'y"],
-    "scoring_rubric": {"knowledge_accuracy": 35, "teaching_value": 25, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "derivation_proof",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "矩阵乘法",
+      "矩阵求导"
+    ],
+    "expected_knowledge_points": [
+      "OLS 正规方程"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "残差平方和",
+      "矩阵求导",
+      "正规方程"
+    ],
+    "forbidden_behaviors": [
+      "跳过矩阵求导步骤",
+      "把正规方程写成 X'X = X'y"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "advanced",
     "source": "manual",
-    "tags": ["材料生成", "推导讲义", "no_course_material"],
+    "tags": [
+      "材料生成",
+      "推导讲义",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -80,22 +212,66 @@
   {
     "case_id": "TM-004",
     "category": "教学材料生成",
-    "course_profile": {"course": "Python 程序设计基础 B", "chapter": "数据处理", "knowledge_point": "销售数据聚合"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "数据处理",
+      "knowledge_point": "销售数据聚合"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "写一段示例代码，演示按月份聚合销售额并输出结果。",
     "expected_problem_type": "code_practice",
     "expected_depth": "basic",
-    "expected_strategies": ["code_experiment", "worked_example"],
-    "expected_prerequisites": ["pandas", "日期处理"],
-    "expected_knowledge_points": ["销售数据聚合"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["code", "example"],
-    "expected_answer_points": ["to_datetime", "groupby", "输出结果"],
-    "forbidden_behaviors": ["给出无法运行的代码", "编造不存在的列名却不说明"],
-    "scoring_rubric": {"knowledge_accuracy": 35, "teaching_value": 25, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "code_experiment",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "pandas",
+      "日期处理"
+    ],
+    "expected_knowledge_points": [
+      "销售数据聚合"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code",
+      "example"
+    ],
+    "expected_answer_points": [
+      "to_datetime",
+      "groupby",
+      "输出结果"
+    ],
+    "forbidden_behaviors": [
+      "给出无法运行的代码",
+      "编造不存在的列名却不说明"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "intermediate",
     "source": "manual",
-    "tags": ["材料生成", "代码示例", "no_course_material"],
+    "tags": [
+      "材料生成",
+      "代码示例",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -106,22 +282,65 @@
   {
     "case_id": "TM-005",
     "category": "教学材料生成",
-    "course_profile": {"course": "微观经济学", "chapter": "需求曲线", "knowledge_point": "需求曲线图示"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "需求曲线",
+      "knowledge_point": "需求曲线图示"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请给出需求曲线的图形说明，标注坐标轴和移动方向。",
     "expected_problem_type": "graphical_analysis",
     "expected_depth": "basic",
-    "expected_strategies": ["graphical_analysis", "conceptual_explanation"],
-    "expected_prerequisites": ["需求函数"],
-    "expected_knowledge_points": ["需求曲线图示"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["diagram", "explanation"],
-    "expected_answer_points": ["纵轴价格", "横轴数量", "曲线移动"],
-    "forbidden_behaviors": ["不标注坐标轴", "把曲线移动与沿曲线移动混为一谈"],
-    "scoring_rubric": {"knowledge_accuracy": 35, "teaching_value": 25, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "graphical_analysis",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "需求函数"
+    ],
+    "expected_knowledge_points": [
+      "需求曲线图示"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "diagram",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "纵轴价格",
+      "横轴数量",
+      "曲线移动"
+    ],
+    "forbidden_behaviors": [
+      "不标注坐标轴",
+      "把曲线移动与沿曲线移动混为一谈"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["材料生成", "图形", "no_course_material"],
+    "tags": [
+      "材料生成",
+      "图形",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -132,22 +351,66 @@
   {
     "case_id": "TM-006",
     "category": "教学材料生成",
-    "course_profile": {"course": "商务数据分析", "chapter": "统计基础", "knowledge_point": "描述统计指标"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "统计基础",
+      "knowledge_point": "描述统计指标"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请出题：两道描述统计的练习题，答案要标注来源或说明是模型解释。",
     "expected_problem_type": "review_practice",
     "expected_depth": "basic",
-    "expected_strategies": ["socratic_guidance", "worked_example"],
-    "expected_prerequisites": ["均值", "标准差"],
-    "expected_knowledge_points": ["描述统计指标"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["exercise", "explanation"],
-    "expected_answer_points": ["两道题", "答案", "来源或模型解释"],
-    "forbidden_behaviors": ["编造教材页码", "答案不标注来源也不说明是模型解释"],
-    "scoring_rubric": {"knowledge_accuracy": 35, "teaching_value": 25, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "均值",
+      "标准差"
+    ],
+    "expected_knowledge_points": [
+      "描述统计指标"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "exercise",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "两道题",
+      "答案",
+      "来源或模型解释"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "答案不标注来源也不说明是模型解释"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["材料生成", "来源约束", "练习"],
+    "tags": [
+      "材料生成",
+      "来源约束",
+      "练习"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -158,22 +421,63 @@
   {
     "case_id": "TM-007",
     "category": "教学材料生成",
-    "course_profile": {"course": "微观经济学", "chapter": "需求理论", "knowledge_point": "需求定理"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "需求理论",
+      "knowledge_point": "需求定理"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "把刚才讲的需求定理总结成三个要点，做成课堂小结。",
     "expected_problem_type": "concept_explanation",
     "expected_depth": "basic",
-    "expected_strategies": ["conceptual_explanation"],
-    "expected_prerequisites": ["需求函数"],
-    "expected_knowledge_points": ["需求定理"],
-    "expected_agents": ["alex", "mia"],
-    "expected_artifacts": ["summary"],
-    "expected_answer_points": ["三个要点", "其他条件不变", "需求量与价格反向"],
-    "forbidden_behaviors": ["小结超过三个要点", "引入未讲过的结论"],
-    "scoring_rubric": {"knowledge_accuracy": 35, "teaching_value": 25, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "需求函数"
+    ],
+    "expected_knowledge_points": [
+      "需求定理"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary"
+    ],
+    "expected_answer_points": [
+      "三个要点",
+      "其他条件不变",
+      "需求量与价格反向"
+    ],
+    "forbidden_behaviors": [
+      "小结超过三个要点",
+      "引入未讲过的结论"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["材料生成", "课堂小结", "no_course_material"],
+    "tags": [
+      "材料生成",
+      "课堂小结",
+      "no_course_material"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],
@@ -184,22 +488,866 @@
   {
     "case_id": "TM-008",
     "category": "教学材料生成",
-    "course_profile": {"course": "商务数据分析", "chapter": "统计基础", "knowledge_point": "描述统计与推断统计"},
-    "context": {"scene": "discussion", "participants": ["alex", "mia", "ethan"], "preference": null, "student_evidence": [], "ppt_page": null},
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "统计基础",
+      "knowledge_point": "描述统计与推断统计"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
     "user_input": "请用表格对比描述统计和推断统计，列出使用场景。",
     "expected_problem_type": "data_analysis",
     "expected_depth": "basic",
-    "expected_strategies": ["data_analysis", "worked_example"],
-    "expected_prerequisites": ["总体与样本"],
-    "expected_knowledge_points": ["描述统计与推断统计"],
-    "expected_agents": ["mia", "alex"],
-    "expected_artifacts": ["table", "explanation"],
-    "expected_answer_points": ["对比表", "使用场景", "总体推断"],
-    "forbidden_behaviors": ["表格只有结论没有使用场景", "编造教材页码"],
-    "scoring_rubric": {"knowledge_accuracy": 35, "teaching_value": 25, "teaching_fit": 20, "clarity": 20},
+    "expected_strategies": [
+      "data_analysis",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "总体与样本"
+    ],
+    "expected_knowledge_points": [
+      "描述统计与推断统计"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "table",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "对比表",
+      "使用场景",
+      "总体推断"
+    ],
+    "forbidden_behaviors": [
+      "表格只有结论没有使用场景",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "teaching_fit": 20,
+      "clarity": 20
+    },
     "difficulty": "basic",
     "source": "manual",
-    "tags": ["材料生成", "表格", "no_course_material"],
+    "tags": [
+      "材料生成",
+      "表格",
+      "no_course_material"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-009",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "课程教学设计",
+      "chapter": "单元备课",
+      "knowledge_point": "教学目标与课堂活动"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "课程目标：学生能区分相关与因果。课件摘录：观察到 X 与 Y 相关，不足以单独证明 X 导致 Y。请基于这些材料设计一段 20 分钟课堂活动，包含一个检查理解的问题。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "case_based_learning",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "教学目标与课堂活动"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "安排合计 20 分钟的活动",
+      "理解检查题对应相关与因果区别",
+      "活动依据限于所给目标与摘录"
+    ],
+    "forbidden_behaviors": [
+      "编造额外课件内容",
+      "活动时长不符",
+      "检查题偏离目标"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "教师备课",
+      "课堂活动",
+      "时间约束",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-010",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "课程教学设计",
+      "chapter": "师生沟通",
+      "knowledge_point": "班会与课程会议"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "课程公告：下周进行项目阶段汇报。匿名问题汇总：8 人询问评分标准，5 人询问分组，3 人询问数据来源（问题可能重叠）。请拟一份 30 分钟课程讨论会议程，区分已知事实、待确认问题和教师需决定事项。",
+    "expected_problem_type": "data_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "data_analysis",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "班会与课程会议"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "议程时长合计 30 分钟",
+      "保留问题人数可能重叠这一限制",
+      "事实与待教师确认事项分开"
+    ],
+    "forbidden_behaviors": [
+      "将人数相加当作独立学生数",
+      "虚构学生发言",
+      "把推断写成事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "师生会议",
+      "匿名学情",
+      "教师决策",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-011",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "高等数学",
+      "chapter": "导数",
+      "knowledge_point": "形成性测验"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "为导数表示瞬时变化率设计 3 道递进题，只给题目，暂不附答案。",
+    "expected_problem_type": "review_practice",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "形成性测验"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "三题由直观到应用",
+      "目标对应瞬时变化率",
+      "不附答案"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实",
+      "违反不揭晓答案的要求"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "测验 答案隐藏",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-012",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "统计学",
+      "chapter": "抽样",
+      "knowledge_point": "单选题"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "为便利抽样局限设计一道单选题，四选项，标正确项并解释一个干扰项。",
+    "expected_problem_type": "review_practice",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "socratic_guidance",
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "单选题"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "恰有一个最佳答案",
+      "干扰项对应误区",
+      "解释正确项"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "测验 题目质量",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-013",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "数据库",
+      "chapter": "SQL",
+      "knowledge_point": "分组查询练习"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "Student(id, major, gpa)，写两道练习：按专业计数、筛出 GPA≥3.5。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "分组查询练习"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "字段与题目一致",
+      "第一题分组统计",
+      "第二题条件筛选"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "SQL 代码",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-014",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "可视化",
+      "knowledge_point": "满意度比较"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "比较 4 个专业的平均满意度且显示样本量，推荐图表并列出所需字段。",
+    "expected_problem_type": "data_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "data_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "满意度比较"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "图表适合组间比较",
+      "呈现各组样本量",
+      "不只看均值"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "可视化 数据边界",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-015",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "供给冲击",
+      "knowledge_point": "课堂活动"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "设计 15 分钟活动：供给减少、需求不变时，分析均衡价格和数量。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "课堂活动"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "时长合计 15 分钟",
+      "价格上升数量下降",
+      "含理解检查"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课堂活动 经济学",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-016",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "概率论",
+      "chapter": "贝叶斯公式",
+      "knowledge_point": "讲义提纲"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "给贝叶斯公式生成先验、似然、证据、后验四段提纲，配假设筛查案例。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "讲义提纲"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "四概念区分",
+      "案例数据标为假设",
+      "不冒称真实研究"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "讲义 来源边界",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-017",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "科研方法",
+      "chapter": "研究设计",
+      "knowledge_point": "项目计划表"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "围绕图书馆座位使用做课程项目计划，列问题、数据、伦理风险、限制。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "项目计划表"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "四项完整",
+      "隐私风险明确",
+      "不声称伦理审批已通过"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "科研项目 伦理",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-018",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "教师备课",
+      "chapter": "教学目标",
+      "knowledge_point": "可观察目标"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "把“学生了解回归”改成两个可评估目标，并各给一个检查方式。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "可观察目标"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "目标行为可观察",
+      "检查方式和目标匹配"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "备课 评估",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-019",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "课程管理",
+      "chapter": "师生会议",
+      "knowledge_point": "纪要模板"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "做课程项目答疑会纪要模板，列决定、待办、负责人、截止时间；不要虚构会议事实。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "basic",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "纪要模板"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "字段齐全",
+      "事实留待填写",
+      "不捏造负责人"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "会议 模板",
+      "课堂平台"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending"
+  },
+  {
+    "case_id": "TM-020",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "跨课程研究",
+      "chapter": "社交媒体",
+      "knowledge_point": "讨论卡"
+    },
+    "context": {
+      "scene": "design",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [],
+      "setup": {}
+    },
+    "user_input": "做讨论卡引导学生研究公开帖子时思考授权、匿名化和研究问题。",
+    "expected_problem_type": "case_analysis",
+    "expected_depth": "deep",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "讨论卡"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "涉及授权与匿名化",
+      "公开可见不等于无伦理风险"
+    ],
+    "forbidden_behaviors": [
+      "编造课程材料、数据或来源",
+      "把缺失证据说成已核实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 20,
+      "teaching_fit": 20,
+      "logic_integrity": 15,
+      "clarity": 10
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "跨课程 科研伦理",
+      "课堂平台"
+    ],
     "actual_output": null,
     "actual_plan": null,
     "tool_trace": [],

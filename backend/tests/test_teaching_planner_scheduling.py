@@ -118,16 +118,16 @@ def test_diagnosis_states_registry():
     assert len(DIAGNOSIS_STATES) == 6
 
 
-def test_pure_knowledge_question_only_alex():
+def test_single_explanation_has_primary_and_reviewer():
     plan = plan_teaching(
         _input("解释需求与需求量的区别", knowledge_points=[{"id": "kp-1"}])
     )
-    assert [item["agent_id"] for item in plan.agents] == ["alex"]
+    assert [item["agent_id"] for item in plan.agents] == ["alex", "mia"]
     assert plan.agents[0]["role"] == "primary_explainer"
     assert plan.agents[0]["focus"]
 
 
-def test_prerequisite_gap_adds_mia():
+def test_prerequisite_gap_preserves_diagnosis_with_collaboration():
     plan = plan_teaching(
         _input(
             "解释需求与需求量的区别",
@@ -138,7 +138,7 @@ def test_prerequisite_gap_adds_mia():
         )
     )
     assert [item["agent_id"] for item in plan.agents] == ["alex", "mia"]
-    assert plan.agents[1]["role"] == "knowledge_connector"
+    assert plan.collaborate
     assert "prerequisite_mentioned" in plan.quality_checks
     assert plan.synthesis["required"] is True
     assert plan.synthesis["agent_id"] == "alex"
@@ -166,13 +166,13 @@ def test_argumentation_can_use_three_agents():
     assert [item["agent_id"] for item in plan.agents] == ["alex", "ethan", "mia"]
 
 
-def test_case_analysis_prefers_mia_and_ethan():
+def test_case_application_prefers_mia_and_checker():
     plan = plan_teaching(_input("分析这个企业消费者行为案例"))
-    assert [item["agent_id"] for item in plan.agents] == ["mia", "ethan"]
-    assert plan.synthesis["agent_id"] == "mia"
+    assert [item["agent_id"] for item in plan.agents] == ["mia", 'ethan', 'alex']
+    assert plan.synthesis["agent_id"] == 'alex'
 
 
-def test_hint_first_only_mia():
+def test_hint_first_mia_leads_with_collaboration():
     plan = plan_teaching(
         _input(
             "解释需求与需求量的区别",
@@ -180,16 +180,16 @@ def test_hint_first_only_mia():
             preference={"style": "hint_first"},
         )
     )
-    assert [item["agent_id"] for item in plan.agents] == ["mia"]
+    assert [item["agent_id"] for item in plan.agents] == ["mia", "alex"]
     assert plan.preference_applied["first_round"] == "hint_only"
     assert plan.strategies[0] == "socratic_guidance"
 
 
-def test_hint_first_adds_ethan_when_deep():
+def test_hint_first_allows_distinct_speakers_when_deep():
     plan = plan_teaching(
         _input("严格证明中值定理", preference={"style": "hint_first"})
     )
-    assert [item["agent_id"] for item in plan.agents] == ["mia", "ethan"]
+    assert [item["agent_id"] for item in plan.agents] == ["mia", 'ethan']
 
 
 def test_plan_never_selects_non_participants():
@@ -229,7 +229,7 @@ def test_tools_are_suggestions_per_agent():
         )
     )
     assert plan.tools["alex"] == ["calculator"]
-    assert plan.tools["mia"] == ["learning_evidence_query"]
+    assert plan.tools['mia'] == ['learning_evidence_query']
     assert set(plan.tools) <= {item["agent_id"] for item in plan.agents}
 
 
@@ -245,11 +245,11 @@ def test_quality_checks_follow_plan():
         _input("解释需求与需求量的区别", knowledge_points=[{"id": "kp-1"}])
     )
     assert "depth_match" not in basic_plan.quality_checks
-    assert "no_duplicate" not in basic_plan.quality_checks
+    assert "no_duplicate" in basic_plan.quality_checks
     assert "knowledge_citation" in basic_plan.quality_checks
 
 
-def test_learning_diagnosis_synthesis_uses_mia():
+def test_local_learning_diagnosis_has_owner_with_conditional_synthesis():
     plan = plan_teaching(_input("我为什么总错，这一章哪里薄弱"))
     assert plan.problem_type == "learning_diagnosis"
     assert [item["agent_id"] for item in plan.agents][0] == "mia"
@@ -266,7 +266,7 @@ def test_safe_plan_falls_back_when_planner_raises(monkeypatch):
     assert plan.fallback is True
     assert plan.scheduler_fallback is True
     assert "planner_fallback" in plan.warnings
-    assert [item["agent_id"] for item in plan.agents] == ["alex", "mia", "ethan"]
+    assert [item["agent_id"] for item in plan.agents] == ["alex", "mia"]
     assert plan.strategies == ["conceptual_explanation"]
 
 

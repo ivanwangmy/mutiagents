@@ -18,7 +18,7 @@ multi-agent-classroom/
 - Node.js 18+（本机 24.11.1）
 - Docker Desktop（本机已安装并启动，PostgreSQL 16 容器实测通过）
 - Redis 7（仅多进程部署 SSE 时需要；`docker compose up -d redis`，本机实测通过）
-- DeepSeek API Key（后端 `.env`）
+- DeepSeek API Key 或火山方舟 API Key（后端 `backend/.env`）
 
 ## 后端启动
 
@@ -29,7 +29,7 @@ docker compose up -d postgres
 
 # 2. 启动后端
 cd backend
-Copy-Item .env.example .env   # 首次：填入 DEEPSEEK_API_KEY
+Copy-Item .env.example .env   # 首次：按所用服务填写 DEEPSEEK_* 或 ARK_* 配置
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 alembic upgrade head

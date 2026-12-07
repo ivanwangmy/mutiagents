@@ -45,6 +45,8 @@ def score_of(result: dict[str, Any]) -> tuple[float | None, str]:
     """优先用独立模型评分；没有评分时退回规则分，并标明计分依据。"""
     if outcome(result) == "blocked":
         return None, "blocked"
+    if str(result.get("status")) in {"failed", "error"}:
+        return None, "operational_failure"
     judge = result.get("judge_score")
     if str(result.get("judge_status")) == "scored" and isinstance(judge, (int, float)):
         return float(judge), "judge"
@@ -61,18 +63,26 @@ def _avg(values: list[float]) -> float | None:
 
 
 def _category_block(results: list[dict[str, Any]]) -> dict[str, Any]:
+    attempts = [entry for item in results for entry in item.get("model_diagnostics", [])
+                if entry.get("call_id") and entry.get("attempt")]
+    calls: dict[str, list[dict[str, Any]]] = {}
+    for entry in attempts:
+        calls.setdefault(entry["call_id"], []).append(entry)
+    final_attempts = [max(entries, key=lambda entry: entry["attempt"]) for entries in calls.values()]
     scores = [score for score in (score_of(item)[0] for item in results) if score is not None]
     rule_scores = [
         float(item["rule_total_score"])
         for item in results
         if isinstance(item.get("rule_total_score"), (int, float))
         and outcome(item) != "blocked"
+        and str(item.get("status")) not in {"failed", "error"}
     ]
     judge_scores = [
         float(item["judge_score"])
         for item in results
         if isinstance(item.get("judge_score"), (int, float))
         and str(item.get("judge_status")) == "scored"
+        and str(item.get("status")) not in {"failed", "error"}
     ]
     latencies = [
         float(item["latency_ms"])
@@ -101,6 +111,25 @@ def _category_block(results: list[dict[str, Any]]) -> dict[str, Any]:
         "passed": outcomes.count("passed"),
         "failed": outcomes.count("failed"),
         "blocked": outcomes.count("blocked"),
+        "operational_failed": sum(str(item.get("status")) in {"failed", "error"} for item in results),
+        "quality_failed": sum(item.get("status") == "completed" and bool(item.get("failure_labels")) for item in results),
+        "model_attempts_observed": len(attempts),
+        "model_calls_observed": len(calls),
+        "model_calls_recovered": sum(entry["outcome"] == "success" and entry["attempt"] > 1 for entry in final_attempts),
+        "model_calls_failed": sum(entry["outcome"] == "failed" for entry in final_attempts),
+        "model_calls_cancelled": sum(entry["outcome"] == "cancelled" for entry in final_attempts),
+        "operational_failure_reasons": {
+            reason: sum(str(item.get("operational_failure_reason") or item.get("stop_reason") or "unknown") == reason for item in results
+                        if str(item.get("status")) in {"failed", "error"})
+            for reason in sorted({str(item.get("operational_failure_reason") or item.get("stop_reason") or "unknown") for item in results
+                                  if str(item.get("status")) in {"failed", "error"}})
+        },
+        "execution_completed": sum(item.get("status") == "completed" for item in results),
+        "execution_success_rate": (
+            round(sum(item.get("status") == "completed" for item in results) /
+                  sum(item.get("status") != "blocked" for item in results), 4)
+            if any(item.get("status") != "blocked" for item in results) else None
+        ),
         "avg_score": _avg(scores),
         "avg_rule_score": _avg(rule_scores),
         "avg_judge_score": _avg(judge_scores),
@@ -205,8 +234,8 @@ def compare_runs(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
     else:
         verdict = "stable"
 
-    old_basis = {score_of(item)[1] for item in _results(old)} - {"none", "blocked"}
-    new_basis = {score_of(item)[1] for item in _results(new)} - {"none", "blocked"}
+    old_basis = {score_of(item)[1] for item in _results(old)} - {"none", "blocked", "operational_failure"}
+    new_basis = {score_of(item)[1] for item in _results(new)} - {"none", "blocked", "operational_failure"}
     return {
         "old": old_summary,
         "new": new_summary,

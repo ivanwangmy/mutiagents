@@ -31,7 +31,8 @@ from sqlalchemy import select
 from app.core.config import settings
 from app.db.session import SessionLocal
 from app.memory.runtime import memory_runtime
-from app.model.base import ModelResponse, ModelUsage
+from app.model.base import ModelResponse, ModelStreamChunk, ModelUsage
+from app.model.diagnostics import capture_model_calls
 from app.models import (
     Conversation,
     Course,
@@ -43,10 +44,11 @@ from app.models import (
 )
 from app.services import evaluation_service
 from app.services.task_service import create_task_and_message, run_task
-from evaluation.judge import evaluate_with_judge
+from evaluation.judge import JUDGE_PROMPT_VERSION, evaluate_with_judge
 from evaluation.loader import compute_test_set_version, load_all_cases
 from evaluation.rules import RuleInput, run_rules
 from evaluation.store import save_case_result
+from evaluation.provenance import inspect_citations
 
 PREFIX = "R6EVAL-"
 DEFAULT_OUTPUT = Path("data/r6_eval/summary.json")
@@ -98,6 +100,13 @@ class _ScriptedProvider:
             model="mock-scripted",
         )
 
+    async def stream(self, messages, **kwargs):
+        """单 Agent 路径使用流式接口；保持 mock 不触碰真实 Provider。"""
+        yield ModelStreamChunk(type="text", text=self.content)
+        yield ModelStreamChunk(
+            type="done", finish_reason="stop", usage=ModelUsage(), meta={"model": self.name}
+        )
+
 
 class _ScriptedRegistry:
     def __init__(self, provider: _ScriptedProvider) -> None:
@@ -138,6 +147,7 @@ def collect_messages(rows: list[Message]) -> list[dict[str, Any]]:
                 "agent_id": row.sender_agent_id,
                 "message_type": row.message_type,
                 "content": row.content,
+                "meta": row.meta or {},
             }
         )
     return messages
@@ -160,6 +170,49 @@ def collect_tool_trace(events: list[TaskEvent]) -> list[dict[str, Any]]:
             }
         )
     return trace
+
+
+def collect_model_diagnostics(events: list[TaskEvent]) -> list[dict[str, Any]]:
+    diagnostics: list[dict[str, Any]] = []
+    for event in events:
+        payload = event.payload or {}
+        entry = payload.get("model_diagnostics")
+        if event.event_type == "model_call_diagnostics":
+            diagnostics.extend(payload.get("attempts") or [])
+        if event.event_type == "task_failed" and isinstance(entry, dict):
+            diagnostics.append(entry)
+    return diagnostics
+
+
+def collect_knowledge_trace(events: list[TaskEvent]) -> list[dict[str, Any]]:
+    traces: dict[tuple[str | None, str | None], dict[str, Any]] = {}
+    for event in events:
+        payload = event.payload or {}
+        entries = ([payload["trace"]] if event.event_type == "knowledge_retrieval" and payload.get("trace")
+                   else payload.get("calls", []) if event.event_type == "knowledge_retrieval_diagnostics" else [])
+        for entry in entries:
+            traces[(entry.get("task_id"), entry.get("tool_call_id"))] = entry
+    return list(traces.values())
+
+
+def unscored_task_failure() -> tuple[dict[str, Any], dict[str, Any]]:
+    """Keep operational failures out of answer-quality metrics."""
+    return (
+        {"status": "not_scored", "reason": "task_failed", "failure_labels": []},
+        {"status": "skipped", "reason": "task_failed", "weighted_score": None},
+    )
+
+
+def final_failed_model_calls(diagnostics: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A recovered attempt is not a failure; swallowed terminal errors still are."""
+    calls: dict[str, dict[str, Any]] = {}
+    for entry in diagnostics:
+        if not entry.get("call_id") or not entry.get("attempt") or entry.get("purpose") == "judge":
+            continue
+        previous = calls.get(entry["call_id"])
+        if previous is None or entry["attempt"] >= previous["attempt"]:
+            calls[entry["call_id"]] = entry
+    return [entry for entry in calls.values() if entry.get("outcome") in {"failed", "cancelled"}]
 
 
 def join_output(messages: list[dict[str, Any]]) -> str:
@@ -330,17 +383,26 @@ async def run_case(
         conversation, str(case["user_input"]), context_user_id=context.student_id
     )
 
-    from app.agents import discussion as discussion_module
+    import importlib
 
-    original_registry = discussion_module.model_registry
+    discussion_module = importlib.import_module("app.agents.discussion")
+    executor_module = importlib.import_module("app.agents.executor")
+    graph_module = importlib.import_module("app.agents.graph")
+
+    original_discussion_registry = discussion_module.model_registry
+    original_executor_registry = executor_module.model_registry
+    original_graph_registry = graph_module.model_registry
     if options.mode == "mock":
-        discussion_module.model_registry = _ScriptedRegistry(
-            _ScriptedProvider(mock_answer(case))
-        )
+        scripted_registry = _ScriptedRegistry(_ScriptedProvider(mock_answer(case)))
+        discussion_module.model_registry = scripted_registry
+        executor_module.model_registry = scripted_registry
+        graph_module.model_registry = scripted_registry
     try:
         await run_task(task.id)
     finally:
-        discussion_module.model_registry = original_registry
+        discussion_module.model_registry = original_discussion_registry
+        executor_module.model_registry = original_executor_registry
+        graph_module.model_registry = original_graph_registry
 
     async with SessionLocal() as db:
         task_row = await db.get(TaskExecution, task.id)
@@ -365,6 +427,8 @@ async def run_case(
 
     messages = collect_messages(message_rows)
     tool_trace = collect_tool_trace(event_rows)
+    model_diagnostics = collect_model_diagnostics(event_rows)
+    knowledge_trace = collect_knowledge_trace(event_rows)
     actual_output = join_output(messages)
     actual_plan = (task_row.teaching_plan if task_row else None) or {}
     latency_ms = None
@@ -373,34 +437,44 @@ async def run_case(
     if latency_ms is None:
         latency_ms = int((time.perf_counter() - started) * 1000)
 
-    rule_report = run_rules(
-        RuleInput(
-            case=case,
-            actual_output=actual_output,
-            actual_plan=actual_plan,
-            messages=messages,
-            tool_trace=tool_trace,
-            available_pages=None,
+    unresolved_calls = final_failed_model_calls(model_diagnostics)
+    status = "completed" if getattr(task_row, "status", "") == "completed" and not unresolved_calls else "failed"
+    if status == "completed":
+        rule_report = run_rules(
+            RuleInput(
+                case=case,
+                actual_output=actual_output,
+                actual_plan=actual_plan,
+                messages=messages,
+                tool_trace=tool_trace,
+                available_pages=None,
+            )
         )
-    )
-    if options.mode == "mock":
+    else:
+        # A model/service failure is operational evidence, not a quality score.
+        rule_report, judge_result = unscored_task_failure()
+
+    if status == "completed" and options.mode == "mock":
         judge_result: dict[str, Any] = {
             "status": "skipped",
             "reason": "mock_mode",
             "weighted_score": None,
         }
-    elif options.judge:
-        judge_result = await evaluate_with_judge(
-            case,
-            actual_output=actual_output,
-            actual_plan=actual_plan,
-            tool_trace=tool_trace,
-        )
-    else:
+    elif status == "completed" and options.judge:
+        with capture_model_calls() as judge_attempts:
+            judge_result = await evaluate_with_judge(
+                case,
+                actual_output=actual_output,
+                actual_plan=actual_plan,
+                tool_trace=tool_trace,
+            )
+        model_diagnostics.extend({**entry, "purpose": "judge"} for entry in judge_attempts)
+    elif status == "completed":
         judge_result = {"status": "skipped", "reason": "judge_disabled"}
 
-    status = "completed" if getattr(task_row, "status", "") == "completed" else "failed"
     async with SessionLocal() as db:
+        citation_audit = await inspect_citations(db, user=await db.get(User, conversation.created_by),
+            messages=messages, traces=knowledge_trace)
         record = await save_case_result(
             db,
             school_id=context.school_id,
@@ -413,11 +487,14 @@ async def run_case(
             tool_trace=tool_trace,
             rule_report=rule_report,
             judge_result=judge_result,
+            model_diagnostics=model_diagnostics,
+            knowledge_trace=knowledge_trace,
+            citation_audit=citation_audit,
             task=task_row,
             latency_ms=latency_ms,
             version_set=version_set,
             version_snapshot_id=version_snapshot_id,
-            model_name=settings.deepseek_model if options.mode == "real" else "mock-scripted",
+            model_name=settings.model_name if options.mode == "real" else "mock-scripted",
             prompt_tokens=int(getattr(task_row, "prompt_tokens", 0) or 0),
             completion_tokens=int(getattr(task_row, "completion_tokens", 0) or 0),
             created_by=created_by,
@@ -433,13 +510,27 @@ async def run_case(
         "status": status,
         "task_status": getattr(task_row, "status", None),
         "stop_reason": getattr(task_row, "stop_reason", None),
+        "task_error": getattr(task_row, "error", None),
+        "operational_failure_reason": (
+            unresolved_calls[-1].get("error_kind", "model_call_failed") if unresolved_calls
+            else getattr(task_row, "stop_reason", None) if status == "failed" else None
+        ),
+        "model_diagnostics": model_diagnostics,
+        "knowledge_trace": knowledge_trace,
+        "citation_audit": citation_audit,
         "evaluation_id": record.id,
         "rule_total_score": rule_report.get("total_score"),
-        "rule_failed": rule_report.get("summary", {}).get("failed"),
-        "rule_skipped": rule_report.get("summary", {}).get("skipped"),
+        "rule_failed": (rule_report.get("summary") or {}).get("failed"),
+        "rule_skipped": (rule_report.get("summary") or {}).get("skipped"),
         "failure_labels": rule_report.get("failure_labels"),
         "judge_status": judge_result.get("status"),
         "judge_score": judge_result.get("weighted_score"),
+        "judge_result": judge_result,
+        "rule_report": rule_report,
+        "actual_output": actual_output,
+        "actual_plan": actual_plan,
+        "messages": messages,
+        "tool_trace": tool_trace,
         "agents": sorted({item["agent_id"] for item in messages}),
         "tool_calls": len(tool_trace),
         "model_calls": int(getattr(task_row, "model_calls", 0) or 0),
@@ -447,6 +538,8 @@ async def run_case(
         "completion_tokens": int(getattr(task_row, "completion_tokens", 0) or 0),
         "latency_ms": latency_ms,
         "elapsed_seconds": round(time.perf_counter() - started, 2),
+        "model_name": settings.model_name if options.mode == "real" else "mock-scripted",
+        "model_provider": settings.model_provider if options.mode == "real" else "mock",
     }
 
 
@@ -488,6 +581,12 @@ async def _cleanup_conversation(conversation_id: str) -> None:
 
 
 async def run_dataset(options: RunOptions) -> dict[str, Any]:
+    if options.mode == "real":
+        if not settings.model_configured:
+            raise SystemExit("缺少模型 API Key；请在 backend/.env 配置 ARK_API_KEY")
+        if settings.model_provider == "ark" and not settings.ark_model.strip():
+            raise SystemExit("已检测到 ARK_API_KEY，但缺少 ARK_MODEL；请填写火山方舟推理接入点 ID")
+
     cases = load_all_cases()
     if options.category:
         cases = [case for case in cases if case["category"] == options.category]
@@ -535,6 +634,25 @@ async def run_dataset(options: RunOptions) -> dict[str, Any]:
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "mode": options.mode,
+        "runtime": {
+            "provider": settings.model_provider if options.mode == "real" else "mock",
+            "model": settings.model_name if options.mode == "real" else "mock-scripted",
+            "base_url": settings.model_base_url if options.mode == "real" else None,
+            "thinking_enabled": (
+                settings.deepseek_thinking_enabled if options.mode == "real" else False
+            ),
+            "memory_extraction_enabled": (
+                settings.memory_extraction_enabled if options.mode == "real" else False
+            ),
+            "experience_extraction_enabled": (
+                settings.experience_extraction_enabled if options.mode == "real" else False
+            ),
+            "student_memory_enabled": (
+                settings.student_memory_enabled if options.mode == "real" else False
+            ),
+            "judge_prompt_version": JUDGE_PROMPT_VERSION,
+            "judge_temperature": 0.0,
+        },
         "test_set_version": version,
         "version_snapshot_id": snapshot.id,
         "version_set": version_set,

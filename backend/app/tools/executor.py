@@ -10,6 +10,7 @@ from jsonschema import SchemaError, ValidationError, validate
 from app.core.agent_context import AgentToolRuntime, agent_tool_runtime
 from app.core.config import settings
 from app.core.logging import get_logger
+from app.core.knowledge_trace import KNOWLEDGE_TOOLS, diagnostic_arguments, record_retrieval
 from app.db.session import SessionLocal
 from app.events.broker import event_broker
 from app.model.base import ToolCallRequest
@@ -167,7 +168,7 @@ class ToolExecutor:
                     context.record(name, ok=False)
                 except ValueError as exc:
                     # 参数/契约错误属于可重试错误，不消耗调用配额
-                    logger.info("工具参数错误：%s error=%s", name, exc)
+                    logger.info("工具参数错误：%s error=%s", name, type(exc).__name__ if name in KNOWLEDGE_TOOLS else exc)
                     result = ToolResult(
                         ok=False,
                         error=f"{type(exc).__name__}: {exc}",
@@ -175,7 +176,7 @@ class ToolExecutor:
                     )
                     break
                 except Exception as exc:  # noqa: BLE001 - 工具失败必须回传模型
-                    logger.warning("工具执行失败：%s error=%s", name, exc)
+                    logger.warning("工具执行失败：%s error=%s", name, type(exc).__name__ if name in KNOWLEDGE_TOOLS else exc)
                     result = ToolResult(
                         ok=False,
                         error=f"{type(exc).__name__}: {exc}",
@@ -292,10 +293,17 @@ class ToolExecutor:
         call_id: str,
     ) -> ToolResult:
         result.duration_ms = int((time.perf_counter() - started) * 1000)
+        retrieval_trace = record_retrieval(name=name, arguments=arguments, result=result,
+            task_id=task_id, call_id=call_id, agent_id=context.agent_id)
         payload = _json_safe(result.to_payload())
         if len(json.dumps(payload, ensure_ascii=False)) > MAX_RESULT_CHARS:
             payload["result"] = _compact(payload.get("result"), MAX_RESULT_CHARS // 2)
             payload["truncated"] = True
+        if retrieval_trace is not None:
+            # Operational logs carry IDs only. The original ToolResult still goes
+            # to the unchanged answer workflow.
+            payload = {"ok": result.ok, "retrieval_trace": retrieval_trace,
+                       "error_type": retrieval_trace["error_type"], "duration_ms": result.duration_ms}
         try:
             async with SessionLocal() as session:
                 session.add(
@@ -304,16 +312,20 @@ class ToolExecutor:
                         conversation_id=conversation_id,
                         agent_id=context.agent_id,
                         tool_name=name,
-                        arguments=_json_safe(arguments),
+                        arguments=diagnostic_arguments(arguments) if retrieval_trace is not None else _json_safe(arguments),
                         result=payload,
                         status="success" if result.ok else "error",
-                        error=result.error,
+                        error="knowledge_tool_failed" if retrieval_trace is not None and result.error else result.error,
                         duration_ms=result.duration_ms,
                     )
                 )
                 await session.commit()
         except Exception as exc:  # noqa: BLE001 - 日志失败不影响工具结果
-            logger.warning("工具执行日志写入失败：%s", exc)
+            logger.warning("工具执行日志写入失败：%s", type(exc).__name__ if retrieval_trace is not None else exc)
+
+        if retrieval_trace is not None:
+            await self._emit("knowledge_retrieval", context=context, task_id=task_id,
+                conversation_id=conversation_id, payload={"trace": retrieval_trace})
 
         await self._emit(
             "tool_call_completed" if result.ok else "tool_call_failed",

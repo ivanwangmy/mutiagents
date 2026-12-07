@@ -10,6 +10,7 @@ from typing import Any
 
 from app.core.config import settings
 from app.core.logging import get_logger
+from app.core.knowledge_trace import scrub_tool_event
 from app.db.session import SessionLocal
 from app.models import TaskEvent
 
@@ -238,6 +239,7 @@ class EventBroker:
         agent_id: str | None = None,
         payload: dict[str, Any] | None = None,
     ) -> EventRecord | None:
+        payload = scrub_tool_event(payload or {})
         try:
             async with SessionLocal() as session:
                 event = TaskEvent(

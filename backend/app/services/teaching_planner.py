@@ -15,12 +15,14 @@ from datetime import datetime
 from typing import Any
 
 from app.core.logging import get_logger
+from app.agents.concise_policy import is_standalone_arithmetic, use_concise_mode
+from app.agents.adaptive_routing import route_task, preferred_responder, ROUTING_VERSION
 from app.security.timeutil import utcnow
 
 logger = get_logger(__name__)
 
 # 版本快照用：Planner 规则变更时同步更新，便于追溯与回滚。
-PLANNER_VERSION = "r4.1"
+PLANNER_VERSION = "r4.7"
 
 PROBLEM_TYPES = (
     "learning_diagnosis",
@@ -352,6 +354,10 @@ class TeachingPlan:
     scheduler_fallback: bool = False
     warnings: list[str] = field(default_factory=list)
     created_at: str = ""
+    collaborate: bool = False
+    task_category: str = "explanation"
+    routing_reason: str = ""
+    answer_style: str = "adaptive"
 
     @property
     def primary_strategy(self) -> str | None:
@@ -375,6 +381,11 @@ class TeachingPlan:
             "scheduler_fallback": self.scheduler_fallback,
             "warnings": list(self.warnings),
             "created_at": self.created_at,
+            "collaborate": self.collaborate,
+            "task_category": self.task_category,
+            "routing_reason": self.routing_reason,
+            "routing_version": ROUTING_VERSION,
+            "answer_style": self.answer_style,
         }
 
 
@@ -386,6 +397,8 @@ def classify_problem_type(
 ) -> tuple[str, bool]:
     """按确定性规则分类；返回 (problem_type, 是否为规则未命中的兜底)。"""
     text = (question or "").strip()
+    if is_standalone_arithmetic(text):
+        return "calculation", False
     names = [name for name in (course_names or []) if name and name in text]
     # 课程名本身可能包含「数据分析」「回归」等学科词，先剔除再匹配关键词，
     # 避免“商务数据分析的先修课程是什么”被课程名劫持成 data_analysis。
@@ -804,7 +817,7 @@ def plan_teaching(data: PlanningInput, *, now: datetime | None = None) -> Teachi
         depth=depth,
         participants=participants,
         style=style,
-        prerequisite_issues=any(
+        prerequisite_issues=not is_standalone_arithmetic(question) and any(
             item["diagnosis"] in _PREREQUISITE_GAP_STATES for item in diagnosis
         ),
         needs_retrieval=not point_ids,
@@ -813,6 +826,40 @@ def plan_teaching(data: PlanningInput, *, now: datetime | None = None) -> Teachi
     )
     if not agents:
         warnings.append("no_agent_available")
+
+    concise = use_concise_mode(question, style)
+    route = route_task(question, style=style, course_names=data.course_names)
+    preferred = 'mia' if style == 'hint_first' else preferred_responder(route.category)
+    if route.collaborate and problem_type in _THREE_AGENT_TYPES and agents:
+        preferred = agents[0]['agent_id']
+    candidates = [item for item in participants if item in AGENT_IDS]
+    owner = preferred if preferred in candidates else (candidates[0] if candidates else None)
+    original = next((item for item in agents if item['agent_id'] == owner), None)
+    original_agents = agents
+    agents = [original or {
+        'agent_id': owner,
+        'role': 'learning_guide' if owner == 'mia' else 'primary_explainer',
+        'focus': _focus_for(owner, problem_type), 'reason': route.reason,
+    }] if owner else []
+    if route.collaborate:
+        limit = 3 if problem_type in _THREE_AGENT_TYPES else 2
+        existing = {item['agent_id'] for item in agents}
+        order = [item['agent_id'] for item in original_agents] + ['alex', 'mia', 'ethan']
+        for candidate in order:
+            if len(agents) >= limit:
+                break
+            if candidate in candidates and candidate not in existing:
+                agents.append({'agent_id': candidate,
+                               'role': 'correctness_checker' if candidate == 'alex' else 'knowledge_connector' if candidate == 'mia' else 'student_perspective',
+                               'focus': _focus_for(candidate, problem_type),
+                               'reason': '独立核验或补充不同视角，避免重复主答'})
+                existing.add(candidate)
+    if concise:
+        for index, agent in enumerate(agents):
+            agent['focus'] = ['直接回答用户所问内容'] if index == 0 else ['核验已有答案，仅在有实质纠错时发言，否则WAIT']
+            agent['reason'] = '统一协作，主答与核验分工，避免重复发言'
+        strategies = ['conceptual_explanation']
+        depth = 'basic'
 
     created = now or utcnow()
     return TeachingPlan(
@@ -835,7 +882,7 @@ def plan_teaching(data: PlanningInput, *, now: datetime | None = None) -> Teachi
             problem_type=problem_type,
             strategies=strategies,
             agents=agents,
-            diagnosis=diagnosis,
+            diagnosis=[] if concise else diagnosis,
             depth=depth,
             style=style,
             has_points=bool(point_ids),
@@ -845,6 +892,10 @@ def plan_teaching(data: PlanningInput, *, now: datetime | None = None) -> Teachi
         fallback=rule_fallback,
         warnings=warnings,
         created_at=created.isoformat(),
+        collaborate=route.collaborate,
+        task_category=route.category,
+        routing_reason=route.reason,
+        answer_style=route.answer_style,
     )
 
 
@@ -860,6 +911,14 @@ def safe_plan_teaching(
     except Exception:  # noqa: BLE001 - Planner 失败不得阻断课堂
         logger.exception("教学计划生成失败，回退旧调度：participants=%s", data.participants)
         created = now or utcnow()
+        fallback_style = str((data.preference or {}).get('style') or 'auto')
+        route = route_task(data.question, style=fallback_style, course_names=data.course_names)
+        candidates = [agent for agent in data.participants if agent in AGENT_IDS]
+        if not route.collaborate and candidates:
+            owner = 'mia' if fallback_style == 'hint_first' else preferred_responder(route.category)
+            candidates = [owner if owner in candidates else candidates[0]]
+        elif route.collaborate:
+            candidates = candidates[:2]
         return TeachingPlan(
             plan_id=_plan_id(
                 question=data.question,
@@ -879,11 +938,16 @@ def safe_plan_teaching(
                     "focus": [],
                     "reason": "Planner 回退：按原参与者顺序发言",
                 }
-                for agent_id in data.participants
+                for agent_id in candidates
                 if agent_id in AGENT_IDS
             ],
             fallback=True,
             scheduler_fallback=True,
             warnings=["planner_fallback"],
             created_at=created.isoformat(),
+            collaborate=route.collaborate,
+            task_category=route.category,
+            routing_reason=route.reason,
+            answer_style=route.answer_style,
+            preference_applied=_preference_block(fallback_style if fallback_style in PREFERENCE_LABELS else 'auto', conflict=False),
         )
