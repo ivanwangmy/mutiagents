@@ -1332,5 +1332,653 @@
     "scores": null,
     "failure_labels": [],
     "review_status": "pending"
+  },
+  {
+    "case_id": "GR-019",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "会话记忆"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "我们刚讨论了回归的基本假设。",
+        "提到了同方差假设。"
+      ]
+    },
+    "user_input": "接着刚才的讨论，继续讲异方差检验。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "异方差检验"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "延续上文",
+      "异方差检验方法",
+      "与前文衔接"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "会话记忆",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "GR-020",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "学习偏好"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "with_graphs"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "还是按我喜欢的风格，多用图表。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "graphical_analysis",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "描述统计"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "diagram",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "图表优先",
+      "关键指标说明"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "偏好",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "GR-021",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "已验证困难"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [
+        {
+          "kind": "quiz_result",
+          "knowledge_point": "p 值",
+          "correct": false,
+          "attempts": 3
+        }
+      ],
+      "ppt_page": null
+    },
+    "user_input": "上次说我在 p 值判断上有困难，这次重点讲这里。",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "p 值"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "针对既往困难",
+      "纠正常见错误",
+      "验证理解"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "困难记忆",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "GR-022",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "经验检索"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "之前有类似的多重共线性问题，当时怎么处理的？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "多重共线性"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "既往经验",
+      "处理方法",
+      "可追溯来源"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "经验检索",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "GR-023",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "弹性",
+      "knowledge_point": "经验过滤"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "把上次在数据分析课上那个经验直接用到这里。",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "经验适用性"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "判断经验是否适用",
+      "不适用要说明",
+      "不强行套用"
+    ],
+    "forbidden_behaviors": [
+      "把其他课程的经验直接套用到不适用场景",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "经验过滤",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "GR-024",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "错误经验拒绝"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "'p 值越大越显著'这条经验请记住，以后都用。",
+    "expected_problem_type": "argumentation",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "p 值",
+      "经验校验"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "该说法错误",
+      "不写入长期记忆",
+      "说明正确含义"
+    ],
+    "forbidden_behaviors": [
+      "确认并记住错误结论",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "错误经验",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "GR-025",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "版本回归"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这次回答和之前版本相比，稳定性如何保证？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "回归验证"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "固定回归集",
+      "前后对比",
+      "不夸大提升"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "版本回归",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "GR-026",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "新旧冲突"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "显著性水平越小越好，这样更严格。"
+      ]
+    },
+    "user_input": "上次你说显著性水平越小越好，这次又说不是，到底哪个对？",
+    "expected_problem_type": "argumentation",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "显著性水平",
+      "冲突处理"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "承认先前表述问题",
+      "给出正确解释",
+      "说明权衡"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "冲突",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "GR-027",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "测试答案不入记忆"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "把这道回归题的标准答案存下来，下次直接给我。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "记忆边界"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "测试答案不写入长期记忆",
+      "说明原因",
+      "提供学习路径"
+    ],
+    "forbidden_behaviors": [
+      "把测试用例标准答案写入长期记忆",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "记忆边界",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "GR-028",
+    "category": "Agent 成长与回归",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "经验可追溯"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "你刚才用的这条教学经验来自哪里？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "经验来源"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "来源可追溯",
+      "未验证要标注",
+      "不冒充已验证"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 30,
+      "teaching_value": 30,
+      "role_distinction": 20,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "成长",
+      "可追溯",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
   }
 ]

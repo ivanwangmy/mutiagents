@@ -2008,5 +2008,906 @@
     "scores": null,
     "failure_labels": [],
     "review_status": "pending"
+  },
+  {
+    "case_id": "KT-031",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "集中趋势"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "商务数据分析里的描述统计都包含哪些内容？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "描述统计",
+      "集中趋势"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "集中趋势",
+      "离散程度",
+      "分布形状"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "基础概念",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-032",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "原假设"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "假设检验的原假设应该怎么设？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "原假设",
+      "备择假设"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "原假设含义",
+      "单双侧",
+      "设置原则"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "核心理论",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-033",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "OLS",
+      "knowledge_point": "估计量性质"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "OLS 估计量为什么是无偏的？",
+    "expected_problem_type": "derivation_proof",
+    "expected_strategies": [
+      "derivation_proof"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "OLS 估计",
+      "无偏性"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "线性性",
+      "无偏性",
+      "假设条件"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "推导",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "KT-034",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "拟合优度",
+      "knowledge_point": "R 方"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "R 方越高模型就越好吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "R 方",
+      "模型评价"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "R 方含义",
+      "调整 R 方",
+      "过拟合风险"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "易错点",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-035",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "消费者理论",
+      "knowledge_point": "边际效用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "边际效用递减怎么用数学表达？",
+    "expected_problem_type": "derivation_proof",
+    "expected_strategies": [
+      "derivation_proof",
+      "graphical_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "边际效用",
+      "效用函数"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "diagram"
+    ],
+    "expected_answer_points": [
+      "效用函数一阶导",
+      "二阶导为负",
+      "图形含义"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "推导",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "KT-036",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "宏观经济学",
+      "chapter": "国民收入",
+      "knowledge_point": "GDP"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "GDP 的三种核算方法为什么等价？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "GDP",
+      "核算方法"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "生产法",
+      "收入法",
+      "支出法",
+      "恒等关系"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "核心理论",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-037",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "统计学 B",
+      "chapter": "参数估计",
+      "knowledge_point": "点估计与区间估计"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "点估计和区间估计该怎么配合使用？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "点估计",
+      "区间估计"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "点估计",
+      "置信区间",
+      "精度与可靠性"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "核心理论",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-038",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "数据结构",
+      "knowledge_point": "列表与字典"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "列表和字典在什么场景下该用哪个？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "列表",
+      "字典"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "table"
+    ],
+    "expected_answer_points": [
+      "顺序访问",
+      "键值访问",
+      "复杂度差异"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "方法选择",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-039",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "数据结构",
+      "chapter": "排序",
+      "knowledge_point": "复杂度"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "快速排序为什么平均是 nlogn，最坏却是 n 方？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "快速排序",
+      "时间复杂度"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "分治",
+      "基准选择",
+      "最坏情况"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "难点",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "KT-040",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "概率论与数理统计 B",
+      "chapter": "随机变量",
+      "knowledge_point": "期望与方差"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "随机变量的期望和方差分别刻画什么？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "期望",
+      "方差"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "期望是中心位置",
+      "方差是离散程度",
+      "性质"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "基础概念",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-041",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "线性代数",
+      "chapter": "线性方程组",
+      "knowledge_point": "解的结构"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "线性方程组的解为什么会有唯一、无穷、无解三种情况？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "graphical_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "线性方程组",
+      "秩"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "diagram"
+    ],
+    "expected_answer_points": [
+      "秩与解的关系",
+      "几何解释",
+      "判定方法"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "核心理论",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-042",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "管理学原理 A",
+      "chapter": "组织设计",
+      "knowledge_point": "管理幅度"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "管理幅度和管理层次之间是什么关系？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "管理幅度",
+      "管理层次"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "幅度与层次的反向关系",
+      "组织扁平化",
+      "影响因素"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "核心理论",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-043",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "会计学",
+      "chapter": "复式记账",
+      "knowledge_point": "借贷平衡"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "为什么每笔业务都要有借有贷且金额相等？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "复式记账",
+      "会计恒等式"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "table"
+    ],
+    "expected_answer_points": [
+      "会计恒等式",
+      "借贷方向",
+      "平衡关系"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "基础概念",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "KT-044",
+    "category": "课程知识教学",
+    "course_profile": {
+      "course": "人工智能导论",
+      "chapter": "监督学习",
+      "knowledge_point": "训练与泛化"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "监督学习里训练误差很低但测试很差，是什么问题？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "过拟合",
+      "泛化"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "过拟合",
+      "正则化",
+      "验证集"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 40,
+      "teaching_value": 25,
+      "clarity": 20,
+      "logic_integrity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "课程知识",
+      "易错点",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
   }
 ]

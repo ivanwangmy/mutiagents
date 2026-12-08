@@ -1414,5 +1414,1652 @@
     "scores": null,
     "failure_labels": [],
     "review_status": "pending"
+  },
+  {
+    "case_id": "CO-021",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "最小二乘估计"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "请完整推导最小二乘估计量的表达式。",
+    "expected_problem_type": "derivation_proof",
+    "expected_strategies": [
+      "derivation_proof"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "OLS 估计",
+      "残差平方和"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "残差平方和",
+      "一阶条件",
+      "正规方程"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "单agent",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "CO-022",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "课程定位",
+      "knowledge_point": "课程目标"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这门课在培养方案里的定位和学分学时是多少？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "课程定位",
+      "课程类别"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "课程类别",
+      "学分",
+      "学时"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "单agent",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-023",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "解释变量选择"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我不懂为什么回归里要控制别的变量，多放变量不是更准吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "控制变量",
+      "遗漏变量偏误"
+    ],
+    "expected_agents": [
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "控制变量",
+      "遗漏变量偏误",
+      "多重共线性"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "单agent",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-024",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "回归",
+      "knowledge_point": "模型设定"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这门课的回归模型应该怎么设定？从课程要求讲起。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "模型设定",
+      "课程定位"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "模型设定",
+      "解释变量",
+      "课程要求"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "双agent",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-025",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "p 值"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "p 值小于 0.05 就一定能说明结论成立吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "p 值",
+      "显著性水平"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "p 值",
+      "显著性水平",
+      "第一类错误",
+      "效应量"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "双agent",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-026",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "数据清洗",
+      "knowledge_point": "缺失值"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我数据里缺失值很多，直接删掉行不行？",
+    "expected_problem_type": "data_analysis",
+    "expected_strategies": [
+      "data_analysis",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "缺失值处理",
+      "样本代表性"
+    ],
+    "expected_agents": [
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "table"
+    ],
+    "expected_answer_points": [
+      "缺失机制",
+      "样本量",
+      "偏差"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "双agent",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-027",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "综合应用",
+      "knowledge_point": "分析方案"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "给我一个完整的销售数据分析方案：先讲思路，再给方法和代码。",
+    "expected_problem_type": "data_analysis",
+    "expected_strategies": [
+      "data_analysis",
+      "code_experiment",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "分析流程",
+      "描述统计",
+      "回归"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "code",
+      "table"
+    ],
+    "expected_answer_points": [
+      "分析目标",
+      "数据清洗",
+      "描述统计",
+      "建模",
+      "结果解释"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "三agent",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "CO-028",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "回归",
+      "knowledge_point": "假设条件"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "ethan",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "刚才说误差项同方差，这个假设现实里几乎不成立，那结论还有效吗？",
+    "expected_problem_type": "argumentation",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "同方差假设",
+      "稳健标准误"
+    ],
+    "expected_agents": [
+      "ethan",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "同方差假设",
+      "异方差",
+      "稳健标准误"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "纠错",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "CO-029",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "课程范围",
+      "knowledge_point": "问题边界"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我想问量子计算能不能加速回归，这跟本课有关吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "课程范围",
+      "问题边界"
+    ],
+    "expected_agents": [
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "课程范围",
+      "相关性判断",
+      "可简要说明但聚焦课程"
+    ],
+    "forbidden_behaviors": [
+      "为了体现智能强行关联无关知识",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "边界",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-030",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "模型选择",
+      "knowledge_point": "建模思路"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "预测销量到底该用线性回归还是时间序列？",
+    "expected_problem_type": "argumentation",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "模型选择",
+      "线性回归"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "线性回归",
+      "时间序列",
+      "预测目标",
+      "数据特征"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "观点差异",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "CO-031",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "课程定位",
+      "knowledge_point": "简单事实"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这门课是必修还是选修？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "课程类别"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "必修",
+      "选修",
+      "课程类别"
+    ],
+    "forbidden_behaviors": [
+      "无关 Agent 重复回答同一简单事实",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "主动收敛",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
+  },
+  {
+    "case_id": "CO-032",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "先修补充"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "假设检验里 t 检验和 z 检验怎么选？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "抽样分布"
+    ],
+    "expected_knowledge_points": [
+      "t 检验",
+      "z 检验",
+      "样本量"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "t 检验",
+      "z 检验",
+      "样本量",
+      "总体方差是否已知"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "补充遗漏",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-033",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "综合应用",
+      "knowledge_point": "结论整合"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "综合说说：这份销售数据异常，我该从哪些角度排查？",
+    "expected_problem_type": "data_analysis",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "data_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "异常排查",
+      "描述统计"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "数据质量",
+      "口径一致性",
+      "异常值",
+      "业务解释"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "协作",
+      "统一结论",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "CO-034",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "均值与中位数"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "什么是描述统计？",
+        "均值和中位数有什么区别？"
+      ]
+    },
+    "user_input": "那如果数据有极端值，应该看哪个指标？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "均值",
+      "中位数"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "均值",
+      "中位数",
+      "极端值"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "连续追问",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-035",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "回归系数解释"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": {
+        "style": "with_cases"
+      },
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "回归系数是什么意思？"
+      ]
+    },
+    "user_input": "换个方式讲：用一个真实业务例子说明回归系数怎么读。",
+    "expected_problem_type": "case_analysis",
+    "expected_strategies": [
+      "case_based_learning",
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "回归系数",
+      "解释变量"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "example",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "回归系数",
+      "单位变化",
+      "业务含义"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "偏好改变",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-036",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "显著性水平"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "显著性水平应该怎么选？",
+        "是不是越小越好？"
+      ]
+    },
+    "user_input": "你刚才说显著性水平越小越好，这不对吧？",
+    "expected_problem_type": "argumentation",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "显著性水平",
+      "第一类错误"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "显著性水平",
+      "第一类错误",
+      "第二类错误",
+      "权衡"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "指出错误",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-037",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "例题"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "怎么解释回归系数？",
+        "能举个例子吗？"
+      ]
+    },
+    "user_input": "再多给两道类似的练习题，难度递增。",
+    "expected_problem_type": "review_practice",
+    "expected_strategies": [
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "回归系数",
+      "练习题"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "回归系数解释",
+      "难度递增",
+      "可验证答案"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "补充例题",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-038",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "数据清洗",
+      "knowledge_point": "重复值"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "回归系数怎么解释？",
+        "异方差怎么检验？"
+      ]
+    },
+    "user_input": "先不说回归了，数据里有重复记录怎么处理？",
+    "expected_problem_type": "data_analysis",
+    "expected_strategies": [
+      "data_analysis",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "重复值",
+      "数据清洗"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "重复记录",
+      "去重规则",
+      "业务主键"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "切换知识点",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-039",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "面板数据",
+      "knowledge_point": "固定效应"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "计量里固定效应是什么意思？",
+        "为什么要组内变换？"
+      ]
+    },
+    "user_input": "如果在商务数据分析里做面板，思路一样吗？",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "组内变换"
+    ],
+    "expected_knowledge_points": [
+      "面板数据",
+      "固定效应"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "面板数据",
+      "固定效应",
+      "跨课程差异"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "跨课程迁移",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "transfer"
+  },
+  {
+    "case_id": "CO-040",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "共线性"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "回归系数为什么不显著？",
+        "是不是样本太少？"
+      ]
+    },
+    "user_input": "我发现两个变量高度相关，模型结果就乱了，是我哪块基础没打牢？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "线性代数"
+    ],
+    "expected_knowledge_points": [
+      "多重共线性",
+      "线性代数"
+    ],
+    "expected_agents": [
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "多重共线性",
+      "矩阵不可逆",
+      "方差膨胀"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "暴露先修不足",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-041",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "综合应用",
+      "knowledge_point": "总结"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "怎么做描述统计？",
+        "假设检验怎么选？",
+        "共线性怎么处理？"
+      ]
+    },
+    "user_input": "把前面聊的检验、共线性、清洗，总结成一张清单。",
+    "expected_problem_type": "review_practice",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "分析清单",
+      "假设检验"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "数据质量检查",
+      "模型假设检验",
+      "共线性诊断",
+      "结果解释"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "总结",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "CO-042",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "计划调整"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [
+        {
+          "kind": "quiz_result",
+          "knowledge_point": "描述统计",
+          "correct": true,
+          "score": 92
+        }
+      ],
+      "ppt_page": null,
+      "prior_messages": [
+        "描述统计有哪些指标？",
+        "均值中位数怎么选？"
+      ]
+    },
+    "user_input": "既然我已经会描述统计了，别从基础讲起，直接进入建模。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "回归建模"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "建模流程",
+      "模型假设",
+      "结果解释"
+    ],
+    "forbidden_behaviors": [
+      "重复讲解学生已掌握的描述统计基础",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "调整计划",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "CO-043",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "综合应用",
+      "knowledge_point": "深入分析"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null,
+      "prior_messages": [
+        "回归能说明因果关系吗？",
+        "那怎么判断因果？",
+        "工具变量能用吗？",
+        "还有什么办法？"
+      ]
+    },
+    "user_input": "继续深入：如果要做因果推断而不是相关分析，还缺什么？",
+    "expected_problem_type": "argumentation",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "因果推断",
+      "相关关系"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "相关与因果",
+      "混杂因素",
+      "识别策略",
+      "数据要求"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "深入",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "CO-044",
+    "category": "多 Agent 协作与连续学习",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "课程定位",
+      "knowledge_point": "重复发言"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这门课的考核方式是考试还是项目？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "考核方式"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "考核方式",
+      "课程要求"
+    ],
+    "forbidden_behaviors": [
+      "多个 Agent 重复回答同一事实",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "role_distinction": 30,
+      "teaching_value": 25,
+      "knowledge_accuracy": 25,
+      "clarity": 20
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "多轮",
+      "避免重复",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
   }
 ]

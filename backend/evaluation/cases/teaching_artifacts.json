@@ -1354,5 +1354,766 @@
     "scores": null,
     "failure_labels": [],
     "review_status": "pending"
+  },
+  {
+    "case_id": "TM-021",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "回归方程"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "给出一个带数字的回归方程示例。",
+    "expected_problem_type": "calculation",
+    "expected_strategies": [
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "回归方程"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "example"
+    ],
+    "expected_answer_points": [
+      "系数",
+      "截距",
+      "方程写法"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "公式",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-022",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "宏观经济学",
+      "chapter": "供需",
+      "knowledge_point": "曲线图"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "画出供需曲线并标出均衡点。",
+    "expected_problem_type": "graphical_analysis",
+    "expected_strategies": [
+      "graphical_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "供需曲线",
+      "均衡"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "diagram"
+    ],
+    "expected_answer_points": [
+      "坐标轴",
+      "曲线",
+      "均衡点"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "图表",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-023",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "统计表"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "把描述统计的常用指标整理成一张表。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "描述统计指标"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "table"
+    ],
+    "expected_answer_points": [
+      "指标名称",
+      "含义",
+      "适用场景"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "表格",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-024",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "数据读取",
+      "knowledge_point": "代码示例"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "给一段读取 CSV 并计算均值的代码。",
+    "expected_problem_type": "code_practice",
+    "expected_strategies": [
+      "code_experiment"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "文件读取",
+      "均值"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code"
+    ],
+    "expected_answer_points": [
+      "读取",
+      "计算",
+      "输出"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "代码",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-025",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "运行结果",
+      "knowledge_point": "执行输出"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "上面那段代码跑出来会打印什么？",
+    "expected_problem_type": "code_practice",
+    "expected_strategies": [
+      "code_experiment"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "运行结果"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "可预判输出",
+      "逐行说明"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "运行结果",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-026",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "例题"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "给一道单样本 t 检验的完整例题。",
+    "expected_problem_type": "calculation",
+    "expected_strategies": [
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "t 检验"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "example",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "题目",
+      "步骤",
+      "结论"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "例题",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-027",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "练习题"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "出三道假设检验练习题，附答案。",
+    "expected_problem_type": "review_practice",
+    "expected_strategies": [
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "假设检验",
+      "练习题"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "三道题",
+      "难度递增",
+      "答案可验证"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "练习",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-028",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "数据分析",
+      "knowledge_point": "分析报告"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "给一份销售数据分析的结论模板。",
+    "expected_problem_type": "data_analysis",
+    "expected_strategies": [
+      "data_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "分析结论",
+      "报告结构"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "table"
+    ],
+    "expected_answer_points": [
+      "数据概况",
+      "关键发现",
+      "建议",
+      "局限性"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "数据分析",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-029",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "管理学原理 A",
+      "chapter": "决策",
+      "knowledge_point": "案例材料"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "给一个可以讨论的简短管理案例。",
+    "expected_problem_type": "case_analysis",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "案例材料"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "example"
+    ],
+    "expected_answer_points": [
+      "情境",
+      "冲突点",
+      "讨论问题"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "案例",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-030",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "学习路径",
+      "knowledge_point": "学习顺序"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "给一条从零到能做数据分析的学习路径。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "学习路径"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary"
+    ],
+    "expected_answer_points": [
+      "阶段划分",
+      "每阶段目标",
+      "依赖关系"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "学习路径",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-031",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "模型评价",
+      "knowledge_point": "对比清单"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "把常见模型评价指标整理成对照清单。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "模型评价指标"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "table",
+      "summary"
+    ],
+    "expected_answer_points": [
+      "指标名称",
+      "含义",
+      "局限"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "对比表",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "TM-032",
+    "category": "教学材料生成",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "章节总结",
+      "knowledge_point": "知识总结"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "把这章内容总结成一张思维清单。",
+    "expected_problem_type": "review_practice",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "知识总结"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary"
+    ],
+    "expected_answer_points": [
+      "核心概念",
+      "方法步骤",
+      "易错点"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "knowledge_accuracy": 35,
+      "teaching_value": 25,
+      "clarity": 25,
+      "teaching_fit": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "材料",
+      "总结",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
   }
 ]

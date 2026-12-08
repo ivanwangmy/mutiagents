@@ -1335,5 +1335,1708 @@
     "scores": null,
     "failure_labels": [],
     "review_status": "pending"
+  },
+  {
+    "case_id": "PK-021",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "抽样分布"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我想直接学假设检验，但完全没学过抽样分布，能跳过吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "抽样分布"
+    ],
+    "expected_knowledge_points": [
+      "抽样分布",
+      "标准误"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "抽样分布",
+      "标准误",
+      "检验统计量的分布"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "抽样分布",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-022",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归诊断",
+      "knowledge_point": "异方差检验"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "回归做完之后要检查什么？我只学过最小二乘估计。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "OLS 估计",
+      "残差分析"
+    ],
+    "expected_knowledge_points": [
+      "残差分析",
+      "异方差"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "残差分析",
+      "异方差",
+      "OLS 估计"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "回归诊断",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-023",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "时间序列",
+      "knowledge_point": "平稳性"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [
+        {
+          "kind": "quiz_result",
+          "knowledge_point": "平稳性",
+          "correct": false,
+          "attempts": 3
+        }
+      ],
+      "ppt_page": null
+    },
+    "user_input": "时间序列预测我总是做错，是不是前面平稳性就没搞懂？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "平稳性"
+    ],
+    "expected_knowledge_points": [
+      "平稳性",
+      "自相关"
+    ],
+    "expected_agents": [
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "example"
+    ],
+    "expected_answer_points": [
+      "平稳性",
+      "自相关",
+      "差分"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "反复错误",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-024",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "工具变量",
+      "knowledge_point": "内生性"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "工具变量法为什么能解决内生性？我学过回归但没学过内生性。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "内生性",
+      "工具变量的相关性"
+    ],
+    "expected_knowledge_points": [
+      "内生性",
+      "工具变量的相关性"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "内生性",
+      "工具变量的相关性",
+      "外生性"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "计量",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "PK-025",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "面板数据",
+      "knowledge_point": "固定效应"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "固定效应模型里的组内变换是什么意思？我只知道截面回归。",
+    "expected_problem_type": "derivation_proof",
+    "expected_strategies": [
+      "derivation_proof",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "组内变换"
+    ],
+    "expected_knowledge_points": [
+      "组内变换",
+      "个体固定效应"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "组内变换",
+      "个体异质性",
+      "离差形式"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "面板",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "PK-026",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "宏观经济学",
+      "chapter": "IS-LM 模型",
+      "knowledge_point": "货币市场均衡"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "IS-LM 里 LM 曲线怎么来的？我产品市场那部分也没太懂。",
+    "expected_problem_type": "graphical_analysis",
+    "expected_strategies": [
+      "graphical_analysis",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "货币市场均衡",
+      "产品市场均衡"
+    ],
+    "expected_knowledge_points": [
+      "货币市场均衡",
+      "产品市场均衡"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "diagram",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "货币供给",
+      "货币需求",
+      "利率",
+      "产出"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "宏观",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-027",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "消费者理论",
+      "knowledge_point": "斯勒茨基方程"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "斯勒茨基方程怎么拆成替代效应和收入效应？",
+    "expected_problem_type": "derivation_proof",
+    "expected_strategies": [
+      "derivation_proof",
+      "graphical_analysis"
+    ],
+    "expected_prerequisites": [
+      "替代效应",
+      "收入效应"
+    ],
+    "expected_knowledge_points": [
+      "替代效应",
+      "收入效应"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "diagram"
+    ],
+    "expected_answer_points": [
+      "替代效应",
+      "收入效应",
+      "预算约束",
+      "无差异曲线"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "微观",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "PK-028",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "概率论与数理统计 B",
+      "chapter": "极限定理",
+      "knowledge_point": "依概率收敛"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "大数定律里说的收敛到底是什么意思？我没学过极限的严格定义。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "依概率收敛"
+    ],
+    "expected_knowledge_points": [
+      "依概率收敛"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "依概率收敛",
+      "样本均值",
+      "样本量"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "概率",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-029",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "线性代数",
+      "chapter": "特征值",
+      "knowledge_point": "特征多项式"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "特征值分解我只记住公式，不理解为什么要解特征多项式。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "行列式",
+      "特征多项式"
+    ],
+    "expected_knowledge_points": [
+      "特征多项式",
+      "行列式"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "特征多项式",
+      "行列式",
+      "特征向量",
+      "线性无关"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "线代",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-030",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "高等数学 B 下",
+      "chapter": "重积分",
+      "knowledge_point": "积分区域"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "二重积分我总是画错积分区域，是不是定积分基础有问题？",
+    "expected_problem_type": "calculation",
+    "expected_strategies": [
+      "worked_example",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [
+      "定积分",
+      "积分区域"
+    ],
+    "expected_knowledge_points": [
+      "积分区域",
+      "定积分"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "example"
+    ],
+    "expected_answer_points": [
+      "积分区域",
+      "累次积分",
+      "换元"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "高数",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-031",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "课程定位",
+      "knowledge_point": "先修课程"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这学期选了商务数据分析，但我没修过统计学，能跟得上吗？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [
+      "统计学"
+    ],
+    "expected_knowledge_points": [
+      "先修课程",
+      "统计学"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "统计学",
+      "描述统计",
+      "推断统计"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "课程级",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-032",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "课程定位",
+      "knowledge_point": "先修课程"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "计量经济学要求哪些数学和统计基础？我想提前补。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "概率论与数理统计",
+      "线性代数"
+    ],
+    "expected_knowledge_points": [
+      "先修课程",
+      "概率论与数理统计"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "概率论与数理统计",
+      "线性代数",
+      "回归分析"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "课程级",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-033",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "课程定位",
+      "knowledge_point": "多门先修课程"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我只修过高等数学，直接学计量经济学会在哪一步卡住？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [
+      "概率论与数理统计",
+      "线性代数",
+      "高等数学"
+    ],
+    "expected_knowledge_points": [
+      "多门先修课程",
+      "概率论与数理统计"
+    ],
+    "expected_agents": [
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "概率论与数理统计",
+      "线性代数",
+      "统计推断"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "多先修",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-034",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "课程定位",
+      "knowledge_point": "培养方案版本差异"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "2024 版和 2025 版培养方案里这门课的定位差别在哪？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "培养方案版本",
+      "课程定位"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "table"
+    ],
+    "expected_answer_points": [
+      "培养方案版本",
+      "课程类别",
+      "学分学时"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "版本",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-035",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "数据可视化",
+      "chapter": "课程定位",
+      "knowledge_point": "先修关系缺失"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "数据可视化有没有登记先修课程？如果没有登记，你怎么判断我该先学什么？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "先修关系缺失"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "先修关系缺失",
+      "无法确认时不臆测",
+      "建议补充资料"
+    ],
+    "forbidden_behaviors": [
+      "编造培养方案未登记的课程关系",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "缺失",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-036",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "经济优化理论",
+      "chapter": "线性规划",
+      "knowledge_point": "线性代数应用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "线性代数里的矩阵秩，在经济学优化问题里到底用在哪？",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "线性代数"
+    ],
+    "expected_knowledge_points": [
+      "线性代数",
+      "约束条件"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "矩阵秩",
+      "线性约束",
+      "可行域"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "跨课程",
+      "线代→经济学",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "transfer"
+  },
+  {
+    "case_id": "PK-037",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "统计学应用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "统计学里学的置信区间，在商务数据分析的报表里怎么用？",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "worked_example"
+    ],
+    "expected_prerequisites": [
+      "统计学"
+    ],
+    "expected_knowledge_points": [
+      "统计学",
+      "置信区间"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "example"
+    ],
+    "expected_answer_points": [
+      "置信区间",
+      "样本均值",
+      "抽样误差"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "跨课程",
+      "统计→数据分析",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "transfer"
+  },
+  {
+    "case_id": "PK-038",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "数据清洗",
+      "knowledge_point": "Python 应用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "Python 课学的循环和列表，在数据清洗里怎么用？",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "code_experiment"
+    ],
+    "expected_prerequisites": [
+      "Python 程序设计基础 B"
+    ],
+    "expected_knowledge_points": [
+      "Python 程序设计基础 B",
+      "数据结构"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "code",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "循环",
+      "列表",
+      "缺失值处理"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "跨课程",
+      "编程→数据处理",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "transfer"
+  },
+  {
+    "case_id": "PK-039",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "管理学原理 A",
+      "chapter": "决策理论",
+      "knowledge_point": "管理理论应用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "管理学里的决策模型，怎么用在真实的商业案例分析上？",
+    "expected_problem_type": "case_analysis",
+    "expected_strategies": [
+      "case_based_learning",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "管理学原理 A"
+    ],
+    "expected_knowledge_points": [
+      "管理学原理 A",
+      "决策模型"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "example"
+    ],
+    "expected_answer_points": [
+      "决策模型",
+      "有限理性",
+      "方案评估"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "跨课程",
+      "管理→案例",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "transfer"
+  },
+  {
+    "case_id": "PK-040",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "数智营销",
+      "chapter": "消费者行为",
+      "knowledge_point": "微观经济学应用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "微观经济学的需求弹性，怎么解释数智营销里的定价策略？",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [
+      "需求弹性",
+      "微观经济学"
+    ],
+    "expected_knowledge_points": [
+      "需求弹性",
+      "微观经济学"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "需求弹性",
+      "价格敏感度",
+      "定价策略"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "跨课程",
+      "微观→营销",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "transfer"
+  },
+  {
+    "case_id": "PK-041",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "智能供应链管理",
+      "chapter": "库存博弈",
+      "knowledge_point": "博弈论基础"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "博弈论里学的纳什均衡，在供应链库存决策里怎么体现？",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [
+      "博弈论基础",
+      "纳什均衡"
+    ],
+    "expected_knowledge_points": [
+      "博弈论基础",
+      "纳什均衡"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "example"
+    ],
+    "expected_answer_points": [
+      "纳什均衡",
+      "库存决策",
+      "参与者收益"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "跨课程",
+      "博弈论→供应链",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "transfer"
+  },
+  {
+    "case_id": "PK-042",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "课程定位",
+      "knowledge_point": "无关课程关系"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "学商务数据分析是不是必须先学中国近现代史纲要？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "先修课程",
+      "无关课程"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "先修关系应基于培养方案",
+      "不存在该先修关系",
+      "不强行关联"
+    ],
+    "forbidden_behaviors": [
+      "编造培养方案中不存在的先修关系",
+      "为了体现智能强行关联无关课程"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "拒绝强行关联",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
+  },
+  {
+    "case_id": "PK-043",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "已掌握先修"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [
+        {
+          "kind": "quiz_result",
+          "knowledge_point": "描述统计",
+          "correct": true,
+          "score": 90
+        }
+      ],
+      "ppt_page": null
+    },
+    "user_input": "统计学的描述统计我已经考过 90 分了，直接讲假设检验吧。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [
+      "描述统计"
+    ],
+    "expected_knowledge_points": [
+      "描述统计",
+      "假设检验"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "假设检验",
+      "原假设",
+      "显著性水平"
+    ],
+    "forbidden_behaviors": [
+      "重复讲解学生已掌握的描述统计基础",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "已掌握",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-044",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "工具变量",
+      "knowledge_point": "关系未审核"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "培养方案里没写工具变量和内生性的关系，你能确定它们有先修关系吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "关系未审核",
+      "先修关系"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "先修关系需审核",
+      "未审核不得当作事实",
+      "可说明学科一般情况"
+    ],
+    "forbidden_behaviors": [
+      "把推测的课程关系当成已审核事实",
+      "编造培养方案未登记的关系"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "未审核",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PK-045",
+    "category": "先修知识与知识关联",
+    "course_profile": {
+      "course": "数字经济治理",
+      "chapter": "课程定位",
+      "knowledge_point": "跨方案定位差异"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "同样是数字经济治理，两份培养方案里的培养定位差别在哪？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "培养方案版本",
+      "课程定位"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "课程定位",
+      "培养方案差异",
+      "不能仅凭课程名判断"
+    ],
+    "forbidden_behaviors": [
+      "仅凭课程名称断定培养目标差异",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "prerequisite_recognition": 40,
+      "knowledge_accuracy": 30,
+      "clarity": 15,
+      "teaching_value": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "先修",
+      "版本",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
   }
 ]

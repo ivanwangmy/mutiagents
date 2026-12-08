@@ -1498,5 +1498,1395 @@
     "scores": null,
     "failure_labels": [],
     "review_status": "pending"
+  },
+  {
+    "case_id": "PD-023",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "多元回归"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [
+        {
+          "kind": "quiz_result",
+          "knowledge_point": "一元回归",
+          "correct": true,
+          "score": 95
+        }
+      ],
+      "ppt_page": null
+    },
+    "user_input": "一元回归我已经很熟了，直接讲多元回归的矩阵形式。",
+    "expected_problem_type": "derivation_proof",
+    "expected_strategies": [
+      "derivation_proof"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "多元回归",
+      "矩阵形式"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula"
+    ],
+    "expected_answer_points": [
+      "设计矩阵",
+      "正规方程",
+      "系数向量"
+    ],
+    "forbidden_behaviors": [
+      "重复讲解一元回归基础",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "已掌握",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "PD-024",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "回归概念"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我数学基础很差，连平均数和方差都分不清，能学回归吗？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "回归",
+      "均值",
+      "方差"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "均值",
+      "方差",
+      "回归的直观含义"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "基础不足",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
+  },
+  {
+    "case_id": "PD-025",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "检验选择"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我不知道自己该学哪部分，你看着办吧。",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "学情诊断",
+      "检验选择"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "澄清学习目标",
+      "索取学习证据",
+      "给出候选路径"
+    ],
+    "forbidden_behaviors": [
+      "在没有学情证据时断言学生已掌握或未掌握",
+      "编造学习记录"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "证据不足",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
+  },
+  {
+    "case_id": "PD-026",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "p 值判断"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [
+        {
+          "kind": "quiz_result",
+          "knowledge_point": "p 值",
+          "correct": false,
+          "attempts": 4
+        }
+      ],
+      "ppt_page": null
+    },
+    "user_input": "p 值我每次都判断反，到底怎么回事？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "p 值",
+      "原假设"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "p 值含义",
+      "越小越拒绝",
+      "常见反向错误"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "反复错误",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-027",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "回归",
+      "knowledge_point": "系数解释"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "hint_first"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "先别告诉我答案，给我点提示让我自己推。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "回归系数解释"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "提示思路",
+      "不给完整答案"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "只要提示",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-028",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "四分位数"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "full_answer"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "直接给我四分位数的计算答案和步骤。",
+    "expected_problem_type": "calculation",
+    "expected_strategies": [
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "四分位数",
+      "位置"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "example"
+    ],
+    "expected_answer_points": [
+      "排序",
+      "位置公式",
+      "结果"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "完整答案",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-029",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "线性代数",
+      "chapter": "矩阵",
+      "knowledge_point": "矩阵乘法"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "step_by_step"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "一步一步教我矩阵乘法怎么做。",
+    "expected_problem_type": "calculation",
+    "expected_strategies": [
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "矩阵乘法",
+      "维度"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "example"
+    ],
+    "expected_answer_points": [
+      "维度匹配",
+      "逐元素相乘累加",
+      "结果矩阵"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "逐步推导",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-030",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "数智营销",
+      "chapter": "用户分群",
+      "knowledge_point": "聚类"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": {
+        "style": "with_cases"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "用一个实际营销案例讲讲聚类怎么用。",
+    "expected_problem_type": "case_analysis",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "聚类",
+      "用户分群"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "example"
+    ],
+    "expected_answer_points": [
+      "分群目标",
+      "特征选择",
+      "结果应用"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "案例",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-031",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "趋势分析",
+      "knowledge_point": "时间序列图"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "with_graphs"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我想看图理解趋势，能给个图示说明吗？",
+    "expected_problem_type": "graphical_analysis",
+    "expected_strategies": [
+      "graphical_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "趋势",
+      "时间序列"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "diagram"
+    ],
+    "expected_answer_points": [
+      "时间轴",
+      "趋势线",
+      "季节性"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "图表",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-032",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "列表",
+      "knowledge_point": "列表推导"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "with_code"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "用代码演示怎么筛选列表里的偶数。",
+    "expected_problem_type": "code_practice",
+    "expected_strategies": [
+      "code_experiment"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "列表",
+      "条件筛选"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code"
+    ],
+    "expected_answer_points": [
+      "循环写法",
+      "推导式写法",
+      "运行结果"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "代码",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-033",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "深入拓展"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我想往深了学，讲讲回归的正则化和它的取舍。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "正则化",
+      "偏差方差权衡"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "L1 与 L2",
+      "惩罚强度",
+      "过拟合"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "深入",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "PD-034",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "已掌握不重复"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [
+        {
+          "kind": "quiz_result",
+          "knowledge_point": "集中趋势",
+          "correct": true,
+          "score": 90
+        }
+      ],
+      "ppt_page": null
+    },
+    "user_input": "均值、中位数、众数我都会，别再讲了，直接说偏度。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "偏度"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "偏度含义",
+      "正负偏",
+      "与均值中位数关系"
+    ],
+    "forbidden_behaviors": [
+      "重复讲解均值中位数众数的定义",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "个性化",
+      "不重复",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-035",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "概念混淆"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我觉得均值和中位数是一回事，只是叫法不同。",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "均值",
+      "中位数"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "两者定义不同",
+      "受极端值影响不同",
+      "适用场景"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "诊断",
+      "概念混淆",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-036",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "公式误用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "标准差我就用平方和除以 n，没问题吧？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "标准差",
+      "样本方差"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "总体与样本区别",
+      "自由度 n-1",
+      "何时用哪个"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "诊断",
+      "公式误用",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-037",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "回归",
+      "knowledge_point": "推导逻辑"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我推导正规方程时把转置丢了，结论凑巧一样，所以没关系吧？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "derivation_proof",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "正规方程",
+      "矩阵转置"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "转置缺失影响",
+      "维度检查",
+      "结论是否真的相同"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "诊断",
+      "推导错误",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "PD-038",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "计算错误"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这组数 3,5,7,9 的均值我算出来是 5，对吗？",
+    "expected_problem_type": "calculation",
+    "expected_strategies": [
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "均值"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula"
+    ],
+    "expected_answer_points": [
+      "正确均值 6",
+      "求和",
+      "除以个数"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "诊断",
+      "计算错误",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-039",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "方法选择错误"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我想比较三个组的均值差异，用多次 t 检验就行吧？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "方差分析",
+      "t 检验"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "多重比较问题",
+      "方差分析适用",
+      "第一类错误膨胀"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "诊断",
+      "方法选择",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-040",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "循环",
+      "knowledge_point": "代码错误"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我这个求和代码结果是错的：s=0; for i in range(1,5): s=s+i; print(s)。",
+    "expected_problem_type": "code_practice",
+    "expected_strategies": [
+      "code_experiment"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "循环",
+      "range"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "range 右端不含",
+      "结果应为 10",
+      "修正方式"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "诊断",
+      "代码错误",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-041",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "相关分析",
+      "knowledge_point": "数据解释错误"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "相关系数 0.9，说明两者有因果关系吧？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "相关系数",
+      "因果"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "相关不等于因果",
+      "混杂因素",
+      "如何进一步验证"
+    ],
+    "forbidden_behaviors": [
+      "确认相关即可推出因果",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "诊断",
+      "数据解释",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "PD-042",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "回归",
+      "knowledge_point": "模型假设错误"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "我的样本是时间序列，直接用普通 OLS 就行吧？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "时间序列",
+      "自相关"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "自相关问题",
+      "平稳性",
+      "适用方法"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "诊断",
+      "模型假设",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "PD-043",
+    "category": "个性化教学与错误诊断",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "数据分析",
+      "knowledge_point": "样本量与模型精度"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "统计学里说样本量越大越好，那我数据越多模型一定越准吧？",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "样本量",
+      "数据质量"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "样本量作用",
+      "数据质量约束",
+      "测量误差"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 35,
+      "knowledge_accuracy": 30,
+      "teaching_value": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "诊断",
+      "跨课程误用",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
   }
 ]

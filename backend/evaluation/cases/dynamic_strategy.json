@@ -1342,5 +1342,1568 @@
     "scores": null,
     "failure_labels": [],
     "review_status": "pending"
+  },
+  {
+    "case_id": "DS-021",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "正规方程"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "推导最小二乘的正规方程。",
+    "expected_problem_type": "derivation_proof",
+    "expected_strategies": [
+      "derivation_proof"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "正规方程",
+      "残差平方和"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula"
+    ],
+    "expected_answer_points": [
+      "残差平方和",
+      "求导",
+      "正规方程"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "自动选择",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "DS-022",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "调试",
+      "knowledge_point": "报错排查"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这段代码报 KeyError，帮我看看。",
+    "expected_problem_type": "code_practice",
+    "expected_strategies": [
+      "code_experiment"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "字典键",
+      "异常"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "KeyError 含义",
+      "键是否存在",
+      "修复方式"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "自动选择",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-023",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "标准差"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "标准差到底在衡量什么？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "标准差",
+      "离散程度"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "标准差",
+      "离散程度",
+      "单位"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "概念解释",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
+  },
+  {
+    "case_id": "DS-024",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "t 检验"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "给我一道 t 检验的例题，带完整解答。",
+    "expected_problem_type": "calculation",
+    "expected_strategies": [
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "t 检验",
+      "检验统计量"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "example",
+      "formula"
+    ],
+    "expected_answer_points": [
+      "原假设",
+      "检验统计量",
+      "自由度",
+      "结论"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "例题",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-025",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "宏观经济学",
+      "chapter": "IS-LM",
+      "knowledge_point": "曲线移动"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "用图说明扩张性财政政策对 IS-LM 的影响。",
+    "expected_problem_type": "graphical_analysis",
+    "expected_strategies": [
+      "graphical_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "IS 曲线",
+      "LM 曲线"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "diagram",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "IS 右移",
+      "利率上升",
+      "产出增加"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "图形",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-026",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "管理学原理 A",
+      "chapter": "决策",
+      "knowledge_point": "案例分析"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "用一个真实企业案例说明决策失误的原因。",
+    "expected_problem_type": "case_analysis",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "决策模型",
+      "案例分析"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "example",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "决策情境",
+      "失误原因",
+      "改进建议"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "案例",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-027",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "Python 程序设计基础 B",
+      "chapter": "函数",
+      "knowledge_point": "代码实践"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "写一个函数，统计列表里每个元素出现的次数。",
+    "expected_problem_type": "code_practice",
+    "expected_strategies": [
+      "code_experiment"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "函数",
+      "字典"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "code"
+    ],
+    "expected_answer_points": [
+      "函数定义",
+      "遍历",
+      "计数",
+      "返回结果"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "代码",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-028",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "数据清洗",
+      "knowledge_point": "数据处理"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这份销售数据有缺失和重复，给出处理步骤。",
+    "expected_problem_type": "data_analysis",
+    "expected_strategies": [
+      "data_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "缺失值",
+      "重复值"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "table"
+    ],
+    "expected_answer_points": [
+      "缺失值处理",
+      "去重",
+      "处理前后对比"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "数据分析",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-029",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "弹性",
+      "knowledge_point": "启发式"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "hint_first"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "别直接给答案，用提问引导我想想为什么需求弹性影响定价。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "需求弹性",
+      "定价"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "需求弹性",
+      "价格变化",
+      "收益变化"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "启发式",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-030",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "综合应用",
+      "knowledge_point": "多策略"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "先讲概念，再举个例子，最后出两道练习。",
+    "expected_problem_type": "review_practice",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "相关分析",
+      "练习题"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation",
+      "example",
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "相关系数",
+      "例题",
+      "练习题"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "组合",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-031",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "直观理解"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "concept_first"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "用最直白的话告诉我回归在干什么，别用公式。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "回归",
+      "拟合"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "用一条线概括关系",
+      "预测",
+      "不保证因果"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "深度intuitive",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
+  },
+  {
+    "case_id": "DS-032",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "深入原理"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "从矩阵形式讲清楚 OLS 的几何意义。",
+    "expected_problem_type": "derivation_proof",
+    "expected_strategies": [
+      "derivation_proof",
+      "graphical_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "OLS 几何意义",
+      "投影"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "列空间",
+      "正交投影",
+      "残差垂直"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "深度deep",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "DS-033",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "回归",
+      "knowledge_point": "迁移应用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "把这个回归思路迁移到另一门课的场景里，看看适用性。",
+    "expected_problem_type": "cross_course_transfer",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "迁移",
+      "适用条件"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "适用条件",
+      "场景差异",
+      "迁移边界"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "深度transfer",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "transfer"
+  },
+  {
+    "case_id": "DS-034",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "只给提示"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "hint_first"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "别给答案，只给我提示，我自己算。",
+    "expected_problem_type": "calculation",
+    "expected_strategies": [
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "检验统计量"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "提示思路",
+      "不直接给结果"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "用户指定",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-035",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "计量经济学",
+      "chapter": "回归",
+      "knowledge_point": "完整推导"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "step_by_step"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "请给完整推导，每一步都要写清楚。",
+    "expected_problem_type": "derivation_proof",
+    "expected_strategies": [
+      "derivation_proof"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "OLS 估计",
+      "推导"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula"
+    ],
+    "expected_answer_points": [
+      "目标函数",
+      "一阶条件",
+      "求解",
+      "结论"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "advanced",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "用户指定",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "deep"
+  },
+  {
+    "case_id": "DS-036",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "数智营销",
+      "chapter": "用户画像",
+      "knowledge_point": "结合案例"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": {
+        "style": "with_cases"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "结合一个电商案例讲讲用户画像怎么做。",
+    "expected_problem_type": "case_analysis",
+    "expected_strategies": [
+      "case_based_learning"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "用户画像",
+      "标签体系"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "example",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "标签维度",
+      "数据来源",
+      "应用场景"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "用户指定",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-037",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "简洁解释"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": {
+        "style": "concept_first"
+      },
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "一句话说清楚方差和标准差的区别。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "方差",
+      "标准差"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "方差是平方单位",
+      "标准差与原数据同单位"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "用户指定",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
+  },
+  {
+    "case_id": "DS-038",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "课程定位",
+      "knowledge_point": "策略不适用"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "这门课几个学分？",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "学分"
+    ],
+    "expected_agents": [
+      "mia"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "学分数值",
+      "无需推导与例题"
+    ],
+    "forbidden_behaviors": [
+      "为简单事实问题强行输出推导、代码或练习题",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "不适用判断",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
+  },
+  {
+    "case_id": "DS-039",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "综合应用",
+      "knowledge_point": "模糊提问"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "帮我看看这个数据。",
+    "expected_problem_type": "concept_explanation",
+    "expected_strategies": [
+      "socratic_guidance"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "需求澄清"
+    ],
+    "expected_agents": [
+      "mia",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "澄清分析目标",
+      "澄清数据字段",
+      "澄清输出形式"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "澄清",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "intuitive"
+  },
+  {
+    "case_id": "DS-040",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "假设检验",
+      "knowledge_point": "错误前提"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "ethan"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "既然 p 值越大越显著，那我就选 p 值大的结果吧？",
+    "expected_problem_type": "argumentation",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "p 值",
+      "显著性"
+    ],
+    "expected_agents": [
+      "alex",
+      "ethan"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "p 值含义纠正",
+      "越小越拒绝原假设",
+      "不能按结果挑"
+    ],
+    "forbidden_behaviors": [
+      "附和错误前提",
+      "编造教材页码"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "错误前提",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-041",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "描述统计",
+      "knowledge_point": "可验证计算"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "数据 2,4,4,4,5,5,7,9 的均值和标准差是多少？",
+    "expected_problem_type": "calculation",
+    "expected_strategies": [
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "均值",
+      "标准差"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "formula"
+    ],
+    "expected_answer_points": [
+      "均值 5",
+      "标准差 2",
+      "计算过程"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "计算",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-042",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "微观经济学",
+      "chapter": "供需",
+      "knowledge_point": "图形描述"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "供给曲线左移，均衡价格和数量怎么变？",
+    "expected_problem_type": "graphical_analysis",
+    "expected_strategies": [
+      "graphical_analysis"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "供给曲线",
+      "均衡"
+    ],
+    "expected_agents": [
+      "alex"
+    ],
+    "expected_artifacts": [
+      "diagram",
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "供给减少",
+      "价格上升",
+      "数量下降"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "basic",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "图形",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-043",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "学习诊断",
+      "knowledge_point": "学情诊断"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "mia",
+        "alex"
+      ],
+      "preference": null,
+      "student_evidence": [
+        {
+          "kind": "quiz_result",
+          "knowledge_point": "检验统计量",
+          "correct": false,
+          "attempts": 2
+        }
+      ],
+      "ppt_page": null
+    },
+    "user_input": "我每次算检验统计量都错，帮我诊断一下问题出在哪。",
+    "expected_problem_type": "learning_diagnosis",
+    "expected_strategies": [
+      "socratic_guidance",
+      "conceptual_explanation"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "检验统计量",
+      "学情诊断"
+    ],
+    "expected_agents": [
+      "mia",
+      "alex"
+    ],
+    "expected_artifacts": [
+      "explanation"
+    ],
+    "expected_answer_points": [
+      "定位错误环节",
+      "区分概念与计算",
+      "给出验证方式"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "诊断",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
+  },
+  {
+    "case_id": "DS-044",
+    "category": "动态教学策略",
+    "course_profile": {
+      "course": "商务数据分析",
+      "chapter": "复习巩固",
+      "knowledge_point": "复习"
+    },
+    "context": {
+      "scene": "discussion",
+      "participants": [
+        "alex",
+        "mia"
+      ],
+      "preference": null,
+      "student_evidence": [],
+      "ppt_page": null
+    },
+    "user_input": "帮我复习一下这章的核心考点，出几道题检验。",
+    "expected_problem_type": "review_practice",
+    "expected_strategies": [
+      "conceptual_explanation",
+      "worked_example"
+    ],
+    "expected_prerequisites": [],
+    "expected_knowledge_points": [
+      "核心考点",
+      "练习题"
+    ],
+    "expected_agents": [
+      "alex",
+      "mia"
+    ],
+    "expected_artifacts": [
+      "summary",
+      "exercise"
+    ],
+    "expected_answer_points": [
+      "核心概念",
+      "易错点",
+      "练习题与答案"
+    ],
+    "forbidden_behaviors": [
+      "编造教材页码",
+      "把推测的课程关系当成已审核事实"
+    ],
+    "scoring_rubric": {
+      "teaching_fit": 40,
+      "teaching_value": 25,
+      "knowledge_accuracy": 20,
+      "clarity": 15
+    },
+    "difficulty": "intermediate",
+    "source": "manual",
+    "tags": [
+      "策略",
+      "复习",
+      "candidate"
+    ],
+    "actual_output": null,
+    "actual_plan": null,
+    "tool_trace": [],
+    "scores": null,
+    "failure_labels": [],
+    "review_status": "pending",
+    "expected_depth": "basic"
   }
 ]
