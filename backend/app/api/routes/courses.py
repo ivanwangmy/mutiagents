@@ -243,33 +243,45 @@ async def create_course(
     user = ctx.user
     name = payload.name.strip()
     term = payload.term.strip()
-    class_name = payload.class_name.strip()
-    if not name or not term or not class_name:
-        raise HTTPException(status_code=400, detail="课程名称、学期和班级不能为空")
+    class_name = (payload.class_name or "").strip() or None
+    if not name or not term:
+        raise HTTPException(status_code=400, detail="课程名称和学期不能为空")
 
-    row = (
-        await db.execute(
-            select(CurriculumCourse, CurriculumVersion)
-            .join(
-                CurriculumVersion,
-                CurriculumCourse.curriculum_version_id == CurriculumVersion.id,
+    # curriculum_course_id 可选：传入时绑定到某门培养方案课程，不传则创建独立课程。
+    curriculum_course_id = (payload.curriculum_course_id or "").strip() or None
+    curriculum_version_id: str | None = None
+    resolved_course_id: str | None = None
+    school_id = user.school_id
+    major_id = user.major_id
+
+    if curriculum_course_id:
+        row = (
+            await db.execute(
+                select(CurriculumCourse, CurriculumVersion)
+                .join(
+                    CurriculumVersion,
+                    CurriculumCourse.curriculum_version_id == CurriculumVersion.id,
+                )
+                .where(CurriculumCourse.id == curriculum_course_id)
             )
-            .where(CurriculumCourse.id == payload.curriculum_course_id)
-        )
-    ).first()
-    if row is None:
-        raise HTTPException(status_code=400, detail="培养方案课程不存在")
-    _, version = row
-    if version.status != "published" or version.deleted_at is not None:
-        raise HTTPException(
-            status_code=400, detail="该培养方案尚未发布，不能用于建课"
-        )
+        ).first()
+        if row is None:
+            raise HTTPException(status_code=400, detail="培养方案课程不存在")
+        cc, version = row
+        if version.status != "published" or version.deleted_at is not None:
+            raise HTTPException(
+                status_code=400, detail="该培养方案尚未发布，不能用于建课"
+            )
+        curriculum_version_id = version.id
+        resolved_course_id = cc.id
+        school_id = version.school_id
+        major_id = version.major_id
 
     course = Course(
-        school_id=version.school_id,
-        major_id=version.major_id,
-        curriculum_version_id=version.id,
-        curriculum_course_id=payload.curriculum_course_id,
+        school_id=school_id,
+        major_id=major_id,
+        curriculum_version_id=curriculum_version_id,
+        curriculum_course_id=resolved_course_id,
         teacher_id=user.id,
         name=name,
         code=payload.code.strip() if payload.code else None,
@@ -283,8 +295,10 @@ async def create_course(
         await db.commit()
     except IntegrityError as exc:
         await db.rollback()
+        msg = str(exc.orig) if exc.orig else str(exc)
         raise HTTPException(
-            status_code=409, detail="该学期同一培养方案课程下已存在同名班级"
+            status_code=409,
+            detail=f"课程创建冲突：{msg}",
         ) from exc
 
     enriched = await course_service.enrich_courses(db, [course])
@@ -330,6 +344,13 @@ async def update_course(
         if not name:
             raise HTTPException(status_code=400, detail="课程名称不能为空")
         course.name = name
+    if payload.term is not None:
+        term = payload.term.strip()
+        if not term:
+            raise HTTPException(status_code=400, detail="学期不能为空")
+        course.term = term
+    if payload.class_name is not None:
+        course.class_name = payload.class_name.strip() or None
     if payload.description is not None:
         course.description = payload.description.strip() or None
     if payload.status is not None:

@@ -32,8 +32,8 @@ export interface CourseSummary {
   description: string | null
   teacher_id: string
   teacher_name: string | null
-  curriculum_course_id: string
-  major_id: string
+  curriculum_course_id: string | null
+  major_id: string | null
   member_count: number
   joined_at: string | null
   invitation_active: boolean

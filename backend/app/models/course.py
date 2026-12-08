@@ -28,6 +28,7 @@ class Course(Base, TimestampMixin):
     __table_args__ = (
         UniqueConstraint(
             "school_id",
+            "teacher_id",
             "curriculum_course_id",
             "term",
             "class_name",
@@ -38,17 +39,17 @@ class Course(Base, TimestampMixin):
     )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
-    school_id: Mapped[str] = mapped_column(
-        ForeignKey("schools.id", ondelete="RESTRICT"), nullable=False
+    school_id: Mapped[str | None] = mapped_column(
+        ForeignKey("schools.id", ondelete="RESTRICT"), nullable=True
     )
-    major_id: Mapped[str] = mapped_column(
-        ForeignKey("majors.id", ondelete="RESTRICT"), nullable=False
+    major_id: Mapped[str | None] = mapped_column(
+        ForeignKey("majors.id", ondelete="RESTRICT"), nullable=True
     )
-    curriculum_version_id: Mapped[str] = mapped_column(
-        ForeignKey("curriculum_versions.id", ondelete="RESTRICT"), nullable=False
+    curriculum_version_id: Mapped[str | None] = mapped_column(
+        ForeignKey("curriculum_versions.id", ondelete="RESTRICT"), nullable=True
     )
-    curriculum_course_id: Mapped[str] = mapped_column(
-        ForeignKey("curriculum_courses.id", ondelete="RESTRICT"), nullable=False
+    curriculum_course_id: Mapped[str | None] = mapped_column(
+        ForeignKey("curriculum_courses.id", ondelete="RESTRICT"), nullable=True
     )
     teacher_id: Mapped[str] = mapped_column(
         ForeignKey("users.id", ondelete="RESTRICT"), nullable=False

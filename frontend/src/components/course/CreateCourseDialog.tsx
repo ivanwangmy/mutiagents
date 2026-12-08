@@ -2,21 +2,17 @@ import { useState, type FormEvent } from 'react'
 import { CircleAlert } from 'lucide-react'
 import { Button } from '../ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog'
-import { Field, Input, Select, Textarea } from '../ui/input'
+import { Field, Input, Textarea } from '../ui/input'
 import { api } from '../../services/api'
-import type { CurriculumOption } from '../../types/user'
 
 const EMPTY_FORM = {
-  curriculumCourseId: '',
   name: '',
-  term: '2024-2025-1',
-  className: '',
+  term: '2026-2027-1',
   description: '',
 }
 
 /**
- * 从已发布的培养方案创建教学班。
- * 首页与课程空间共用同一入口，避免两处各写一套表单。
+ * 新建课程弹窗。教师独立输入课程名称，不再强制选班级或培养方案。
  */
 export function CreateCourseDialog({
   open,
@@ -27,45 +23,26 @@ export function CreateCourseDialog({
   onOpenChange: (open: boolean) => void
   onCreated?: () => void | Promise<void>
 }) {
-  const [options, setOptions] = useState<CurriculumOption[]>([])
   const [form, setForm] = useState(EMPTY_FORM)
   const [submitting, setSubmitting] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
 
-  const handleOpenChange = async (next: boolean) => {
+  const handleOpenChange = (next: boolean) => {
     onOpenChange(next)
-    if (!next || options.length > 0) return
-    try {
-      const list = await api.curriculumOptions()
-      setOptions(list)
-      if (list.length > 0) {
-        const first = list[0]
-        setForm((prev) => ({
-          ...prev,
-          curriculumCourseId: first.id,
-          name: first.name,
-          term: first.suggested_term ? `2024-2025-${first.suggested_term}` : prev.term,
-        }))
-      }
-    } catch (err) {
-      setFormError(err instanceof Error ? err.message : '培养方案课程加载失败')
+    if (next) {
+      setForm(EMPTY_FORM)
+      setFormError(null)
     }
   }
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     setFormError(null)
-    if (!form.curriculumCourseId) {
-      setFormError('请选择培养方案课程')
-      return
-    }
     setSubmitting(true)
     try {
       await api.createCourse({
         name: form.name.trim(),
         term: form.term.trim(),
-        class_name: form.className.trim(),
-        curriculum_course_id: form.curriculumCourseId,
         description: form.description.trim() || undefined,
       })
       setForm(EMPTY_FORM)
@@ -79,59 +56,29 @@ export function CreateCourseDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => void handleOpenChange(next)}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="left-1/2 top-1/2 w-[440px] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 rounded-xl p-6">
         <DialogTitle>新建课程</DialogTitle>
         <DialogDescription className="mt-1">
-          从已发布的培养方案中选择课程，创建本学期教学班。
+          创建课程，开启多智能体教学与讨论。
         </DialogDescription>
         <form className="mt-5 space-y-4" onSubmit={submit}>
-          <Field label="培养方案课程">
-            <Select
-              value={form.curriculumCourseId}
-              onChange={(event) => {
-                const selected = options.find((item) => item.id === event.target.value)
-                setForm((prev) => ({
-                  ...prev,
-                  curriculumCourseId: event.target.value,
-                  name: selected ? selected.name : prev.name,
-                }))
-              }}
-              required
-            >
-              <option value="">请选择</option>
-              {options.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.name}（{option.version_code}，{option.credits ?? '—'} 学分）
-                </option>
-              ))}
-            </Select>
-          </Field>
           <Field label="课程名称">
             <Input
               value={form.name}
               onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
+              placeholder="例如：数据挖掘与商业分析"
               required
             />
           </Field>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="学期">
-              <Input
-                value={form.term}
-                onChange={(event) => setForm((prev) => ({ ...prev, term: event.target.value }))}
-                placeholder="2024-2025-1"
-                required
-              />
-            </Field>
-            <Field label="班级">
-              <Input
-                value={form.className}
-                onChange={(event) => setForm((prev) => ({ ...prev, className: event.target.value }))}
-                placeholder="智能商务 1 班"
-                required
-              />
-            </Field>
-          </div>
+          <Field label="学期">
+            <Input
+              value={form.term}
+              onChange={(event) => setForm((prev) => ({ ...prev, term: event.target.value }))}
+              placeholder="2026-2027-1"
+              required
+            />
+          </Field>
           <Field label="课程简介（可选）">
             <Textarea
               value={form.description}

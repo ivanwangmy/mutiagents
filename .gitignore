@@ -30,6 +30,7 @@ npm-debug.log*
 # IDE / OS
 .vscode/
 .idea/
+.trae/
 .DS_Store
 Thumbs.db
 

@@ -19,7 +19,6 @@ import { CourseDesignPage } from './pages/CourseDesignPage'
 import { CourseDetailPage } from './pages/CourseDetailPage'
 import { CourseInsightsPage } from './pages/CourseInsightsPage'
 import { CoursesPage } from './pages/CoursesPage'
-import { KnowledgeCenterPage } from './pages/KnowledgeCenterPage'
 import { LoginPage } from './pages/LoginPage'
 import { PasswordGatePage } from './pages/PasswordGatePage'
 import { PresentationReaderPage } from './pages/PresentationReaderPage'
@@ -93,7 +92,6 @@ export default function App() {
   if (pathname === '/discussions') return <DiscussionsPage />
   if (pathname === '/classroom') return <ClassroomHubPage />
   if (pathname === '/agents') return <AgentsPage />
-  if (pathname === '/knowledge') return <KnowledgeCenterPage />
   if (pathname === '/profile') return <ProfilePage />
 
   if (user.role === 'platform_admin') {

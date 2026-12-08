@@ -174,10 +174,18 @@ async def get_point_relations(
 async def get_course_prerequisites(
     db: AsyncSession,
     *,
-    curriculum_course_id: str,
+    curriculum_course_id: str | None,
     approved_only: bool = True,
 ) -> dict[str, Any]:
     from app.models import CurriculumPrerequisite
+
+    if curriculum_course_id is None:
+        return {
+            "course": None,
+            "prerequisites": [],
+            "follow_ups": [],
+            "warnings": ["当前课程未关联培养方案，无法查询先修/后续关系。"],
+        }
 
     course = await db.get(CurriculumCourse, curriculum_course_id)
     if course is None:

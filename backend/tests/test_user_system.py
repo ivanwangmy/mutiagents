@@ -530,18 +530,17 @@ def test_join_requires_student_role(env) -> None:
 
 
 def test_course_requires_class_name(env) -> None:
+    """取消班级绑定后，不传 class_name 也能建课（独立课程）。"""
     client: TestClient = env["client"]
     assert _login(client, "teacher@test.edu").status_code == 200
     response = client.post(
         "/api/courses",
         json={
-            "name": "微观经济学",
-            "term": "2024-2025-1",
-            "class_name": "   ",
-            "curriculum_course_id": env["curriculum_course_id"],
+            "name": "测试独立课程",
+            "term": "2099-2100-9",
         },
     )
-    assert response.status_code == 400
+    assert response.status_code == 201, f"expected 201, got {response.status_code}: {response.text}"
 
 
 def _bootstrap_env(tmp_path: Path, monkeypatch, *, email: str, password: str):

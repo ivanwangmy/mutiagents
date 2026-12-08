@@ -433,6 +433,7 @@ async def import_curriculum(
             select(Course.curriculum_course_id, Course.id)
             .where(
                 Course.curriculum_version_id == version.id,
+                Course.curriculum_course_id.is_not(None),
                 Course.deleted_at.is_(None),
             )
             .order_by(Course.created_at.asc())

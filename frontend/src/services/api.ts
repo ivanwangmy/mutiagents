@@ -220,8 +220,6 @@ export const api = {
   createCourse: (payload: {
     name: string
     term: string
-    class_name: string
-    curriculum_course_id: string
     description?: string
   }) =>
     request<CourseSummary>('/api/courses', {
@@ -230,11 +228,15 @@ export const api = {
     }),
   updateCourse: (
     courseId: string,
-    payload: { name?: string; description?: string; status?: string },
+    payload: { name?: string; term?: string; description?: string; status?: string },
   ) =>
     request<CourseSummary>(`/api/courses/${courseId}`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
+    }),
+  deleteCourse: (courseId: string) =>
+    request<{ id: string; status: string }>(`/api/courses/${courseId}`, {
+      method: 'DELETE',
     }),
   curriculumOptions: () => request<CurriculumOption[]>('/api/curriculum/options'),
   curriculumCatalog: () => request<CurriculumCatalog>('/api/curriculum/catalog'),

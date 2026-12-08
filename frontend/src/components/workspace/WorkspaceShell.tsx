@@ -5,7 +5,6 @@ import {
   ChevronDown,
   ChevronRight,
   LayoutDashboard,
-  Library,
   LogOut,
   Menu,
   MessagesSquare,
@@ -45,7 +44,6 @@ function navItems(role: UserRole): NavItem[] {
     { label: '自由讨论', path: '/discussions', icon: <MessagesSquare /> },
     { label: '课程空间', path: '/courses', icon: <BookOpen /> },
     { label: 'Agent 中心', path: '/agents', icon: <Bot /> },
-    { label: '专业知识中心', path: '/knowledge', icon: <Library /> },
     { label: '个人中心', path: '/profile', icon: <UserRound /> },
   ]
   if (role === 'platform_admin') {
@@ -75,7 +73,6 @@ const TOP_LEVEL_CRUMBS: Record<string, string> = {
   '/discussions': '自由讨论',
   '/courses': '课程空间',
   '/agents': 'Agent 中心',
-  '/knowledge': '专业知识中心',
   '/profile': '个人中心',
 }
 

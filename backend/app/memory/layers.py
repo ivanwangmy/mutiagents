@@ -141,11 +141,16 @@ async def course_layer(
     point_conditions = [
         KnowledgePoint.school_id == school_id,
         KnowledgePoint.status == "approved",
-        or_(
-            KnowledgePoint.course_id == course_id,
-            KnowledgePoint.curriculum_course_id == course.curriculum_course_id,
-        ),
     ]
+    if course.curriculum_course_id:
+        point_conditions.append(
+            or_(
+                KnowledgePoint.course_id == course_id,
+                KnowledgePoint.curriculum_course_id == course.curriculum_course_id,
+            )
+        )
+    else:
+        point_conditions.append(KnowledgePoint.course_id == course_id)
     if point_ids:
         point_conditions.append(KnowledgePoint.id.in_(point_ids))
     points = list(

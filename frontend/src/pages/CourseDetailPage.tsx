@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import {
   BarChart3,
-  BookOpen,
   Copy,
   LayoutGrid,
   MessagesSquare,
@@ -13,7 +12,6 @@ import {
   UserMinus,
   Users,
 } from 'lucide-react'
-import { CourseKnowledgePanel } from '../components/knowledge/CourseKnowledgePanel'
 import { LearningInsightsPanel } from '../components/learning/LearningInsightsPanel'
 import { CoursePresentationsPanel } from '../components/presentations/CoursePresentationsPanel'
 import { WorkspaceShell } from '../components/workspace/WorkspaceShell'
@@ -29,7 +27,7 @@ import { useAuth } from '../store/auth'
 import type { ClassroomSessionOut } from '../types/classroom'
 import type { CourseInvitation, CourseMember, CourseSummary } from '../types/user'
 
-type CourseTab = 'overview' | 'presentations' | 'knowledge' | 'insights' | 'members'
+type CourseTab = 'overview' | 'presentations' | 'insights' | 'members'
 
 const STATUS_LABEL: Record<string, string> = {
   active: '有效',
@@ -179,7 +177,6 @@ export function CourseDetailPage({ courseId }: { courseId: string }) {
   const tabs: TabItem<CourseTab>[] = [
     { value: 'overview', label: '概览', icon: <LayoutGrid className="h-3.5 w-3.5" /> },
     { value: 'presentations', label: '课件', icon: <Presentation className="h-3.5 w-3.5" /> },
-    { value: 'knowledge', label: '知识', icon: <BookOpen className="h-3.5 w-3.5" /> },
     { value: 'insights', label: '学情', icon: <BarChart3 className="h-3.5 w-3.5" /> },
     { value: 'members', label: '成员', icon: <Users className="h-3.5 w-3.5" />, count: members.length },
   ]
@@ -457,8 +454,6 @@ export function CourseDetailPage({ courseId }: { courseId: string }) {
           {tab === 'presentations' ? (
             <CoursePresentationsPanel key={course.id} courseId={course.id} isOwner={isOwner} />
           ) : null}
-
-          {tab === 'knowledge' ? <CourseKnowledgePanel courseId={course.id} canUpload={isOwner} /> : null}
 
           {tab === 'insights' ? (
             <LearningInsightsPanel course={course} members={members} isOwner={isOwner} />

@@ -8,14 +8,16 @@ from pydantic import BaseModel, ConfigDict, Field
 class CourseCreateRequest(BaseModel):
     name: str = Field(min_length=1, max_length=160)
     term: str = Field(min_length=1, max_length=24)
-    class_name: str = Field(min_length=1, max_length=80)
-    curriculum_course_id: str = Field(min_length=1, max_length=36)
+    class_name: str | None = Field(default=None, max_length=80)
+    curriculum_course_id: str | None = Field(default=None, max_length=36)
     description: str | None = Field(default=None, max_length=2000)
     code: str | None = Field(default=None, max_length=40)
 
 
 class CourseUpdateRequest(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=160)
+    term: str | None = Field(default=None, min_length=1, max_length=24)
+    class_name: str | None = Field(default=None, max_length=80)
     description: str | None = Field(default=None, max_length=2000)
     status: str | None = Field(default=None, pattern="^(active|archived)$")
 
@@ -31,8 +33,8 @@ class CourseOut(BaseModel):
     description: str | None = None
     teacher_id: str
     teacher_name: str | None = None
-    curriculum_course_id: str
-    major_id: str
+    curriculum_course_id: str | None = None
+    major_id: str | None = None
     member_count: int = 0
     joined_at: datetime | None = None
     invitation_active: bool = False

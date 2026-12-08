@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, BookOpen, Plus, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, MoreHorizontal, Plus, Trash2, Users, Pencil } from 'lucide-react'
 import { WorkspaceShell } from '../components/workspace/WorkspaceShell'
 import { CreateCourseDialog } from '../components/course/CreateCourseDialog'
+import { EditCourseDialog } from '../components/course/EditCourseDialog'
 import { JoinCourseBar } from '../components/course/JoinCourseBar'
+import { Dropdown, DropdownItem } from '../components/ui/dropdown'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
 import { Badge } from '../components/ui/badge'
 import { Button } from '../components/ui/button'
 import { Card } from '../components/ui/card'
@@ -20,6 +23,9 @@ export function CoursesPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
+  const [editCourse, setEditCourse] = useState<CourseSummary | null>(null)
+  const [deleteCourse, setDeleteCourse] = useState<CourseSummary | null>(null)
+  const [deleting, setDeleting] = useState(false)
 
   const load = async () => {
     try {
@@ -36,13 +42,27 @@ export function CoursesPage() {
     void load()
   }, [])
 
+  const confirmDelete = async () => {
+    if (!deleteCourse) return
+    setDeleting(true)
+    try {
+      await api.deleteCourse(deleteCourse.id)
+      setDeleteCourse(null)
+      await load()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '删除失败')
+    } finally {
+      setDeleting(false)
+    }
+  }
+
   return (
     <WorkspaceShell
       title="课程空间"
       description={
         isTeacher
           ? '管理课程成员与课件，并从课程中发起智播课堂和自由讨论'
-          : '查看已加入的课程、课件与课程相关知识，课程是你参与课堂和讨论的上下文来源'
+          : '查看已加入的课程，课程是你参与课堂和讨论的上下文来源'
       }
       action={
         isTeacher ? (
@@ -75,7 +95,7 @@ export function CoursesPage() {
             title={isTeacher ? '还没有课程' : '还没有加入课程'}
             description={
               isTeacher
-                ? '从培养方案中选择一门课程，创建本学期教学班后即可上传课件、开课。'
+                ? '新建一门课程，即可上传课件、开设智播课堂和发起自由讨论。'
                 : '向任课教师索取邀请码，在上方输入后即可加入课程。'
             }
             action={
@@ -90,31 +110,57 @@ export function CoursesPage() {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (
-            <Card
-              key={course.id}
-              onClick={() => navigate(`/courses/${course.id}`)}
-              className="group flex cursor-pointer flex-col p-4 transition-[border-color,box-shadow] hover:border-input hover:shadow-card-hover"
-            >
+            <Card key={course.id} className="flex flex-col p-4 transition-[border-color,box-shadow] hover:border-input hover:shadow-card-hover">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="min-w-0 truncate text-section-title">{course.name}</h3>
+                <h3
+                  className="min-w-0 flex-1 cursor-pointer truncate text-section-title"
+                  onClick={() => navigate(`/courses/${course.id}`)}
+                >
+                  {course.name}
+                </h3>
+                {isTeacher ? (
+                  <Dropdown
+                    trigger={({ toggle }) => (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        title="更多操作"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          toggle()
+                        }}
+                      >
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    )}
+                  >
+                    <DropdownItem icon={<Pencil className="h-3.5 w-3.5" />} onSelect={() => setEditCourse(course)}>
+                      编辑课程
+                    </DropdownItem>
+                    <DropdownItem danger icon={<Trash2 className="h-3.5 w-3.5" />} onSelect={() => setDeleteCourse(course)}>
+                      删除课程
+                    </DropdownItem>
+                  </Dropdown>
+                ) : null}
                 <Badge variant={course.status === 'active' ? 'success' : 'neutral'} className="shrink-0">
                   {course.status === 'active' ? '进行中' : '已归档'}
                 </Badge>
               </div>
-              <p className="mt-1 truncate text-caption">
-                {isTeacher
-                  ? `${course.class_name ?? '未设置班级'} · ${course.term}`
-                  : `${course.teacher_name ?? '教师'} · ${course.class_name ?? '未设置班级'} · ${course.term}`}
+              <p className="mt-1 truncate text-caption text-muted-foreground">
+                {isTeacher ? course.term : `${course.teacher_name ?? '教师'} · ${course.term}`}
               </p>
 
-              <div className="mt-auto flex items-center justify-between border-t border-border/70 pt-3 text-[11px]">
+              <div
+                className="mt-auto flex cursor-pointer items-center justify-between border-t border-border/70 pt-3 text-[11px]"
+                onClick={() => navigate(`/courses/${course.id}`)}
+              >
                 <span className="inline-flex items-center gap-1 text-muted-foreground">
                   <Users className="h-3 w-3" />
                   {course.member_count} 名成员
                 </span>
-                <span className="inline-flex items-center gap-1 font-medium text-foreground/70 transition-colors group-hover:text-foreground">
+                <span className="inline-flex items-center gap-1 font-medium text-foreground/70 transition-colors hover:text-foreground">
                   进入课程
-                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-3 w-3" />
                 </span>
               </div>
             </Card>
@@ -123,7 +169,34 @@ export function CoursesPage() {
       )}
 
       {isTeacher ? (
-        <CreateCourseDialog open={createOpen} onOpenChange={setCreateOpen} onCreated={load} />
+        <>
+          <CreateCourseDialog open={createOpen} onOpenChange={setCreateOpen} onCreated={load} />
+          <EditCourseDialog
+            course={editCourse}
+            open={editCourse !== null}
+            onOpenChange={(open: boolean) => !open && setEditCourse(null)}
+            onSaved={load}
+          />
+          {deleteCourse ? (
+            <Dialog open onOpenChange={(open: boolean) => !open && setDeleteCourse(null)}>
+              <DialogContent className="left-1/2 top-1/2 w-[400px] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 rounded-xl p-6">
+                <DialogTitle>删除课程</DialogTitle>
+                <DialogDescription className="mt-2 text-sm leading-relaxed">
+                  删除课程后，该课程将不再出现在你的课程列表中。
+                  与课程相关的课堂、学生参与记录及其他业务数据可能受到影响，请确认是否继续。
+                </DialogDescription>
+                <div className="mt-5 flex justify-end gap-2">
+                  <Button variant="outline" onClick={() => setDeleteCourse(null)}>
+                    取消
+                  </Button>
+                  <Button variant="destructive" disabled={deleting} onClick={confirmDelete}>
+                    {deleting ? '删除中…' : '确认删除'}
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          ) : null}
+        </>
       ) : null}
     </WorkspaceShell>
   )

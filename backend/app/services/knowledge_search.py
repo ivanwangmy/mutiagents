@@ -117,7 +117,8 @@ def _source_conditions(scope: SearchScope, review_status: str | None):
                 CurriculumVersion.deleted_at.is_(None),
                 KnowledgePoint.curriculum_course_id.in_(
                     select(Course.curriculum_course_id).where(
-                        Course.id.in_(scope.course_ids)
+                        Course.id.in_(scope.course_ids),
+                        Course.curriculum_course_id.is_not(None),
                     )
                 ),
             )
@@ -368,16 +369,19 @@ async def search_knowledge(
             return _empty_result(
                 query, mode, sort, postgresql, "指定课程不在当前可检索范围内。", status="access_denied"
             )
-        conditions.append(
-            or_(
-                KnowledgeSource.course_id == course_id,
-                and_(
-                    KnowledgeSource.source_type == "curriculum",
-                    KnowledgePoint.curriculum_course_id
-                    == course.curriculum_course_id,
-                ),
+        if course.curriculum_course_id:
+            conditions.append(
+                or_(
+                    KnowledgeSource.course_id == course_id,
+                    and_(
+                        KnowledgeSource.source_type == "curriculum",
+                        KnowledgePoint.curriculum_course_id
+                        == course.curriculum_course_id,
+                    ),
+                )
             )
-        )
+        else:
+            conditions.append(KnowledgeSource.course_id == course_id)
     scope_conditions = list(conditions)
     if mode == "keyword":
         lexical = _lexical_condition(query, postgresql)
