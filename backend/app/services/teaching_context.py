@@ -38,6 +38,16 @@ MAX_EVIDENCE_ITEMS = 20
 MAX_EXPERIENCES = 3
 MAX_PPT_TEXT = 1200
 
+# 培养方案课程类别 → 中文表述；仅用于渲染已登记事实，未登记时明确说明缺失。
+# 措辞与培养方案原文保持一致（原文写作“专业核心课程”），避免与资料冲突。
+CATEGORY_LABELS = {
+    "specialty_required": "专业核心课程（必修）",
+    "specialty_elective": "专业选修课程",
+    "discipline_basic": "学科基础课程",
+    "public_basic": "公共基础课程",
+    "practice": "实践环节",
+}
+
 PREFERENCE_LABELS = {
     "auto": "自动选择",
     "concept_first": "先讲概念",
@@ -575,6 +585,21 @@ def _common_lines(ctx: TeachingContext) -> list[str]:
         lines.append(
             f"培养方案：{ctx.curriculum.get('title')}（版本 {ctx.curriculum.get('version_code')}）"
         )
+    if ctx.profile:
+        facts: list[str] = []
+        category = str(ctx.profile.get("curriculum_category") or "")
+        if category:
+            facts.append(f"课程性质：{CATEGORY_LABELS.get(category, category)}")
+        if ctx.profile.get("curriculum_credits") is not None:
+            facts.append(f"学分：{ctx.profile['curriculum_credits']}")
+        if ctx.profile.get("curriculum_total_hours") is not None:
+            facts.append(f"总学时：{ctx.profile['curriculum_total_hours']}")
+        if ctx.profile.get("curriculum_suggested_term"):
+            facts.append(f"建议修读学期：{ctx.profile['curriculum_suggested_term']}")
+        if facts:
+            lines.append("培养方案事实（可直接引用）：" + "，".join(facts))
+        else:
+            lines.append("培养方案事实：课程性质/学分/学时未登记，不得推测。")
     if ctx.knowledge_points:
         names = "、".join(item["name"] for item in ctx.knowledge_points)
         lines.append(f"已识别知识点：{names}")

@@ -220,6 +220,20 @@ def profile_payload(
         "curriculum_version_code": (
             version.version_code if version is not None else None
         ),
+        "curriculum_category": (
+            curriculum_course.category if curriculum_course is not None else None
+        ),
+        "curriculum_credits": (
+            float(curriculum_course.credits)
+            if curriculum_course is not None and curriculum_course.credits is not None
+            else None
+        ),
+        "curriculum_total_hours": (
+            curriculum_course.total_hours if curriculum_course is not None else None
+        ),
+        "curriculum_suggested_term": (
+            curriculum_course.suggested_term if curriculum_course is not None else None
+        ),
         "course_name": course.name if course is not None else None,
         "course_type": profile.course_type,
         "positioning": profile.positioning,
