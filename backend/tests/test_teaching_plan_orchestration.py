@@ -187,22 +187,23 @@ def _run(
     return result, fake_bus, fake_broker, provider, runner
 
 
-def test_single_planned_agent_blocks_others(monkeypatch: pytest.MonkeyPatch) -> None:
-    result, bus, broker, provider, _ = _run(
+def test_single_planned_agent_keeps_lead_and_bounds_review(monkeypatch: pytest.MonkeyPatch) -> None:
+    result, bus, broker, provider, runner = _run(
         monkeypatch,
-        [_decision("RESPOND", content="导数是瞬时变化率。")],
+        [_decision("RESPOND", content="导数是瞬时变化率。"), _decision("WAIT")],
         ["alex", "mia", "ethan"],
         "解释导数的定义",
         plan=_plan(["alex"]),
     )
     assert [item["sender_agent_id"] for item in bus.published] == ["alex"]
-    assert provider.calls == 1
+    assert provider.calls == 2
     skipped = {
         event["agent_id"]
         for event in broker.events
         if event["event_type"] == "agent_skipped"
     }
-    assert skipped == {"mia", "ethan"}
+    assert runner._plan_sequence == ["alex", "mia"]
+    assert skipped == {"ethan"}
     assert result.stop_reason == "finish"
 
 
@@ -231,14 +232,15 @@ def test_two_planned_agents_skip_third(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_plan_drops_non_participant(monkeypatch: pytest.MonkeyPatch) -> None:
     result, bus, _, provider, runner = _run(
         monkeypatch,
-        [_decision("RESPOND", content="只讲定义。")],
+        [_decision("RESPOND", content="只讲定义。"), _decision("WAIT")],
         ["alex", "mia"],
         "解释导数的定义",
         plan=_plan(["alex", "ethan"]),
     )
+    assert runner._plan_sequence == ["alex", "mia"]
     assert runner.plan_warnings == ["plan_invalid_agent:ethan"]
     assert [item["sender_agent_id"] for item in bus.published] == ["alex"]
-    assert provider.calls == 1
+    assert provider.calls == 2
 
 
 def test_next_speaker_outside_plan_is_ignored(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -255,24 +257,23 @@ def test_next_speaker_outside_plan_is_ignored(monkeypatch: pytest.MonkeyPatch) -
     assert [item["sender_agent_id"] for item in bus.published] == ["alex", "mia"]
 
 
-def test_planner_fallback_uses_legacy_scheduling(monkeypatch: pytest.MonkeyPatch) -> None:
-    result, bus, broker, _, runner = _run(
+def test_planner_fallback_uses_legacy_opener_with_bounded_review(monkeypatch: pytest.MonkeyPatch) -> None:
+    result, bus, broker, provider, runner = _run(
         monkeypatch,
         [
             _decision("RESPOND", content="我先梳理学习路径。"),
-            _decision("FINISH", content=""),
-            _decision("FINISH", content=""),
-            _decision("FINISH", content=""),
+            _decision("WAIT"),
         ],
         ["alex", "mia", "ethan"],
         "我不懂，能不能讲讲学习步骤",
         plan=_plan(["alex"], scheduler_fallback=True),
     )
-    assert runner._plan_sequence == []
+    assert runner._plan_sequence == ["mia", "alex"]
+    assert runner.teaching_plan["synthesis"]["agent_id"] == "mia"
     assert bus.published[0]["sender_agent_id"] == "mia"
-    assert not [
-        event for event in broker.events if event["event_type"] == "agent_skipped"
-    ]
+    assert [a["agent"] for a in result.actions] == ["mia", "alex"]
+    assert provider.calls == 2
+    assert {e["agent_id"] for e in broker.events if e["event_type"] == "agent_skipped"} == {"ethan"}
 
 
 def test_plan_prompt_injects_plan_and_agent_context(
@@ -298,7 +299,7 @@ def test_plan_prompt_injects_plan_and_agent_context(
     }
     _, _, _, provider, _ = _run(
         monkeypatch,
-        [_decision("RESPOND", content="提示：先想价格变化会带来什么。")],
+        [_decision("RESPOND", content="提示：先想价格变化会带来什么。"), _decision("WAIT")],
         ["alex", "mia"],
         "解释需求价格弹性",
         plan=_plan(["alex"], hint_only=True),
@@ -309,6 +310,11 @@ def test_plan_prompt_injects_plan_and_agent_context(
     assert "只给提示" in user_prompt
     assert "【Alex 专用" in user_prompt
     assert "需求价格弹性" in user_prompt
+    assert provider.calls == 2
+    reviewer_prompt = provider.requests[1][-1]["content"]
+    assert "只给提示" in reviewer_prompt
+    assert "需求价格弹性" in reviewer_prompt
+    assert "【Alex 专用" not in reviewer_prompt
 
 
 def test_plan_wait_stops_without_messages(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -330,14 +336,15 @@ def test_rule_fallback_still_follows_plan(monkeypatch: pytest.MonkeyPatch) -> No
     plan["fallback"] = True
     result, bus, broker, provider, runner = _run(
         monkeypatch,
-        [_decision("RESPOND", content="先讲定义。")],
+        [_decision("RESPOND", content="先讲定义。"), _decision("WAIT")],
         ["alex", "mia", "ethan"],
         "随便聊聊这个概念",
         plan=plan,
     )
-    assert runner._plan_sequence == ["alex"]
+    assert runner._plan_sequence == ["alex", "mia"]
     assert [item["sender_agent_id"] for item in bus.published] == ["alex"]
-    assert provider.calls == 1
+    assert provider.calls == 2
+    assert {e["agent_id"] for e in broker.events if e["event_type"] == "agent_skipped"} == {"ethan"}
 
 
 def test_internal_plan_events_are_hidden() -> None:

@@ -313,9 +313,19 @@ class DiscussionRunner:
         self.plan_warnings: list[str] = []
         self._publication_evidence: list[dict[str, Any]] = []
         self._plan_sequence = self._resolve_plan_sequence()
+        # Restore the legacy opener on explicit planner failure; keep bounded collaboration.
+        fallback_opener = (
+            pick_opening(self.participants, self.question)
+            if self.participants and self.teaching_plan.get("scheduler_fallback")
+            else None
+        )
+        if fallback_opener:
+            self._plan_sequence = [fallback_opener]
         if not self.collaborate:
             if self.participants:
-                owner = 'mia' if style == 'hint_first' else preferred_responder(self.task_route.category)
+                owner = fallback_opener or (
+                    'mia' if style == 'hint_first' else preferred_responder(self.task_route.category)
+                )
                 self._plan_sequence = [owner if owner in self.participants else self.participants[0]]
         elif self.collaborate:
             self._plan_sequence = self._plan_sequence[:3]
@@ -2010,7 +2020,7 @@ class DiscussionRunner:
         published = await self._publish(
             agent_id=agent_id,
             message_type="conclusion",
-            content=content[:self._content_limit()],
+            content=content,
             receiver=None,
             decision={"action": "FINISH", "reason": "最终答案整合", "fallback": False},
             reply_to=None,
