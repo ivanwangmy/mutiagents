@@ -9,7 +9,7 @@
 - 运行脚本：`backend/scripts/run_teaching_interaction.py`。
 - 离线导出及完整性核验：`backend/scripts/analyze_teaching_interaction.py`。
 - 冻结输入、上下文约束、核验标准及代码/Prompt/评分器哈希：`backend/data/r6_eval/teaching_interaction/real_20261207_2220/freeze.json`。
-- 完整公开回答：[TEACHING_INTERACTION_REAL_OUTPUTS.md](TEACHING_INTERACTION_REAL_OUTPUTS.md)。
+- 完整公开回答的汇总文件已在文档清理时移除（原始 JSON/SQLite 保留在 `backend/data/`）。
 - 原始 JSON、SQLite、运行日志、预算、运行配置和汇总分别为上述目录的 `results.json`、`experiment.sqlite3`、`run.log`、`budget.json`、`runtime.json`、`summary.json`。
 
 仓库内可复核的合成评测记录副本：[evaluation/teaching_interaction_20261207](evaluation/teaching_interaction_20261207/README.md)。SQLite、本机环境和运行日志仍只保留在本地。

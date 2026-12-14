@@ -1,6 +1,6 @@
-"""Mia 专业知识能力的共享执行层。
+"""Mia 课程知识检索能力的共享执行层（跨学科通用，不绑定固定专业）。
 
-`major_knowledge_search` 工具与 8 个专业 Skill 的真实处理逻辑都走这里：
+`major_knowledge_search` 工具与课程知识教学 Skill 的真实处理逻辑都走这里：
 解析当前对话的登录用户，再调用第 5 轮统一服务 `search_knowledge`，确保
 「可追溯到来源 / 章节 / 页码」和「权限内可见」。
 
@@ -18,7 +18,7 @@ from app.models import Conversation, User
 from app.services.knowledge_search import KnowledgeSearchError, search_knowledge
 
 UNSCOPED_MESSAGE = (
-    "无法确定当前对话的登录用户，因此没有可追溯的专业知识来源；"
+    "无法确定当前对话的登录用户，因此没有可追溯的课程知识来源；"
     "请在已登录的课程对话中检索。不要根据模型内部知识编造来源。"
 )
 
@@ -47,7 +47,7 @@ async def search_for_current_user(
     course_id: str | None = None,
     source_type: str | None = None,
 ) -> dict[str, Any]:
-    """按当前登录用户权限检索专业知识；未登录或权限不足时返回结构化 unknown。"""
+    """按当前登录用户权限检索课程知识；未登录或权限不足时返回结构化 unknown。"""
     conversation_id = current_conversation_id()
     async with SessionLocal() as session:
         user = await resolve_current_user(session, conversation_id)
@@ -81,7 +81,7 @@ async def search_for_current_user(
                 "reason": exc.kind,
                 "count": 0,
                 "scoped": True,
-                "message": f"专业知识检索被拒绝：{exc}",
+                "message": f"课程知识检索被拒绝：{exc}",
                 "results": [],
             }
     data["scoped"] = True

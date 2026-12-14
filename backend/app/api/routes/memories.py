@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from app.agents.registry import registry
+from app.api.deps import require_login
 from app.memory.manager import MEMORY_TYPES, memory_manager
 
 router = APIRouter(prefix="/agents", tags=["memories"])
@@ -51,7 +52,9 @@ async def relevant_memories(
 
 
 @router.post("/{agent_id}/memories", status_code=201)
-async def create_memory(agent_id: str, payload: MemoryCreate) -> dict[str, Any]:
+async def create_memory(
+    agent_id: str, payload: MemoryCreate, _ctx=Depends(require_login)
+) -> dict[str, Any]:
     _ensure_agent(agent_id)
     try:
         created = await memory_manager.add(
@@ -69,7 +72,9 @@ async def create_memory(agent_id: str, payload: MemoryCreate) -> dict[str, Any]:
 
 
 @router.patch("/{agent_id}/memories/{key}")
-async def update_memory(agent_id: str, key: str, payload: MemoryPatch) -> dict[str, Any]:
+async def update_memory(
+    agent_id: str, key: str, payload: MemoryPatch, _ctx=Depends(require_login)
+) -> dict[str, Any]:
     _ensure_agent(agent_id)
     patch = payload.model_dump(exclude_none=True)
     if patch.get("memory_type") not in (None, *MEMORY_TYPES):
@@ -84,7 +89,7 @@ async def update_memory(agent_id: str, key: str, payload: MemoryPatch) -> dict[s
 
 
 @router.delete("/{agent_id}/memories/{key}", status_code=204)
-async def delete_memory(agent_id: str, key: str) -> None:
+async def delete_memory(agent_id: str, key: str, _ctx=Depends(require_login)) -> None:
     _ensure_agent(agent_id)
     if not await memory_manager.delete(agent_id, key):
         raise HTTPException(status_code=404, detail="记忆不存在")

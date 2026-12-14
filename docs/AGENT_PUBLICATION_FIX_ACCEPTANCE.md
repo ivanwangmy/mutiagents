@@ -6,7 +6,7 @@
 
 ## 证据入口
 
-- [全部六次真实回答、原始评分及工具记录](AGENT_PUBLICATION_FIX_ALL_OUTPUTS.md)。`before` 为本轮冻结起点，`after` 为首次候选版本；不是最终追加补丁的真实效果。
+- 全部六次真实回答、原始评分及工具记录的汇总文件已在文档清理时移除（原始 JSON 保留）。`before` 为本轮冻结起点，`after` 为首次候选版本；不是最终追加补丁的真实效果。
 - [冻结清单及独立输入](../backend/data/r6_eval/publication_fix/freeze.json)、[最终代码与 Prompt 哈希](../backend/data/r6_eval/publication_fix/final_candidate3_manifest.json)。原冻结文件、首次候选版本和中间补丁清单均保留。
 - [最终 471 项回归 XML](../backend/data/r6_eval/publication_fix/regression_candidate3.xml)、[历史失败离线重放](../backend/data/r6_eval/publication_fix/offline_replay.json)、[确定性复算](../backend/data/r6_eval/publication_fix/deterministic_checks.json)。模拟/重放不等于真实模型行为验证。
 - [逐条指标与工具证据](../backend/data/r6_eval/publication_fix/comparison.json)、[实际请求/token 账本](../backend/data/r6_eval/publication_fix/budget.json)、[独立验证预算中断记录](../backend/data/r6_eval/publication_fix/after_independent_PK-961.budget_exhausted.json)、[完整性检查](../backend/data/r6_eval/publication_fix/integrity.json)。

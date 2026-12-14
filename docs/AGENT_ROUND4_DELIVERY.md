@@ -6,11 +6,11 @@
 
 ## 可审查的证据
 
-- [全部 30 次真实回答、工具轨迹与原评分](AGENT_ROUND4_ALL_OUTPUTS.md)：包含修改前、三个中间候选和最终 verified，每个条件每题两次，没有删除低分结果。
+- 全部 30 次真实回答、工具轨迹与原评分的原始汇总（已于文档清理时移除；逐题 JSON 与 SQLite 证据保留在 `backend/data/r6_eval/`）：包含修改前、三个中间候选和最终 verified，每个条件每题两次，没有删除低分结果。
 - [机器可读对照](../backend/data/r6_eval/round4_comparison.json)：逐题运行指标、JSON/SQLite 对照、资料表哈希及受保护文件检查。
 - [最终测试记录](../backend/data/r6_eval/round4_regression_complete.xml)：367 项通过、0 失败、0 错误、0 跳过，约 57.97 秒；终端另有 45 条弃用警告。
 - [最终第 1 次原始记录](../backend/data/r6_eval/round4_verified_2026-12-07_run1.json)、[第 2 次](../backend/data/r6_eval/round4_verified_2026-12-07_run2.json)、[版本清单](../backend/data/r6_eval/round4_verified_2026-12-07_manifest.json)。同名前缀 SQLite、日志保留在同目录。
-- [原始合成知识夹具](../backend/evaluation/fixtures/temporary_course_knowledge_v1.json)与[第 3 轮资料说明](AGENT_TEMP_KNOWLEDGE_TEST.md)。
+- [原始合成知识夹具](../backend/evaluation/fixtures/temporary_course_knowledge_v1.json)。第 3 轮资料临时说明文件已在文档清理时移除。
 
 ## 实验条件与边界
 

@@ -1,7 +1,7 @@
 """Agent 工具运行时上下文。
 
 工具 handler 的签名是 `(arguments) -> result`，本身不接收当前对话/用户信息。
-为了让 Mia 的专业知识检索工具能按「当前登录用户」做权限过滤，工具执行器在
+为了让知识检索工具能按「当前登录用户」做权限过滤，工具执行器在
 调用 handler 前把对话标识写入这个 contextvar，工具再据此解析出真实 User。
 
 contextvar 在同一个 asyncio 任务内可见；execute_batch 内的并行分支共享同一

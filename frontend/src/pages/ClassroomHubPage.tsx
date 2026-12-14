@@ -63,13 +63,14 @@ export function ClassroomHubPage() {
   const [joining, setJoining] = useState(false)
   const [enteringId, setEnteringId] = useState<string | null>(null)
   const [joinError, setJoinError] = useState<string | null>(null)
+  const [search, setSearch] = useState('')
 
   const load = async () => {
     try {
       const list = await api.listCourses()
       const [agentList, groups] = await Promise.all([
         api.listAgents().catch(() => [] as AgentSummary[]),
-        Promise.all(list.map((course) => api.listSessions(course.id, true).catch(() => []))),
+        Promise.all(list.map((course) => api.listSessions(course.id, true, true).catch(() => []))),
       ])
       setCourses(list)
       setAgents(agentList)
@@ -120,7 +121,18 @@ export function ClassroomHubPage() {
         .sort((a, b) => (b.started_at ?? '').localeCompare(a.started_at ?? '')),
     [sessions],
   )
-  const visibleSessions = tab === 'active' ? activeSessions : historySessions
+  const visibleSessions = useMemo(() => {
+    const base = tab === 'active' ? activeSessions : historySessions
+    const keyword = search.trim().toLowerCase()
+    if (!keyword) return base
+    return base.filter((session) => {
+      const course = courseNames.get(session.course_id) ?? ''
+      return (
+        session.title.toLowerCase().includes(keyword) ||
+        course.toLowerCase().includes(keyword)
+      )
+    })
+  }, [tab, activeSessions, historySessions, search, courseNames])
 
   const joinClassroom = async (event: FormEvent) => {
     event.preventDefault()
@@ -254,6 +266,16 @@ export function ClassroomHubPage() {
           value={tab}
           onChange={setTab}
         />
+        {sessions.length > 0 ? (
+          <div className="mt-3">
+            <Input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="搜索课堂名称或课程"
+              aria-label="搜索课堂"
+            />
+          </div>
+        ) : null}
 
         <div className="mt-4">
           {loading ? (
@@ -298,6 +320,8 @@ export function ClassroomHubPage() {
             <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card shadow-card">
               {visibleSessions.map((session) => {
                 const active = session.status === 'active'
+                const archived = session.status === 'archived'
+                const statusLabel = active ? '进行中' : archived ? '已归档' : '已结束'
                 return (
                   <div
                     key={session.id}
@@ -318,8 +342,8 @@ export function ClassroomHubPage() {
                         <span className="truncate text-[13px] font-medium text-foreground">
                           {session.title}
                         </span>
-                        <Badge variant={active ? 'success' : 'neutral'}>
-                          {active ? '进行中' : '已结束'}
+                        <Badge variant={active ? 'success' : archived ? 'outline' : 'neutral'}>
+                          {statusLabel}
                         </Badge>
                       </div>
                       <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">

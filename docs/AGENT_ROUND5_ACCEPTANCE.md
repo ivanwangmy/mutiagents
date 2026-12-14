@@ -4,7 +4,7 @@
 
 ## 可复核的交付物
 
-- [全部真实回答与原评分](AGENT_ROUND5_ALL_OUTPUTS.md)：35 条完成记录，含复用的 6 条第 4 轮基线；另记录 1 条预算中止任务。未挑选高分、未覆盖历史 JSON。
+- 全部真实回答与原评分的原始汇总文件已在文档清理时移除（JSON/SQLite 证据保留）：35 条完成记录，含复用的 6 条第 4 轮基线；另记录 1 条预算中止任务。未挑选高分、未覆盖历史 JSON。
 - [逐题指标与完整性检查](../backend/data/r6_eval/round5_comparison.json)：分组、条件、次数、task_id、来源文件、调用、token、补全、资料哈希与 SQLite 对照。
 - [原始基线与第一组验证冻结清单](../backend/data/r6_eval/round5_freeze.json)、[新独立组冻结清单](../backend/data/r6_eval/round5_fresh_freeze.json)。输入、标准、合成资料映射及代码哈希均保留。
 - [已知错误复现证据 v2](../backend/data/r6_eval/round5_known_issue_reproduction_v2.json)：真实用户输入、错误原文、数据库字段及确定性计算。v1 保留；v2 修正了请求描述为题库原文，不修改模型回答。
@@ -97,7 +97,7 @@ B2 的 TM-902 第 2 次在预算耗尽时仍没有公开 Agent 回答；不能�
 - 旧代码在 B2 的 TM-902 两次为 20/100；第二次确实完成公式核验，说明随机性和流程分支会显著影响结果，不能拿单次高分作稳定性证据。
 - 课程关系工具无代码字段不等于没有课程实体；没有执行的工具不能因正文宣称“真实执行”而认定执行。B1 修改前 PK-902 有此类宣称与实际轨迹不符的情况，原答案已保留。
 
-实际规则分逐题列在[完整附件](AGENT_ROUND5_ALL_OUTPUTS.md)和[对照 JSON](../backend/data/r6_eval/round5_comparison.json)，不合并成一个总分。来源引用诊断也不是采用证据的充分证明。
+实际规则分逐题列在[对照 JSON](../backend/data/r6_eval/round5_comparison.json)（完整附件汇总文件已在文档清理时移除），不合并成一个总分。来源引用诊断也不是采用证据的充分证明。
 
 ## 测试、调用及成本
 

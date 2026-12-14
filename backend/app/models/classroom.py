@@ -63,6 +63,11 @@ class ClassroomSession(Base, TimestampMixin):
     ended_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    # 软删除时间：仅教师可软删自己创建的 ended/archived 课堂；
+    # 软删只隐藏课堂本身，不级联消息 / Agent 输出 / 学情证据 / PPT。
+    deleted_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     conversation_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("conversations.id", ondelete="SET NULL"),

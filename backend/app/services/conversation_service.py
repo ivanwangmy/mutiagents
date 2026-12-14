@@ -124,15 +124,33 @@ async def add_message(
 
 
 async def list_messages(
-    session: AsyncSession, conversation_id: str, limit: int = 200
+    session: AsyncSession,
+    conversation_id: str,
+    limit: int = 200,
+    before: str | None = None,
 ) -> list[Message]:
-    result = await session.execute(
-        select(Message)
-        .where(Message.conversation_id == conversation_id)
-        .order_by(Message.created_at.asc())
-        .limit(limit)
-    )
-    return list(result.scalars().all())
+    """按时间正序返回消息。before 为消息 id 游标时，返回该消息之前的 limit 条。
+
+    未提供 before 时保持历史默认行为：最早的 limit 条、时间正序。
+    提供 before 时按时间倒序取该游标之前的 limit 条，再反转成正序，便于前端前置渲染。
+    """
+    stmt = select(Message).where(Message.conversation_id == conversation_id)
+    if before:
+        cursor = await session.get(Message, before)
+        if cursor is not None:
+            stmt = stmt.where(Message.created_at < cursor.created_at)
+        rows = (
+            await session.execute(
+                stmt.order_by(Message.created_at.desc()).limit(limit)
+            )
+        ).scalars().all()
+        return list(reversed(rows))
+    rows = (
+        await session.execute(
+            stmt.order_by(Message.created_at.asc()).limit(limit)
+        )
+    ).scalars().all()
+    return list(rows)
 
 
 def to_message_out(message: Message) -> MessageOut:

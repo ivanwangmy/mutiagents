@@ -1,9 +1,9 @@
-"""专业知识检索工具（Mia / 后续 Agent 复用）。
+"""课程知识检索工具（各 Agent 复用，跨学科通用）。
 
 这是第 5 轮统一知识服务 `app.services.knowledge_search.search_knowledge` 面向
 Agent 的唯一入口。工具 handler 不直接接收用户，而是通过
 `app.core.agent_context.agent_tool_runtime` 拿到当前对话，再解析出真实登录用户，
-从而沿用第 5 轮的学校 / 专业 / 课程权限过滤。
+从而沿用第 5 轮的学校 / 专业 / 课程权限过滤。工具本身不绑定任何固定专业。
 
 注意：旧的 `knowledge_retrieval` 工具仍用于项目本地 MD/TXT 文档，二者不合并。
 """
@@ -26,7 +26,7 @@ _PARAMETERS: dict[str, Any] = {
             "type": "string",
             "minLength": 1,
             "maxLength": 300,
-            "description": "要检索的专业知识点、概念或课程问题，例如“微观经济学”“高等数学 B 下”。",
+            "description": "要检索的知识点、概念或课程问题，例如“机会成本”“矩阵乘法”“Python 列表推导”。不限定专业。",
         },
         "mode": {
             "type": "string",
@@ -112,10 +112,10 @@ def build_tool() -> ToolDefinition:
     return ToolDefinition(
         name=_NAME,
         description=(
-            "在已发布培养方案和已审核课程资料中检索专业知识点。"
+            "在已审核的课程资料、教材、课件与培养方案等来源中检索知识点（跨学科通用，不限定专业）。"
             "仅返回当前登录用户权限范围内、可追溯到来源/章节/页码的结果；"
             "找不到时返回 unknown=true，必须如实告知，不得编造。"
-            "Mia 在解释概念、查询先修关系、分析课程结构、给出学习建议前，应优先调用本工具。"
+            "当回答需要课程或知识库依据时调用本工具；是否使用取决于问题需要，不由 Agent 身份强制触发。"
         ),
         parameters=_PARAMETERS,
         handler=_handler,

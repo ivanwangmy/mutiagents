@@ -9,4 +9,4 @@
 
 真实执行完成3次任务、1次中断、2次未启动；实际11次请求、135,322 token。主动互动和利用反馈有实例，重复追问、冗长与数学表述问题仍存在，整体未通过。
 
-完整解释见 [真实验收报告](../../TEACHING_INTERACTION_REAL_ACCEPTANCE.md) 和 [全部公开回答](../../TEACHING_INTERACTION_REAL_OUTPUTS.md)。原始 SQLite 和运行日志保留于本机 `backend/data/`，不提交到仓库。其他历史报告引用的本地原始数据也未随本目录发布。
+完整解释见 [真实验收报告](../../TEACHING_INTERACTION_REAL_ACCEPTANCE.md)。全部公开回答的汇总文件已在文档清理时移除。原始 SQLite 和运行日志保留于本机 `backend/data/`，不提交到仓库。其他历史报告引用的本地原始数据也未随本目录发布。

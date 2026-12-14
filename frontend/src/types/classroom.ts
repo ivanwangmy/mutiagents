@@ -259,6 +259,7 @@ export interface ClassroomSessionOut {
   presentation_title: string
   started_at: string | null
   ended_at: string | null
+  deleted_at: string | null
   participants: ClassroomParticipantOut[]
   conversation_id: string | null
   /** 课堂绑定的 Agent 组合，由教师创建课堂时确定，学生只读。 */

@@ -9,8 +9,10 @@ const CLASSROOM_EVENT_TYPES = [
   'reading_page_changed',
   'navigation_mode_changed',
   'participant_joined',
+  'participant_rejoined',
   'participant_left',
   'session_ended',
+  'session_archived',
   'agent_combo_changed',
 ] as const
 
@@ -110,10 +112,7 @@ export const useClassroomSessionStore = create<ClassroomSessionState>((set, get)
         if (token !== connectToken) return
         applySession(detail)
         set({ loading: false })
-        if (detail.status !== 'active') {
-          set({ connection: 'closed' })
-          return
-        }
+        // 已结束/归档课堂也建立 SSE 连接以回放历史只读事件（后端校验回看权限）。
         const source = new EventSource(api.classroomEventsUrl(sessionId, get().lastEventId))
         eventSource = source
         source.onopen = () => {
@@ -167,12 +166,18 @@ export const useClassroomSessionStore = create<ClassroomSessionState>((set, get)
                 break
               }
               case 'navigation_mode_changed': {
+                // 切回同步模式后清空个人页，回到教师共享页码。
+                if (payload.navigation_mode === 'synchronized') {
+                  set({ mySlideIndex: null })
+                }
                 void refreshDetail(sessionId, token)
                 break
               }
               case 'participant_joined':
+              case 'participant_rejoined':
               case 'participant_left':
               case 'session_ended':
+              case 'session_archived':
               case 'agent_combo_changed': {
                 void refreshDetail(sessionId, token)
                 break

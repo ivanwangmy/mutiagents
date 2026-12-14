@@ -21,7 +21,7 @@ class Conversation(Base, TimestampMixin):
     title: Mapped[str] = mapped_column(String(200), default="新课堂")
     selected_agent_ids: Mapped[list[str]] = mapped_column(JSON, default=list)
     status: Mapped[str] = mapped_column(String(16), default="active")
-    # 创建者（当前登录用户），供 Mia 等 Agent 按用户权限检索专业知识。
+    # 创建者（当前登录用户），供各 Agent 按用户权限检索课程知识。
     # 可为空：历史会话与未登录创建的会话保持兼容。
     created_by: Mapped[str | None] = mapped_column(
         String(36),

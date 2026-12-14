@@ -61,11 +61,16 @@ async def create_classroom_session(
 async def list_classroom_sessions(
     course_id: str,
     include_ended: bool = False,
+    include_archived: bool = False,
     ctx: AuthenticatedSession = Depends(get_current_session),
     db: AsyncSession = Depends(get_session),
 ) -> list[ClassroomSessionOut]:
     return await classroom_service.list_sessions(
-        db, course_id, ctx.user, include_ended=include_ended
+        db,
+        course_id,
+        ctx.user,
+        include_ended=include_ended,
+        include_archived=include_archived,
     )
 
 
@@ -195,6 +200,32 @@ async def end_classroom_session(
     return await classroom_service.end_session(db, session, ctx.user)
 
 
+@router.post(
+    "/classroom-sessions/{session_id}/archive",
+    response_model=ClassroomSessionOut,
+)
+async def archive_classroom_session(
+    session_id: str,
+    ctx: AuthenticatedSession = Depends(get_current_session),
+    db: AsyncSession = Depends(get_session),
+) -> ClassroomSessionOut:
+    session = await classroom_service.get_session(db, session_id)
+    return await classroom_service.archive_session(db, session, ctx.user)
+
+
+@router.delete(
+    "/classroom-sessions/{session_id}",
+    response_model=ClassroomSessionOut,
+)
+async def delete_classroom_session(
+    session_id: str,
+    ctx: AuthenticatedSession = Depends(get_current_session),
+    db: AsyncSession = Depends(get_session),
+) -> ClassroomSessionOut:
+    session = await classroom_service.get_session(db, session_id)
+    return await classroom_service.delete_session(db, session, ctx.user)
+
+
 @router.get("/classroom-sessions/{session_id}/events")
 async def classroom_session_events(
     session_id: str,
@@ -208,7 +239,10 @@ async def classroom_session_events(
     先按 Last-Event-ID 补拉缺失事件，再推送实时事件；15s 心跳探测断线。
     """
     session = await classroom_service.get_session(db, session_id)
-    if not await classroom_service._is_participant(db, session.id, ctx.user.id):
+    is_participant = await classroom_service._is_participant(db, session.id, ctx.user.id)
+    # 结束后参与者 left_at 已置位，允许教师/课程成员按只读事件回放历史。
+    can_replay = await classroom_service.assert_can_replay(db, session, ctx.user)
+    if not is_participant and not can_replay:
         raise HTTPException(status_code=403, detail="未加入该课堂")
 
     after = max(last_event_id or 0, 0)

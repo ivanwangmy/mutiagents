@@ -678,8 +678,15 @@ export const api = {
     request<ConversationDetail>(`/api/conversations/${conversationId}`),
   deleteConversation: (conversationId: string) =>
     request<void>(`/api/conversations/${conversationId}`, { method: 'DELETE' }),
-  listMessages: (conversationId: string) =>
-    request<ChatMessage[]>(`/api/conversations/${conversationId}/messages`),
+  listMessages: (conversationId: string, before?: string, limit?: number) => {
+    const params = new URLSearchParams()
+    if (before) params.set('before', before)
+    if (limit) params.set('limit', String(limit))
+    const query = params.toString()
+    return request<ChatMessage[]>(
+      `/api/conversations/${conversationId}/messages${query ? `?${query}` : ''}`,
+    )
+  },
   sendMessage: (conversationId: string, content: string) =>
     request<SendMessageResult>(`/api/conversations/${conversationId}/messages`, {
       method: 'POST',
@@ -703,12 +710,19 @@ export const api = {
   },
 
   // ---------- 课堂实时会话 ----------
-  listSessions: (courseId: string, includeEnded = false) =>
-    request<ClassroomSessionOut[]>(
-      `/api/courses/${courseId}/classroom-sessions${
-        includeEnded ? '?include_ended=true' : ''
-      }`,
-    ),
+  listSessions: (
+    courseId: string,
+    includeEnded = false,
+    includeArchived = false,
+  ) => {
+    const params = new URLSearchParams()
+    if (includeEnded) params.set('include_ended', 'true')
+    if (includeArchived) params.set('include_archived', 'true')
+    const query = params.toString()
+    return request<ClassroomSessionOut[]>(
+      `/api/courses/${courseId}/classroom-sessions${query ? `?${query}` : ''}`,
+    )
+  },
   createSession: (
     courseId: string,
     payload: {
@@ -756,6 +770,14 @@ export const api = {
   endSession: (sessionId: string) =>
     request<ClassroomSessionOut>(`/api/classroom-sessions/${sessionId}/end`, {
       method: 'POST',
+    }),
+  archiveSession: (sessionId: string) =>
+    request<ClassroomSessionOut>(`/api/classroom-sessions/${sessionId}/archive`, {
+      method: 'POST',
+    }),
+  deleteSession: (sessionId: string) =>
+    request<ClassroomSessionOut>(`/api/classroom-sessions/${sessionId}`, {
+      method: 'DELETE',
     }),
   classroomEventsUrl: (sessionId: string, lastEventId = 0) => {
     const params = new URLSearchParams({ last_event_id: String(lastEventId) })

@@ -79,7 +79,7 @@ async def get_optional_session(
     """解析可选登录会话；未登录或会话无效时返回 None，不抛 401。
 
     用于「允许匿名访问、但登录后需要把会话归属到当前用户」的接口，
-    例如创建对话时记录 created_by，供 Mia 按用户权限检索专业知识。
+    例如创建对话时记录 created_by，供 Agent 按用户权限检索课程知识。
     """
     raw = request.cookies.get(settings.session_cookie_name)
     if not raw:

@@ -569,7 +569,7 @@ async def test_design_task_injects_course_context_without_citation_gate(
     block = captured.get("classroom_context_block")
     assert block is not None
     assert "【课程设计上下文】" in block
-    assert "教师模式" in block
+    assert "教师协作视角" in block
     assert "微观经济学" in block
     assert "已上传课件" in block
     assert "第一讲 需求与供给" in block

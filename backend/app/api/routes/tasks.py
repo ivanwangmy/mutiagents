@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.discussion import DiscussionRunner
 from app.agents.graph import agent_graph_factory
 from app.agents.registry import registry
+from app.api.deps import require_login
 from app.core.config import settings
 from app.db.session import get_session
 from app.memory.runtime import memory_runtime
@@ -54,7 +55,11 @@ async def get_task(task_id: str, session: AsyncSession = Depends(get_session)) -
 
 
 @router.post("/{task_id}/stop", response_model=TaskOut)
-async def stop_task(task_id: str, session: AsyncSession = Depends(get_session)) -> TaskOut:
+async def stop_task(
+    task_id: str,
+    session: AsyncSession = Depends(get_session),
+    _ctx=Depends(require_login),
+) -> TaskOut:
     task = await session.get(TaskExecution, task_id)
     if task is None:
         raise HTTPException(status_code=404, detail="任务不存在")
@@ -76,7 +81,11 @@ async def stop_task(task_id: str, session: AsyncSession = Depends(get_session)) 
 
 
 @router.post("/{task_id}/resume", response_model=TaskOut)
-async def resume_task(task_id: str, session: AsyncSession = Depends(get_session)) -> TaskOut:
+async def resume_task(
+    task_id: str,
+    session: AsyncSession = Depends(get_session),
+    _ctx=Depends(require_login),
+) -> TaskOut:
     task = await session.get(TaskExecution, task_id)
     if task is None:
         raise HTTPException(status_code=404, detail="任务不存在")

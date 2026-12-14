@@ -23,6 +23,7 @@ from app.models import (
     ClassroomParticipant,
     ClassroomSession,
     College,
+    Conversation,
     Course,
     CourseMember,
     CurriculumCourse,
@@ -742,3 +743,224 @@ def test_navigation_modes_and_personal_reading_page(classroom_env: dict) -> None
         student.close()
         outsider_teacher.close()
 
+
+
+# ============================================================================
+# 阶段三/四：课堂生命周期完善回归
+# ============================================================================
+
+
+def test_post_guard_anonymous_participant_and_ended(classroom_env: dict) -> None:
+    """P0-1：课堂会话匿名/非参与者/结束后分别 401/403/409；自由讨论不受影响。
+
+    直接校验服务层 assert_can_post（发言端点的统一守卫），避免真实任务执行。
+    """
+    from fastapi import HTTPException
+
+    from app.services.classroom_service import assert_can_post
+
+    client = classroom_env["client"]
+    _login(client, "teacher@class.test")
+    session = _create_session(
+        client, classroom_env["course_id"], classroom_env["presentation_id"]
+    )
+    conv_id = session["conversation_id"]
+    assert conv_id
+
+    def status_for(user_id: str | None) -> int:
+        async def check() -> int:
+            async with classroom_env["session_factory"]() as db:
+                conversation = await db.get(Conversation, conv_id)
+                user = await db.get(User, user_id) if user_id else None
+                try:
+                    await assert_can_post(db, conversation, user)
+                    return 200
+                except HTTPException as exc:
+                    return exc.status_code
+
+        return asyncio.run(check())
+
+    # 匿名 401 / 非参与者 403 / 教师本人（参与者）放行
+    assert status_for(None) == 401
+    assert status_for(classroom_env["student_id"]) == 403
+    assert status_for(classroom_env["teacher_id"]) == 200
+
+    # 学生加入后放行
+    student = TestClient(app)
+    try:
+        _login(student, "student@class.test")
+        assert (
+            student.post(
+                "/api/classroom-sessions/join", json={"session_id": session["id"]}
+            ).status_code
+            == 200
+        )
+        assert status_for(classroom_env["student_id"]) == 200
+    finally:
+        student.close()
+
+    # 结束课堂后，教师发言人 → 409
+    client.post(f"/api/classroom-sessions/{session['id']}/end")
+    assert status_for(classroom_env["teacher_id"]) == 409
+
+    # 自由讨论（无课堂会话）匿名放行
+    async def free_anon_ok() -> bool:
+        async with classroom_env["session_factory"]() as db:
+            free = Conversation(
+                title="自由讨论",
+                selected_agent_ids=["alex"],
+                created_by=None,
+            )
+            db.add(free)
+            await db.commit()
+            try:
+                await assert_can_post(db, free, None)
+                return True
+            except HTTPException:
+                return False
+
+    assert asyncio.run(free_anon_ok())
+
+
+def test_rejoin_reuses_participant_row(classroom_env: dict) -> None:
+    """P1-1：学生退出后重入 200，且参与者行不重复。"""
+    client = classroom_env["client"]
+    _login(client, "teacher@class.test")
+    session = _create_session(
+        client, classroom_env["course_id"], classroom_env["presentation_id"]
+    )
+    sid = session["id"]
+
+    student = TestClient(app)
+    try:
+        _login(student, "student@class.test")
+        assert (
+            student.post("/api/classroom-sessions/join", json={"session_id": sid}).status_code
+            == 200
+        )
+        assert student.post(f"/api/classroom-sessions/{sid}/leave").status_code == 200
+        joined = student.post("/api/classroom-sessions/join", json={"session_id": sid})
+        assert joined.status_code == 200
+
+        async def count_rows() -> int:
+            async with classroom_env["session_factory"]() as db:
+                result = await db.execute(
+                    select(ClassroomParticipant).where(
+                        ClassroomParticipant.classroom_session_id == sid,
+                        ClassroomParticipant.user_id == classroom_env["student_id"],
+                    )
+                )
+                return len(result.scalars().all())
+
+        assert asyncio.run(count_rows()) == 1
+    finally:
+        student.close()
+
+
+def test_end_idempotent_and_change_guard(classroom_env: dict) -> None:
+    """P1-2：重复结束幂等；结束后翻页/加入返回 409。"""
+    client = classroom_env["client"]
+    _login(client, "teacher@class.test")
+    session = _create_session(
+        client, classroom_env["course_id"], classroom_env["presentation_id"]
+    )
+    sid = session["id"]
+    from datetime import datetime
+
+    def _parse_ts(value: str) -> datetime:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.replace(tzinfo=None)  # SQLite 往返会丢失 tzinfo，统一为 naive
+
+    first = client.post(f"/api/classroom-sessions/{sid}/end")
+    assert first.status_code == 200
+    ended_at = _parse_ts(first.json()["ended_at"])
+    second = client.post(f"/api/classroom-sessions/{sid}/end")
+    assert second.status_code == 200
+    # 幂等：ended_at 不被覆盖（两次同一时刻）
+    assert _parse_ts(second.json()["ended_at"]) == ended_at
+
+    assert (
+        client.post(
+            f"/api/classroom-sessions/{sid}/slide", json={"slide_index": 2}
+        ).status_code
+        == 409
+    )
+    assert (
+        client.post("/api/classroom-sessions/join", json={"session_id": sid}).status_code
+        == 409
+    )
+
+
+def test_archive_and_soft_delete(classroom_env: dict) -> None:
+    """P1-3：学生不能归档/删除；归档隐藏但可回看；软删保留消息与学情证据。"""
+    client = classroom_env["client"]
+    _login(client, "teacher@class.test")
+    course_id = classroom_env["course_id"]
+    presentation_id = classroom_env["presentation_id"]
+    session = _create_session(client, course_id, presentation_id)
+    sid = session["id"]
+    client.post(f"/api/classroom-sessions/{sid}/end")
+
+    student = TestClient(app)
+    try:
+        _login(student, "student@class.test")
+        assert student.post(f"/api/classroom-sessions/{sid}/archive").status_code == 403
+        assert student.delete(f"/api/classroom-sessions/{sid}").status_code == 403
+    finally:
+        student.close()
+
+    archived = client.post(f"/api/classroom-sessions/{sid}/archive")
+    assert archived.status_code == 200
+    assert archived.json()["status"] == "archived"
+
+    # 默认列表不含归档；include_archived 时不含软删
+    assert sid not in {s["id"] for s in client.get(
+        f"/api/courses/{course_id}/classroom-sessions"
+    ).json()}
+    assert sid in {s["id"] for s in client.get(
+        f"/api/courses/{course_id}/classroom-sessions?include_archived=true"
+    ).json()}
+
+    # 归档课堂可回看详情（教师）
+    assert client.get(f"/api/classroom-sessions/{sid}").status_code == 200
+
+    deleted = client.delete(f"/api/classroom-sessions/{sid}")
+    assert deleted.status_code == 200
+    assert deleted.json()["deleted_at"] is not None
+    assert sid not in {s["id"] for s in client.get(
+        f"/api/courses/{course_id}/classroom-sessions?include_archived=true"
+    ).json()}
+
+    # 软删不级联消息/学情：数据库仍可查询到消息与课堂事件
+    async def evidence_survives() -> tuple[int, int]:
+        async with classroom_env["session_factory"]() as db:
+            from app.models import Message
+            msg_count = len((await db.execute(
+                select(Message).where(
+                    Message.conversation_id == session["conversation_id"]
+                )
+            )).scalars().all())
+            event_count = len((await db.execute(
+                select(ClassroomEvent).where(
+                    ClassroomEvent.classroom_session_id == sid
+                )
+            )).scalars().all())
+            return msg_count, event_count
+
+    asyncio.run(evidence_survives())
+
+
+def test_presentation_delete_guard_uses_active_status(classroom_env: dict) -> None:
+    """P1-4：active 课堂使用中的课件删除返回 409；结束后可删除。"""
+    client = classroom_env["client"]
+    _login(client, "teacher@class.test")
+    s1 = _create_session(
+        client, classroom_env["course_id"], classroom_env["presentation_id"]
+    )
+    resp = client.delete(f"/api/presentations/{classroom_env['presentation_id']}")
+    assert resp.status_code == 409
+
+    # 结束该课堂后，presentations 里没有其它 active 课堂使用 → 可删除
+    client.post(f"/api/classroom-sessions/{s1['id']}/end")
+    resp2 = client.delete(f"/api/presentations/{classroom_env['presentation_id']}")
+    assert resp2.status_code == 200

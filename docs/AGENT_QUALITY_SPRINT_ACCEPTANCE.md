@@ -10,7 +10,7 @@
 | 前端展示逻辑 | 6 项通过 | `frontend/tests/answerPresentation.test.ts` |
 | 本地浏览器合成验证 | 6 项通过，桌面与手机截图 | [验证 JSON](../backend/data/r6_eval/quality_sprint/ui-checks.json)、[桌面](../backend/data/r6_eval/quality_sprint/ui-desktop.png)、[手机](../backend/data/r6_eval/quality_sprint/ui-mobile.png) |
 | 构建与静态检查 | 构建通过；lint 通过，保留既有警告 | [前端验证环境](../backend/data/r6_eval/quality_sprint/frontend-validation.json) |
-| Ark 真实运行 | 24/24 任务完成，原始评分完整保留 | [全部正文与轨迹](AGENT_QUALITY_SPRINT_ALL_OUTPUTS.md) |
+| Ark 真实运行 | 24/24 任务完成，原始评分完整保留 | 全部正文与轨迹（汇总文件已在文档清理时移除，逐条 JSON 保留） |
 | 新增真实消耗 | 105 次实际请求、1,027,954 token；无未知用量 | [账本](../backend/data/r6_eval/quality_sprint/budget.json) |
 | 来源与历史保护 | 61 个受保护文件未变；8 个实验库的 9 张资料表均与源库一致 | [离线核验](../backend/data/r6_eval/quality_sprint/comparison.json) |
 
@@ -135,7 +135,7 @@
 
 ## 复核与运行入口
 
-- 完整正文：[AGENT_QUALITY_SPRINT_ALL_OUTPUTS.md](AGENT_QUALITY_SPRINT_ALL_OUTPUTS.md)。24条原始JSON、8个独立SQLite、日志及清单均位于 `backend/data/r6_eval/quality_sprint/`，文件名从报告逐条链接。
+- 完整正文汇总文件已在文档清理时移除。24条原始JSON、8个独立SQLite、日志及清单均位于 `backend/data/r6_eval/quality_sprint/`，文件名从报告逐条链接。
 - 最后核验：[文件、用量及敏感信息检查](../backend/data/r6_eval/quality_sprint/validation_integrity.json)；[本次剩余反例](../backend/data/r6_eval/quality_sprint/unresolved_failures.json)。后者为结果后登记，不用于本次继续调参。
 - 离线核验：在backend执行 `.venv\Scripts\python.exe scripts/analyze_quality_sprint.py`；不调用模型，只重建派生对照与正文附件。生产文件哈希变化会停止核验。
 - 新增测试：`.venv\Scripts\python.exe -m pytest tests/test_quality_sprint.py tests/test_quality_sprint_budget.py -q`；先配置独立SQLite并用 `app.db.session.init_db` 建表，屏蔽真实API凭据，关闭记忆。完整相关测试清单可从最终XML读取。Windows下屏蔽凭据用单个空格，避免空字符串被环境删除后重新载入.env。

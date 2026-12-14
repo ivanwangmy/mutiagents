@@ -1,11 +1,53 @@
 from __future__ import annotations
 
 import uuid
+from types import SimpleNamespace
 
+import pytest
 from fastapi.testclient import TestClient
 
+from app.api.deps import require_login
 from app.main import app
 from app.memory.experience import evaluate_experience
+
+
+@pytest.fixture(autouse=True)
+def _authenticated_experience_api():
+    """经验/记忆写入端点现已要求登录；用轻量依赖覆盖模拟已登录用户。
+
+    测试聚焦经验管理器与校验规则本身，不验证会话机制（会话由认证测试覆盖）。
+    """
+    ctx = SimpleNamespace(user=SimpleNamespace(id="test-user", role="teacher"))
+
+    async def _fake_login():
+        return ctx
+
+    app.dependency_overrides[require_login] = _fake_login
+    try:
+        yield
+    finally:
+        app.dependency_overrides.pop(require_login, None)
+
+
+def test_anonymous_experience_write_is_rejected() -> None:
+    """写端点必须拒绝未登录访问（P0-2 回归）。"""
+    app.dependency_overrides.pop(require_login, None)
+    try:
+        with TestClient(app) as client:
+            resp = client.post(
+                "/api/agents/alex/experiences",
+                json={
+                    "experience_type": "task_result",
+                    "content": "未登录不应写入经验记录，这里给出足够长的内容以通过长度校验。",
+                    "confidence": 0.9,
+                },
+            )
+        assert resp.status_code == 401, resp.text
+    finally:
+        async def _fake_login():
+            return SimpleNamespace(user=SimpleNamespace(id="test-user", role="teacher"))
+
+        app.dependency_overrides[require_login] = _fake_login
 
 
 def test_experience_validation_rules() -> None:

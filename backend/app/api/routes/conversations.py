@@ -34,7 +34,7 @@ from app.schemas.conversation import (
     SendMessageRequest,
     SendMessageResponse,
 )
-from app.services import conversation_service, task_service
+from app.services import classroom_service, conversation_service, task_service
 from app.services import learning_service
 
 router = APIRouter(prefix="/conversations", tags=["conversations"])
@@ -154,7 +154,7 @@ async def create_conversation(
         conversation = await conversation_service.create_conversation(session, payload)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    # 记录创建者，供 Mia 等 Agent 按当前用户权限检索专业知识；未登录时保持空。
+    # 记录创建者，供各 Agent 按当前用户权限检索课程知识；未登录时保持空。
     if optional_session is not None:
         conversation.created_by = optional_session.user.id
         await session.commit()
@@ -376,6 +376,8 @@ async def delete_conversation(
 @router.get("/{conversation_id}/messages", response_model=list[MessageOut])
 async def list_messages(
     conversation_id: str,
+    limit: int = 200,
+    before: str | None = None,
     session: AsyncSession = Depends(get_session),
     optional_session: AuthenticatedSession | None = Depends(get_optional_session),
 ) -> list[MessageOut]:
@@ -383,7 +385,7 @@ async def list_messages(
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(conversation, optional_session)
-    messages = await conversation_service.list_messages(session, conversation_id)
+    messages = await conversation_service.list_messages(session, conversation_id, limit=limit, before=before)
     return [conversation_service.to_message_out(message) for message in messages]
 
 
@@ -398,6 +400,9 @@ async def send_message(
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(conversation, optional_session)
+    await classroom_service.assert_can_post(
+        session, conversation, optional_session.user if optional_session else None
+    )
     try:
         task, user_message = await task_service.create_task_and_message(
             conversation,
@@ -496,6 +501,9 @@ async def send_message_stream(
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(conversation, optional_session)
+    await classroom_service.assert_can_post(
+        session, conversation, optional_session.user if optional_session else None
+    )
     if len(registry.validate_participants(conversation.selected_agent_ids)) != 1:
         raise HTTPException(status_code=400, detail="当前阶段仅支持单 Agent 流式对话")
     return StreamingResponse(

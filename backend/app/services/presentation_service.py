@@ -235,11 +235,13 @@ async def create_presentation(
 
 
 async def delete_presentation(db: AsyncSession, record: Presentation) -> None:
+    # 真实课堂状态为 active（非 live）；进行中的课堂占用课件时禁止软删。
     live = (
         await db.execute(
             select(ClassroomSession.id).where(
                 ClassroomSession.presentation_id == record.id,
-                ClassroomSession.status == "live",
+                ClassroomSession.status == "active",
+                ClassroomSession.deleted_at.is_(None),
             )
         )
     ).first()

@@ -144,14 +144,14 @@ _AGENT_FOCUS = {
         "cross_course_transfer": ("概念对应", "理论一致性"),
     },
     "mia": {
-        "concept_explanation": ("知识点定位", "先修关系", "学习路径"),
-        "derivation_proof": ("先修补齐", "知识来源"),
-        "calculation": ("先修补齐", "练习路径"),
-        "graphical_analysis": ("图表数据来源", "课程关联"),
-        "ppt_classroom_question": ("课程章节定位", "知识体系关联"),
-        "argumentation": ("知识结构支撑",),
-        "learning_diagnosis": ("学情证据", "薄弱点定位", "学习建议"),
-        "review_practice": ("复习路径", "练习安排"),
+        "concept_explanation": ("通俗解释", "知识点定位", "理解检查点"),
+        "derivation_proof": ("分步拆解", "先修补齐", "知识来源"),
+        "calculation": ("分步引导", "计算误区纠正", "练习路径"),
+        "graphical_analysis": ("图表直观解释", "数据来源", "课程关联"),
+        "ppt_classroom_question": ("当前页通俗讲解", "理解检查", "课程关联"),
+        "argumentation": ("知识结构支撑", "易理解表述"),
+        "learning_diagnosis": ("学情证据", "理解障碍识别", "学习建议"),
+        "review_practice": ("复习路径", "可执行的学习方法"),
         "case_analysis": ("分析框架", "课程知识迁移"),
         "data_analysis": ("方法选择", "数据口径", "结论边界"),
         "code_practice": ("实现步骤", "调试路径"),
@@ -170,8 +170,8 @@ _AGENT_FOCUS = {
 _AGENT_ROLE_REASONS = {
     ("alex", "primary_explainer"): "需要专业知识讲解与准确性把关",
     ("alex", "correctness_checker"): "需要校验推导与结论的正确性",
-    ("mia", "learning_guide"): "需要结合课程体系与学情给出学习路径",
-    ("mia", "knowledge_connector"): "需要补充课程知识关系与先修信息",
+    ("mia", "learning_guide"): "需要通俗解释、分步引导与可执行的学习建议",
+    ("mia", "knowledge_connector"): "需要结合真实课程上下文补充知识关系与理解检查点",
     ("ethan", "student_perspective"): "需要学生视角提出理解障碍与反例",
 }
 

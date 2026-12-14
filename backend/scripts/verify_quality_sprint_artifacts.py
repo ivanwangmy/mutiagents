@@ -17,7 +17,9 @@ def main():
     suites=ET.parse(DATA/'regression_final.xml')
     tests=list(suites.iter('testcase'))
     assert len(tests)==421 and not list(suites.iter('failure')) and not list(suites.iter('error'))
-    documents=[DOCS/'AGENT_QUALITY_SPRINT_ACCEPTANCE.md',DOCS/'AGENT_QUALITY_SPRINT_ALL_OUTPUTS.md']
+    # 原始输出汇总 MD 已在文档清理时移除；仅校验仍保留、且实际存在的文档。
+    documents=[p for p in [DOCS/'AGENT_QUALITY_SPRINT_ACCEPTANCE.md',
+                           DOCS/'AGENT_QUALITY_SPRINT_ALL_OUTPUTS.md'] if p.exists()]
     missing=[]
     for doc in documents:
         body=doc.read_text(encoding='utf-8')

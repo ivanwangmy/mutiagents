@@ -60,7 +60,7 @@ SKILL_PACKS: dict[str, list[str]] = {
         "agent_architecture_analysis",
         "code_explanation",
     ],
-    # Mia：面向学习者的 AI 概念与机制解释
+    # 面向学习者的 AI 概念与机制解释（通用教学能力，不限定专业）
     "ai_literacy": [
         "ai_concept_analysis",
         "llm_mechanism_explanation",
@@ -86,7 +86,7 @@ SKILL_PACKS: dict[str, list[str]] = {
         "academic_writing",
         "citation_management",
     ],
-    # Mia：学习迁移、误区识别与讨论协调
+    # 学习迁移、误区识别与讨论协调（通用教学能力，不限定专业）
     "learning_support": [
         "learning_transfer",
         "misconception_detection",

@@ -348,10 +348,13 @@ def test_mia_authorized_to_major_tool_and_skills_registered() -> None:
     audit = skills_registry.audit()
     assert audit["issues"] == [], audit["issues"]
 
-    # 既有差异化不变量不能被破坏
+    # 差异化不变量：跨学科通用解释能力保留，专业绑定能力移除
     assert "llm_mechanism_explanation" in mia.system_prompt
     assert "machine_learning_analysis" not in mia.system_prompt
-    assert "data_cleaning" in mia.system_prompt
+    # Mia 已重构为跨学科 AI 助教，数据清洗（data_prep）专业包不再默认加载；
+    # 与 test_skills_domain.py 的“data_cleaning not in mia.system_prompt”保持一致
+    assert "data_cleaning" not in mia.system_prompt
+    # 通用数据分析解释能力仍在（data_analysis 包），不算专业绑定
     assert "regression_analysis" in mia.system_prompt
 
 

@@ -1,4 +1,4 @@
-"""Mia 的 8 个专业知识 Skill：真实输入 → 真实检索 → 结构化输出。
+"""Mia 的课程知识教学 Skill（跨学科通用）：真实输入 → 真实检索 → 结构化输出。
 
 设计原则：
 - 真实处理逻辑在 `execute_skill`（异步），统一调用
@@ -18,7 +18,7 @@ from typing import Any
 from app.services.mia_knowledge import compact_hit, search_for_current_user
 from app.skills.base import SkillExecution, SkillSpec, build_execution
 
-# 触发 Mia 专业 Skill 时建议模型调用的工具（registry 加载期会校验已注册）。
+# 触发 Mia 课程知识教学 Skill 时建议模型调用的工具（registry 加载期会校验已注册）。
 _REQUIRED_TOOL = "major_knowledge_search"
 
 _METHODOLOGY: dict[str, tuple[list[str], list[str]]] = {
@@ -136,7 +136,7 @@ async def execute_skill(skill_name: str, inputs: dict[str, Any]) -> dict[str, An
         return await _relation_query(inputs)
     if skill_name == "course_structure_analysis":
         return await _course_structure(inputs)
-    raise KeyError(f"未知的 Mia 专业 Skill：{skill_name}")
+    raise KeyError(f"未知的 Mia 课程知识 Skill：{skill_name}")
 
 
 def _hits(data: dict[str, Any]) -> list[dict[str, Any]]:

@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from app.agents.registry import registry
+from app.api.deps import require_login
 from app.memory.experience import (
     EXPERIENCE_TYPES,
     VALIDATION_STATUSES,
@@ -63,7 +64,11 @@ async def relevant_experiences(
 
 
 @router.post("/{agent_id}/experiences", status_code=201)
-async def create_experience(agent_id: str, payload: ExperienceCreate) -> dict[str, Any]:
+async def create_experience(
+    agent_id: str,
+    payload: ExperienceCreate,
+    _ctx=Depends(require_login),
+) -> dict[str, Any]:
     _ensure_agent(agent_id)
     if payload.experience_type not in EXPERIENCE_TYPES:
         raise HTTPException(
@@ -83,7 +88,10 @@ async def create_experience(agent_id: str, payload: ExperienceCreate) -> dict[st
 
 @router.patch("/{agent_id}/experiences/{experience_id}")
 async def review_experience(
-    agent_id: str, experience_id: str, payload: ExperienceReview
+    agent_id: str,
+    experience_id: str,
+    payload: ExperienceReview,
+    _ctx=Depends(require_login),
 ) -> dict[str, Any]:
     _ensure_agent(agent_id)
     try:
@@ -101,7 +109,9 @@ async def review_experience(
 
 
 @router.delete("/{agent_id}/experiences/{experience_id}", status_code=204)
-async def delete_experience(agent_id: str, experience_id: str) -> None:
+async def delete_experience(
+    agent_id: str, experience_id: str, _ctx=Depends(require_login)
+) -> None:
     _ensure_agent(agent_id)
     if not await experience_manager.delete(agent_id, experience_id):
         raise HTTPException(status_code=404, detail="经验不存在")

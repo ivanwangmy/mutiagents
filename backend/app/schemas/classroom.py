@@ -60,6 +60,7 @@ class ClassroomSessionOut(BaseModel):
     presentation_title: str
     started_at: datetime | None = None
     ended_at: datetime | None = None
+    deleted_at: datetime | None = None
     participants: list[ClassroomParticipantOut]
     conversation_id: str | None = None
     # 课堂绑定的 Agent 组合（取自课堂对话的参与者，学生只读）。

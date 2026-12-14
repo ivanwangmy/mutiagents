@@ -1,8 +1,8 @@
 # 专业教学智能体真实模型基线
 
-第 5 轮已执行，见 [最终验收与证据边界](AGENT_ROUND5_ACCEPTANCE.md)和[全部真实回答](AGENT_ROUND5_ALL_OUTPUTS.md)。相关回归 390 项通过；新增真实任务 29 条完成、1 条在 120 次请求上限处中止，另复用 6 条第 4 轮基线。独立验证仍失败，不能认定整体优化通过；历史原分和失败记录均保留。
+第 5 轮已执行，见 [最终验收与证据边界](AGENT_ROUND5_ACCEPTANCE.md)（原始回答汇总文件已在文档清理时移除，JSON 证据保留）。相关回归 390 项通过；新增真实任务 29 条完成、1 条在 120 次请求上限处中止，另复用 6 条第 4 轮基线。独立验证仍失败，不能认定整体优化通过；历史原分和失败记录均保留。
 
-第 4 轮结果见 [学习产物交付与证据采用](AGENT_ROUND4_DELIVERY.md)和[全部真实输出](AGENT_ROUND4_ALL_OUTPUTS.md)。最终相关回归 367 项通过；3 个重点用例修改前后各两次真实验证已完成，原始及中间失败记录全部保留。质量验收部分达标，仍有题组情境和来源字段错误；不要仅凭模型评分认定全部通过，也不要覆盖历史数据继续挑选高分。
+第 4 轮结果见 [学习产物交付与证据采用](AGENT_ROUND4_DELIVERY.md)（原始输出汇总文件已在文档清理时移除，JSON/SQLite 证据保留）。最终相关回归 367 项通过；3 个重点用例修改前后各两次真实验证已完成，原始及中间失败记录全部保留。质量验收部分达标，仍有题组情境和来源字段错误；不要仅凭模型评分认定全部通过，也不要覆盖历史数据继续挑选高分。
 
 ## 固定配置
 
@@ -54,7 +54,7 @@ python -m evaluation.runner --mode real --case-id CO-001 --case-id CO-004 --case
 
 ## 第 2 轮的受控诊断与测试
 
-第 3 轮使用单独的 `round3_diagnostics_2026-12-07.sqlite3`，先直接执行检索工具，未调用真实模型。命令、诊断字段和局限见 [第 3 轮运行与证据说明](AGENT_ROUND3_PROVENANCE.md)。脚本 `scripts/diagnose_round3_knowledge.py` 固定隔离连接，按时间戳独立创建 JSON；禁止据此推断生产覆盖率。最终相关测试为 200 项通过。Harness 新增 `knowledge_trace`、`citation_audit`，仅作附加诊断，不改变 judge/rules 分数；沿 task_id/tool_call_id 找工具返回，再用 model_call_id 对照第 2 轮 Provider 结果。
+第 3 轮使用单独的 `round3_diagnostics_2026-12-07.sqlite3`，先直接执行检索工具，未调用真实模型。第 3 轮运行与证据说明文件已在文档清理时移除。脚本 `scripts/diagnose_round3_knowledge.py` 固定隔离连接，按时间戳独立创建 JSON；禁止据此推断生产覆盖率。最终相关测试为 200 项通过。Harness 新增 `knowledge_trace`、`citation_audit`，仅作附加诊断，不改变 judge/rules 分数；沿 task_id/tool_call_id 找工具返回，再用 model_call_id 对照第 2 轮 Provider 结果。
 
 本轮结果与限制见 [Ark 调用可靠性记录](AGENT_ROUND2_RELIABILITY.md)。不要重跑上面的 150 条命令来做本轮诊断；只选择代表性历史失败用例，并使用新的数据库和输出名。
 

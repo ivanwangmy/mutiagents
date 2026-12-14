@@ -19,7 +19,8 @@ ECON_SKILLS = {
         "digital_economy_analysis",
         "platform_economy_analysis",
     },
-    "mia": {"digital_economy_analysis", "platform_economy_analysis"},
+    # Mia 是跨学科 AI 助教，不加载任何特定专业的 Skill 包
+    "mia": set(),
     "ethan": {
         "microeconomics_analysis",
         "digital_economy_analysis",
@@ -89,9 +90,14 @@ def test_economics_pack_is_scoped_per_agent() -> None:
     assert "microeconomics_analysis" not in {
         skill.name for skill in skills_registry.for_agent("mia")
     }
-    # 共享 Skill 合并授权，而不是重复注册
+    mia_skills = {skill.name for skill in skills_registry.for_agent("mia")}
+    assert "digital_economy_analysis" not in mia_skills
+    assert "platform_economy_analysis" not in mia_skills
+    # 共享 Skill 合并授权，而不是重复注册；经济学 Skill 不再授权给 Mia
     micro = skills_registry.get("microeconomics_analysis")[0]
     assert set(micro.applicable_agents) == {"alex", "ethan"}
+    digital = skills_registry.get("digital_economy_analysis")[0]
+    assert set(digital.applicable_agents) == {"alex", "ethan"}
 
 
 def test_economics_skill_has_domain_methodology() -> None:
@@ -191,7 +197,9 @@ def test_cost_benefit_requires_calculator_evidence() -> None:
 
 def test_free_tool_skill_passes_without_evidence() -> None:
     _loaded()
-    profile = registry.get("mia")
+    # 该用例校验评估器对无证据 Skill 的判定；改用持有该经济学 Skill 的 Alex，
+    # Mia 已随角色重构移除专业 Skill 包。
+    profile = registry.get("alex")
     tool = tool_permission_manager.tools_for(profile)["use_skill"]
     result = {
         "definition_scope": "讨论产业数字化，而非数字产业化",

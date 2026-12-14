@@ -1,6 +1,6 @@
 # EduMAIS
 
-教育多智能体智能协作平台：Alex（教师）、Mia（经济学（智能商务）专业型学姐助教）、Ethan（学生）三个独立 Agent 围绕真实课程、课件与学情开展讨论。
+教育多智能体智能协作平台：Alex（Teacher Agent 教师）、Mia（AI Teaching Assistant 学姐型 AI 助教，不绑定固定专业）、Ethan（Student Agent 学生）三个独立 Agent 围绕真实课程、课件与学情开展讨论。
 
 ## 目录
 
@@ -125,8 +125,9 @@ cd backend
 
 ## 文档
 
-仅保留当前产品与开发所需文档；历史轮次报告、旧版重复文档和验收输出已清理。
+当前产品与开发所需文档见下列清单；阶段性验收与历史轮次报告按 `PROJECT_MD_CLEANUP_AUDIT.md` 的分类管理，不再作为现行文档入口。
 
+- [本地演示账号](DEMO_ACCOUNTS.md)
 - [产品需求](docs/PRD.md)
 - [技术架构](docs/ARCHITECTURE.md)
 - [数据库设计](docs/DATABASE_DESIGN.md)
@@ -137,3 +138,11 @@ cd backend
 - [Agent 人设](docs/AGENT_PERSONALITY.md)
 - [Skill 系统](docs/SKILL_SYSTEM.md)
 - [工具调用](docs/TOOL_CALLING.md)
+
+系统审计与设计文档（第一阶段交付）：
+
+- [账号体系审计](ACCOUNT_SYSTEM_AUDIT.md)
+- [MD 文件清理审计](PROJECT_MD_CLEANUP_AUDIT.md)
+- [课堂生命周期审计](CLASSROOM_LIFECYCLE_AUDIT.md)
+- [课堂优化建议](CLASSROOM_OPTIMIZATION_PROPOSAL.md)
+- [实施路线图](EDUMAIS_IMPLEMENTATION_ROADMAP.md)

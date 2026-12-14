@@ -181,10 +181,6 @@ export function ClassroomSessionPage({ courseId, sessionId }: { courseId: string
   }, [session?.presentation_id])
 
   useEffect(() => {
-    if (status && status !== 'active') disconnect()
-  }, [status, disconnect])
-
-  useEffect(() => {
     return () => clearCitationNotice()
   }, [clearCitationNotice])
 
@@ -350,6 +346,7 @@ export function ClassroomSessionPage({ courseId, sessionId }: { courseId: string
 
   const leave = async () => {
     if (!session || busy) return
+    if (!window.confirm('确定离开课堂？离开后可凭邀请码重新加入，历史讨论会保留。')) return
     setBusy(true)
     setActionError(null)
     try {
@@ -372,6 +369,36 @@ export function ClassroomSessionPage({ courseId, sessionId }: { courseId: string
       navigate(`/courses/${courseId}`)
     } catch (err) {
       setActionError(errorText(err, '结束课堂失败'))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const archiveSession = async () => {
+    if (!session || busy) return
+    if (!window.confirm('确定归档该课堂？归档后不再显示在默认列表，但仍可回看。')) return
+    setBusy(true)
+    setActionError(null)
+    try {
+      await api.archiveSession(session.id)
+      navigate(`/courses/${courseId}`)
+    } catch (err) {
+      setActionError(errorText(err, '归档课堂失败'))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const deleteSession = async () => {
+    if (!session || busy) return
+    if (!window.confirm('确定删除该课堂？此操作不可在界面恢复；历史讨论与学情证据仍保留在系统中。')) return
+    setBusy(true)
+    setActionError(null)
+    try {
+      await api.deleteSession(session.id)
+      navigate(`/courses/${courseId}`)
+    } catch (err) {
+      setActionError(errorText(err, '删除课堂失败'))
     } finally {
       setBusy(false)
     }
@@ -604,17 +631,39 @@ export function ClassroomSessionPage({ courseId, sessionId }: { courseId: string
             </ul>
           </section>
 
-          <div className="border-t border-border pt-3">
+          <div className="border-t border-border pt-3 space-y-2">
             {isTeacher ? (
-              <Button
-                variant="outline"
-                className="w-full justify-center text-danger hover:bg-danger/10"
-                disabled={busy || ended}
-                onClick={() => void endSession()}
-              >
-                <LogOut className="h-3.5 w-3.5" />
-                结束课堂
-              </Button>
+              <>
+                <Button
+                  variant="outline"
+                  className="w-full justify-center text-danger hover:bg-danger/10"
+                  disabled={busy || ended}
+                  onClick={() => void endSession()}
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  结束课堂
+                </Button>
+                {ended && status !== 'archived' && (
+                  <Button
+                    variant="outline"
+                    className="w-full justify-center"
+                    disabled={busy}
+                    onClick={() => void archiveSession()}
+                  >
+                    归档课堂
+                  </Button>
+                )}
+                {ended && (
+                  <Button
+                    variant="outline"
+                    className="w-full justify-center text-danger hover:bg-danger/10"
+                    disabled={busy}
+                    onClick={() => void deleteSession()}
+                  >
+                    删除课堂
+                  </Button>
+                )}
+              </>
             ) : (
               <Button
                 variant="outline"

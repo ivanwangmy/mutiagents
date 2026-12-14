@@ -458,7 +458,8 @@ def test_live_classroom_blocks_delete(presentation_env) -> None:
                     presentation_id=uploaded["id"],
                     title="进行中的课堂",
                     invite_code="LIVEBLOCK01",
-                    status="live",
+                    # 真实进行中课堂状态为 active（P1-4 修复了 delete 守卫错查 "live"）
+                    status="active",
                 )
             )
             await session.commit()
