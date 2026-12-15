@@ -88,7 +88,10 @@ def _load_registry() -> None:
         registry.load()
 
 
-def _decision(action: str, receiver: str | None = None, content: str = "内容") -> str:
+def _decision(
+    action: str, receiver: str | None = None, content: str = "内容",
+    *, reply_to: str | None = None,
+) -> str:
     return json.dumps(
         {
             "action": action,
@@ -96,7 +99,7 @@ def _decision(action: str, receiver: str | None = None, content: str = "内容")
             "content": content,
             "reason": "测试",
             "tool": None,
-            "reply_to": None,
+            "reply_to": reply_to,
         },
         ensure_ascii=False,
     )
@@ -107,6 +110,8 @@ def _run_discussion(
     replies: list[str],
     participants: list[str],
     question: str,
+    *,
+    teaching_plan: dict | None = None,
 ):
     _load_registry()
     fake_bus = FakeBus()
@@ -126,6 +131,7 @@ def _run_discussion(
         task_id="task-test",
         question=question,
         participants=participants,
+        teaching_plan=teaching_plan,
     )
     result = asyncio.run(runner.run())
     return result, fake_bus, provider
@@ -235,21 +241,26 @@ def test_check_budget_stops_on_each_limit() -> None:
 def test_discussion_graph_real_routing_and_conclusion(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    conclusion = "结论：导数描述瞬时变化率，但函数在该点必须可导。"
     replies = [
         _decision("RESPOND", content="导数是函数在某点的瞬时变化率。"),
         _decision("CHALLENGE", "alex", "但它只能描述局部，无法覆盖尖点。"),
-        _decision("RESPOND", content="同意，前提是函数在该点可导。"),
-        _decision("FINISH", content="", ),
-        _decision("FINISH", content="结论：导数描述局部变化率。"),
+        _decision("RESPOND", content="同意，前提是函数在该点可导。", reply_to="m2"),
+        _decision("FINISH", content=conclusion),
     ]
     result, bus, provider = _run_discussion(
-        monkeypatch, replies, ["alex", "mia"], "请解释导数的定义"
+        monkeypatch, replies, ["alex", "mia"],
+        "请分别讨论导数定义与尖点反例，最后整合结论。",
+        teaching_plan={"plan_id": "derivative-review",
+                       "agents": [{"agent_id": "alex"}, {"agent_id": "mia"}]},
     )
 
-    assert provider.calls == 5
-    assert result.turns == 5
+    assert provider.calls == result.model_calls == 4
+    assert result.turns == 3  # 最终整合单独计模型请求，不计为角色讨论轮。
     assert result.sent_messages == 4
     assert result.stop_reason == "finish"
+    assert result.open_disputes == 0
+    assert result.resolved_disputes == 1
 
     senders = [item["sender_agent_id"] for item in bus.published]
     types = [item["message_type"] for item in bus.published]
@@ -257,6 +268,12 @@ def test_discussion_graph_real_routing_and_conclusion(
     assert types == ["response", "challenge", "response", "conclusion"]
     # 分歧消息必须明确指向具体参与者
     assert bus.published[1]["receiver_agent_id"] == "alex"
+    assert bus.published[2]["reply_to_message_id"] == bus.published[1]["id"]
+    assert bus.published[-1]["content"] == conclusion
+    assert bus.published[-1]["metadata"]["synthesis"] is True
+    assert bus.published[-1]["metadata"]["sources"] == [
+        item["id"] for item in bus.published[:3]
+    ]
     # 消息字段完整，来自真实总线数据结构
     for item in bus.published:
         assert {"id", "task_id", "message_type", "content", "metadata"} <= set(item)
