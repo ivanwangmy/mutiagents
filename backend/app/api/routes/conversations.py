@@ -629,7 +629,11 @@ async def send_message_stream(
     if len(registry.validate_participants(conversation.selected_agent_ids)) != 1:
         raise HTTPException(status_code=400, detail="当前阶段仅支持单 Agent 流式对话")
     return StreamingResponse(
-        task_service.stream_single_agent(conversation, payload.content.strip()),
+        task_service.stream_single_agent(
+            conversation,
+            payload.content.strip(),
+            context_user_id=optional_session.user.id if optional_session else None,
+        ),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

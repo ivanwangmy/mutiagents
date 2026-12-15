@@ -33,6 +33,7 @@ TASK_SKIPPED = "skipped"
 @dataclass(slots=True)
 class ExtractionTask:
     task_id: str
+    owner_id: str | None = None
     status: str = TASK_PENDING
     attempts: int = 0
     error: str | None = None
@@ -65,9 +66,10 @@ class ExtractionTaskRunner:
         work: Callable[[AsyncSession], Coroutine[Any, Any, dict[str, Any]]],
         *,
         max_retries: int = 2,
+        owner_id: str | None = None,
     ) -> str:
         task_id = str(uuid.uuid4())
-        self._tasks[task_id] = ExtractionTask(task_id=task_id)
+        self._tasks[task_id] = ExtractionTask(task_id=task_id, owner_id=owner_id)
         handle = asyncio.create_task(self._run(task_id, work, max_retries))
         self._handles[task_id] = handle
         handle.add_done_callback(lambda _h: self._handles.pop(task_id, None))
@@ -106,6 +108,10 @@ class ExtractionTaskRunner:
     def get(self, task_id: str) -> dict[str, Any] | None:
         task = self._tasks.get(task_id)
         return task.to_dict() if task else None
+
+    def owner_of(self, task_id: str) -> str | None:
+        task = self._tasks.get(task_id)
+        return task.owner_id if task else None
 
     def list(self) -> list[dict[str, Any]]:
         return [t.to_dict() for t in self._tasks.values()]

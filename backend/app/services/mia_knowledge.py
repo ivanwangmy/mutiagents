@@ -14,7 +14,7 @@ from typing import Any
 
 from app.core.agent_context import agent_tool_runtime
 from app.db.session import SessionLocal
-from app.models import Conversation, User
+from app.models import Conversation, TaskExecution, User
 from app.services.knowledge_search import KnowledgeSearchError, search_knowledge
 
 UNSCOPED_MESSAGE = (
@@ -29,6 +29,21 @@ def current_conversation_id() -> str | None:
 
 
 async def resolve_current_user(session, conversation_id: str | None) -> User | None:
+    """解析当前工具调用的“发言用户”。
+
+    修复（测试报告 P1-5）：旧实现只取 conversation.created_by，共享课程会话里
+    学生 B 发言时仍按创建者 A 取数，可能把 A 的学情讲给 B。现在优先取本次任务
+    TaskExecution.context_user_id（send_message 时按当前登录用户写入），
+    仅当任务缺失该字段时回退到会话创建者以保持历史兼容。
+    """
+    runtime = agent_tool_runtime.get()
+    task_id = runtime.task_id if runtime else None
+    if task_id:
+        task = await session.get(TaskExecution, task_id)
+        if task is not None and task.context_user_id:
+            user = await session.get(User, task.context_user_id)
+            if user is not None:
+                return user
     if not conversation_id:
         return None
     conversation = await session.get(Conversation, conversation_id)

@@ -27,6 +27,60 @@ logger = get_logger(__name__)
 # 真正的成本约束由 task_token_budget 与 TASK_MAX_MODEL_CALLS 控制。
 MAX_TOOL_ROUNDS = 6
 MAX_TOOL_MESSAGE_CHARS = 2000
+# 重复工具结果的短提示：避免同一证据在多轮里反复回填挤占 token 预算。
+_DUPLICATE_TOOL_MESSAGE = (
+    '{"status":"duplicate",'
+    '"message":"该工具已用相同参数调用过，结果见上文，请勿重复调用，请直接基于已有结果作答。"}'
+)
+
+
+def _call_signature(name: str, arguments: dict[str, Any]) -> str:
+    return name + ":" + json.dumps(arguments or {}, sort_keys=True, ensure_ascii=False, default=str)
+
+
+def _compact_tool_digest(messages: list[dict[str, Any]]) -> str:
+    """把已回填的工具结果压缩成短摘要，供预算耗尽时收尾生成使用。"""
+    parts: list[str] = []
+    for msg in messages:
+        if msg.get("role") != "tool":
+            continue
+        content = str(msg.get("content") or "")
+        if not content or "duplicate" in content[:80]:
+            continue
+        parts.append(content[:900])
+        if len(parts) >= 4:
+            break
+    return "\n---\n".join(parts)
+
+
+def _seen_call_signatures(messages: list[dict[str, Any]]) -> set[str]:
+    """从已回填工具结果的 assistant tool_calls 中提取本任务已执行过的签名。
+
+    只统计已有对应 tool 结果消息的调用。generate 阶段会把本轮刚生成的
+    assistant tool_calls 先追加进 chat_messages 再交给 run_tools 执行，
+    这些调用尚无结果，不能计入 seen，否则首轮调用会被全部误判为重复。
+    """
+    executed_ids: set[str] = {
+        msg["tool_call_id"]
+        for msg in messages
+        if msg.get("role") == "tool" and msg.get("tool_call_id")
+    }
+    seen: set[str] = set()
+    for msg in messages:
+        if msg.get("role") != "assistant":
+            continue
+        for tc in msg.get("tool_calls") or []:
+            if tc.get("id") not in executed_ids:
+                continue
+            fn = tc.get("function") or {}
+            name = fn.get("name") or ""
+            raw_args = fn.get("arguments") or "{}"
+            try:
+                args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+            except (json.JSONDecodeError, TypeError):
+                args = {}
+            seen.add(_call_signature(name, args))
+    return seen
 
 
 class AgentGraphFactory:
@@ -66,6 +120,44 @@ class AgentGraphFactory:
                 budget=settings.task_token_budget,
             )
             if not plan.allowed:
+                # P1 可靠性修复：预算耗尽时不再直接以空回答失败。若上文已有真实工具
+                # 证据，用"最小化上下文 + 证据摘要 + 禁用工具"做一次收尾生成，保证
+                # 用户拿到基于证据的回答；仅当连收尾都无法进行时才报错。
+                tool_digest = _compact_tool_digest(state["chat_messages"])
+                if tool_digest:
+                    fallback_messages = [
+                        {"role": "system", "content": state["chat_messages"][0]["content"]},
+                        {"role": "user", "content": (
+                            "请仅根据下面已取得的真实工具结果，直接给出最终回答，"
+                            "不要再调用任何工具，不要编造未取得的证据；若证据不足就如实说明。\n\n"
+                            "【已取得的证据摘要】\n" + tool_digest + "\n\n"
+                            "【用户问题】\n" + (state.get("question") or "")
+                        )},
+                    ]
+                    try:
+                        fallback = await provider.complete(
+                            fallback_messages, tools=None, tool_choice=None,
+                            max_tokens=min(max_tokens, 900), temperature=profile.runtime.temperature,
+                        )
+                        fb_text = (fallback.content or "").strip()
+                        if fb_text and not detect_tool_protocol_leak(fb_text):
+                            logger.warning("token 预算耗尽，已用证据摘要收尾作答：agent=%s", profile.id)
+                            return {
+                                "content": fb_text,
+                                "finish_reason": "budget_wrap_up",
+                                "tool_calls": [],
+                                "usage": {
+                                    "prompt_tokens": spent + fallback.usage.prompt_tokens,
+                                    "completion_tokens": usage_before.get("completion_tokens", 0)
+                                    + fallback.usage.completion_tokens,
+                                    "reasoning_tokens": fallback.usage.reasoning_tokens,
+                                },
+                                "model": fallback.model,
+                                "iterations": state.get("iterations", 0) + 1,
+                                "chat_messages": list(state["chat_messages"]),
+                            }
+                    except ModelError:
+                        pass
                 raise ModelError(
                     f"任务 token 预算不足，无法继续生成：{plan.reason}", kind="token_budget"
                 )
@@ -258,13 +350,26 @@ class AgentGraphFactory:
                         },
                     )
 
+            # P1 可靠性修复：同一任务内对相同工具+相同参数的重复调用不再真实执行，
+            # 以短提示回填，防止学情工具被反复调用耗尽 token 预算（实测 9/20 问无回答）。
+            seen = _seen_call_signatures(messages)
+            fresh_calls: list[dict[str, Any]] = []
+            duplicate_ids: set[str] = set()
+            for call in calls:
+                sig = _call_signature(call["name"], call.get("arguments") or {})
+                if sig in seen:
+                    duplicate_ids.add(call["id"])
+                else:
+                    seen.add(sig)
+                    fresh_calls.append(call)
+
             requests = [
                 ToolCallRequest(
                     id=call["id"],
                     name=call["name"],
                     arguments=call.get("arguments") or {},
                 )
-                for call in calls
+                for call in fresh_calls
             ]
             results = await tool_executor.execute_batch(
                 calls=requests,
@@ -272,9 +377,24 @@ class AgentGraphFactory:
                 context=context,
                 task_id=task_id,
                 conversation_id=conversation_id or None,
-            )
+            ) if requests else []
 
-            for call, result in zip(calls, results):
+            fresh_by_id = {call["id"]: (call, result) for call, result in zip(fresh_calls, results)}
+            for call in calls:
+                call_id = call["id"]
+                if call_id in duplicate_ids:
+                    logs.append({"tool": call["name"], "ok": True, "error": None,
+                                 "duration_ms": 0, "duplicate": True})
+                    messages.append({
+                        "role": "tool",
+                        "tool_call_id": call_id,
+                        "content": _DUPLICATE_TOOL_MESSAGE,
+                    })
+                    continue
+                pair = fresh_by_id.get(call_id)
+                if pair is None:
+                    continue
+                result = pair[1]
                 if call["name"] == "use_skill" and conversation_id:
                     skill_payload = result.result if isinstance(result.result, dict) else {}
                     evaluation = skill_payload.get("evaluation") or {}

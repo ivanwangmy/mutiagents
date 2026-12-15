@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from sqlalchemy import select
+
 from app.db.session import SessionLocal
-from app.models import Conversation, Course, User
+from app.models import Conversation, Course, CourseMember, User
 from app.security.roles import PLATFORM_ADMIN, STUDENT, TEACHER
 from app.services import learning_evidence_service, learning_service
 from app.services.mia_knowledge import current_conversation_id, resolve_current_user
@@ -87,6 +89,19 @@ async def _handler(arguments: dict[str, Any]) -> dict[str, Any]:
                 return _denied(
                     "学生只能查询自己的知识掌握证据。", "forbidden_scope"
                 )
+            # 修复（测试报告 P1-4）：学生只能查询自己已加入（在课）的课程证据，
+            # 与 learning_analytics_query 的成员校验保持一致。
+            membership = (
+                await session.execute(
+                    select(CourseMember.id).where(
+                        CourseMember.course_id == course_id,
+                        CourseMember.user_id == user.id,
+                        CourseMember.left_at.is_(None),
+                    )
+                )
+            ).scalar_one_or_none()
+            if membership is None:
+                return _denied("你不是该课程的在课成员，不能查询该课程证据。", "not_member")
             student_id = user.id
         elif user.role == TEACHER:
             if not student_id:

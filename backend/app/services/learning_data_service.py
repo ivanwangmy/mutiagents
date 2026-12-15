@@ -18,7 +18,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import (
@@ -26,6 +26,7 @@ from app.models import (
     CourseMember,
     EvidenceConceptLink,
     KnowledgeEvidence,
+    KnowledgePoint,
     LearningRecommendation,
     MessageLearningContext,
     StudentConceptState,
@@ -185,10 +186,18 @@ async def get_student_course_evidence(
 async def _visible_evidence_ids(
     db: AsyncSession, *, student_id: str, course_id: str
 ) -> set[str]:
-    """教师可见的证据 ID：来源消息归属可见性为 course/classroom，或无来源消息（测评等）。"""
+    """教师可见的证据 ID（fail-closed）：
+    - 无来源消息（测评/自述等结构化证据）：允许；
+    - 有来源消息但归属快照缺失/private/未知：一律排除；
+    - 归属快照为 course/classroom：允许。
+    """
     rows = (
         await db.execute(
-            select(KnowledgeEvidence.id, MessageLearningContext.conversation_visibility)
+            select(
+                KnowledgeEvidence.id,
+                KnowledgeEvidence.source_message_id,
+                MessageLearningContext.conversation_visibility,
+            )
             .outerjoin(
                 MessageLearningContext,
                 KnowledgeEvidence.source_message_id == MessageLearningContext.message_id,
@@ -200,9 +209,15 @@ async def _visible_evidence_ids(
         )
     ).all()
     allowed = set()
-    for eid, visibility in rows:
-        if visibility is None or visibility in TEACHER_VISIBLE:
+    for eid, source_message_id, visibility in rows:
+        if source_message_id is None:
+            # 无来源消息（教师录入测评等结构化证据）：结构性允许。
             allowed.add(eid)
+        elif visibility in TEACHER_VISIBLE:
+            # 有明确课程/课堂归属快照：允许。
+            allowed.add(eid)
+        # 其余（private / NULL 快照 / 未知可见性）一律 fail-closed 排除，
+        # 防止私聊或归属缺失的证据进入教师端课程学情。
     return allowed
 
 
@@ -306,6 +321,177 @@ async def get_course_concept_stats(
 
 
 # ---------------------------------------------------------------------------
+# 快照生成（P1 修复：让结论/趋势链路有真实生产者，且可追溯、不编造）
+# ---------------------------------------------------------------------------
+SNAPSHOT_ANALYSIS_VERSION = "snapshot-v1"
+SNAPSHOT_PROMPT_VERSION = "mia.md@2026-12-15"
+SNAPSHOT_MODEL_VERSION = "deterministic-rules"
+
+
+def _error_types_from_evidence(items: list[dict[str, Any]]) -> list[str]:
+    types: list[str] = []
+    for item in items:
+        detail = item.get("detail") or {}
+        preview = detail.get("error_preview") or detail.get("main_error_type")
+        if isinstance(preview, str) and preview.strip() and preview not in types:
+            types.append(preview.strip()[:60])
+        if item.get("correct") is False and "错误作答" not in types:
+            types.append("错误作答")
+    return types[:10]
+
+
+async def _course_point_total(db: AsyncSession, course_id: str) -> int:
+    return int(
+        (
+            await db.execute(
+                select(func.count(KnowledgePoint.id)).where(
+                    KnowledgePoint.course_id == course_id,
+                    KnowledgePoint.status == "approved",
+                )
+            )
+        ).scalar()
+        or 0
+    )
+
+
+async def refresh_student_snapshot(
+    db: AsyncSession, *, student_id: str, course_id: str
+) -> AnalyticsSnapshot | None:
+    """基于真实证据生成/复用学生学情快照；无证据则不生成（保持 data_insufficient）。
+
+    幂等：若现有最新快照的 evidence_ids 与当前证据完全一致，直接复用，不重复落库。
+    结论文本是确定性事实陈述，不含模型推断，所有数字来自 collect_evidence。
+    """
+    payload = await evidence_svc.collect_evidence(
+        db, student_id=student_id, course_id=course_id, refresh=False
+    )
+    items = payload.get("evidence") or []
+    if not items:
+        return None
+    evidence_ids = [i["id"] for i in items if i.get("id")]
+    concept_ids = [i["knowledge_point_id"] for i in items if i.get("knowledge_point_id")]
+
+    latest = (
+        await db.execute(
+            select(AnalyticsSnapshot)
+            .where(
+                AnalyticsSnapshot.scope == "student",
+                AnalyticsSnapshot.course_id == course_id,
+                AnalyticsSnapshot.student_id == student_id,
+            )
+            .order_by(AnalyticsSnapshot.generated_at.desc())
+            .limit(1)
+        )
+    ).scalar_one_or_none()
+    if latest is not None and list(latest.evidence_ids or []) == evidence_ids:
+        return latest
+
+    total_points = await _course_point_total(db, course_id)
+    coverage = round(len(set(concept_ids)) / total_points, 4) if total_points else 0.0
+    summary = payload.get("summary") or {}
+    verdict = summary.get("overall_label") or summary.get("overall_verdict") or "证据不足"
+    conclusion = (
+        f"截至本次分析，该学生在本课程有 {len(evidence_ids)} 条有效学习证据，"
+        f"覆盖 {len(set(concept_ids))} 个知识点；整体证据判定为“{verdict}”。"
+        "本结论由后端确定性规则生成，可按 evidence_ids 逐条追溯。"
+    )
+    return await create_snapshot(
+        db,
+        scope="student",
+        course_id=course_id,
+        student_id=student_id,
+        conclusion_text=conclusion,
+        evidence_ids=evidence_ids,
+        concept_ids=list(dict.fromkeys(concept_ids)),
+        student_count=1,
+        evidence_count=len(evidence_ids),
+        coverage_rate=coverage,
+        main_error_types=_error_types_from_evidence(items),
+        source_classrooms=[],
+        source_activities=sorted({i.get("evidence_type", "") for i in items if i.get("evidence_type")}),
+        analysis_version=SNAPSHOT_ANALYSIS_VERSION,
+        prompt_version=SNAPSHOT_PROMPT_VERSION,
+        model_version=SNAPSHOT_MODEL_VERSION,
+    )
+
+
+async def refresh_course_snapshot(
+    db: AsyncSession, *, course_id: str
+) -> AnalyticsSnapshot | None:
+    """汇总课程全体在课学生的真实证据生成课程快照；无证据则不生成。"""
+    member_ids = (
+        await db.execute(
+            select(CourseMember.user_id).where(
+                CourseMember.course_id == course_id,
+                CourseMember.left_at.is_(None),
+            )
+        )
+    ).scalars().all()
+    all_evidence_ids: list[str] = []
+    all_concept_ids: list[str] = []
+    all_errors: list[str] = []
+    all_activities: set[str] = set()
+    for sid in member_ids:
+        payload = await evidence_svc.collect_evidence(
+            db, student_id=sid, course_id=course_id, refresh=False
+        )
+        for item in payload.get("evidence") or []:
+            if item.get("id"):
+                all_evidence_ids.append(item["id"])
+            if item.get("knowledge_point_id"):
+                all_concept_ids.append(item["knowledge_point_id"])
+            if item.get("evidence_type"):
+                all_activities.add(item["evidence_type"])
+        for err in _error_types_from_evidence(payload.get("evidence") or []):
+            if err not in all_errors:
+                all_errors.append(err)
+    if not all_evidence_ids:
+        return None
+
+    latest = (
+        await db.execute(
+            select(AnalyticsSnapshot)
+            .where(
+                AnalyticsSnapshot.scope == "course",
+                AnalyticsSnapshot.course_id == course_id,
+                AnalyticsSnapshot.student_id.is_(None),
+            )
+            .order_by(AnalyticsSnapshot.generated_at.desc())
+            .limit(1)
+        )
+    ).scalar_one_or_none()
+    if latest is not None and set(latest.evidence_ids or []) == set(all_evidence_ids):
+        return latest
+
+    total_points = await _course_point_total(db, course_id)
+    coverage = round(len(set(all_concept_ids)) / total_points, 4) if total_points else 0.0
+    conclusion = (
+        f"本课程在课 {len(member_ids)} 人，当前累计 {len(all_evidence_ids)} 条有效学习证据，"
+        f"覆盖 {len(set(all_concept_ids))} 个知识点；常见错误线索："
+        f"{('、'.join(all_errors[:3]) if all_errors else '暂无')}。"
+        "本结论由后端确定性规则生成，可按 evidence_ids 逐条追溯。"
+    )
+    return await create_snapshot(
+        db,
+        scope="course",
+        course_id=course_id,
+        student_id=None,
+        conclusion_text=conclusion,
+        evidence_ids=all_evidence_ids,
+        concept_ids=list(dict.fromkeys(all_concept_ids)),
+        student_count=len(member_ids),
+        evidence_count=len(all_evidence_ids),
+        coverage_rate=coverage,
+        main_error_types=all_errors,
+        source_classrooms=[],
+        source_activities=sorted(all_activities),
+        analysis_version=SNAPSHOT_ANALYSIS_VERSION,
+        prompt_version=SNAPSHOT_PROMPT_VERSION,
+        model_version=SNAPSHOT_MODEL_VERSION,
+    )
+
+
+# ---------------------------------------------------------------------------
 # 趋势（基于快照，无真实历史则 data_insufficient）
 # ---------------------------------------------------------------------------
 async def get_learning_trends(
@@ -327,6 +513,13 @@ async def get_learning_trends(
         await require_course_owner(db, actor=actor, course_id=course_id)
     else:
         raise LearningDataAccessError("scope 必须为 student 或 course")
+
+    # P1 修复：读取趋势时若已有真实证据但尚无快照，先生成一条（幂等）。
+    if scope == "student":
+        await refresh_student_snapshot(db, student_id=student_id, course_id=course_id)
+    else:
+        await refresh_course_snapshot(db, course_id=course_id)
+    await db.flush()
 
     stmt = select(AnalyticsSnapshot).where(AnalyticsSnapshot.course_id == course_id)
     if student_id is not None:

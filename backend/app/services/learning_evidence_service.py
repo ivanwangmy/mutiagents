@@ -109,6 +109,8 @@ def _upsert(
     existing.confidence = row.confidence
     existing.occurred_at = row.occurred_at
     existing.detail = row.detail
+    if row.source_message_id is not None:
+        existing.source_message_id = row.source_message_id
     return existing
 
 
@@ -171,6 +173,8 @@ async def refresh_evidence(
                 confidence=CONFIDENCE_RULES["question_contact"],
                 source_table="learning_events",
                 source_id=str(event.id),
+                # P0 隐私修复：把来源消息带上，教师端才能按 visibility 排除私聊来源。
+                source_message_id=event.message_id,
                 occurred_at=as_utc(event.occurred_at) or utcnow(),
                 detail={
                     "question_preview": (event.evidence or {}).get("question_preview"),

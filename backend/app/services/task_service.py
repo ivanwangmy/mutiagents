@@ -69,6 +69,29 @@ async def create_task_and_message(
         session.add(user_message)
         await session.flush()
 
+        # P0 隐私修复：消息产生时写入归属快照，供教师端学情按 visibility 排除私聊。
+        # 局部导入避免与 learning_data_service 形成模块级循环依赖。
+        from app.models import MessageLearningContext
+        from app.services.learning_data_service import snapshot_message_context
+
+        visibility = getattr(conversation, "visibility", None)
+        effective_visibility = visibility if visibility is not None else "private"
+        student_id: str | None = None
+        if context_user_id:
+            user_row = await session.get(User, context_user_id)
+            if user_row is not None and user_row.role == STUDENT:
+                student_id = context_user_id
+        await snapshot_message_context(
+            session,
+            message_id=user_message.id,
+            sender_kind="user",
+            student_id=student_id,
+            course_id=getattr(conversation, "course_id", None),
+            classroom_session_id=getattr(conversation, "classroom_session_id", None),
+            visibility=effective_visibility,
+            source_kind="message",
+        )
+
         task = TaskExecution(
             conversation_id=conversation.id,
             user_message_id=user_message.id,
@@ -760,9 +783,11 @@ def _sse(event: str, data: dict) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
-async def stream_single_agent(conversation: Conversation, content: str) -> AsyncIterator[str]:
+async def stream_single_agent(
+    conversation: Conversation, content: str, context_user_id: str | None = None
+) -> AsyncIterator[str]:
     """单 Agent 流式回答（SSE）。每 token 来自真实模型流。"""
-    task, user_message = await create_task_and_message(conversation, content)
+    task, user_message = await create_task_and_message(conversation, content, context_user_id=context_user_id)
     agent_id = task.participating_agent_ids[0]
     profile = registry.get(agent_id)
 
