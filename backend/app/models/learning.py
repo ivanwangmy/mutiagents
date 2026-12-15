@@ -66,6 +66,9 @@ class LearningEvent(Base):
     task_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     event_type: Mapped[str] = mapped_column(String(32), nullable=False)
     source: Mapped[str] = mapped_column(String(16), default="system", nullable=False)
+    # 第二轮：PPT 页码快照与来源类型（课堂/讨论/测评）。
+    slide_index: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    source_kind: Mapped[str | None] = mapped_column(String(16), nullable=True)
     occurred_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
     )

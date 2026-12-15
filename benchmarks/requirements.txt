@@ -1,0 +1,10 @@
+# 推荐在 benchmarks/.venv 中安装（以 --system-site-packages 继承 backend 依赖）。
+# 以下仅列出评测脚本直接使用的轻量依赖；官方完整依赖见 upstream/mathtutorbench/requirements.txt。
+PyYAML>=6.0
+jinja2>=3.1.5
+tenacity>=9.0.0
+sacrebleu>=2.5.1
+scikit-learn>=1.6.1
+
+# 可选：运行 MathTutorBench 的 HuggingFace 任务或 Reward Model 时，
+# 建议在独立虚拟环境中安装官方 requirements.txt（含 datasets/torch/transformers）。

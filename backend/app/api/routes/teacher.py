@@ -160,6 +160,7 @@ async def create_design_discussion(
         course_id=course.id,
         created_by=ctx.user.id,
         purpose="design",
+        visibility="private",  # 第二轮：课程设计讨论仅创建者可见。
     )
     db.add(conversation)
     await db.flush()

@@ -5,9 +5,12 @@ import { api } from '../../services/api'
 import { useClassroomStore } from '../../store/classroom'
 import type {
   AssessmentRecord,
+  ConceptState,
   CourseLearningOverview,
+  MasteryLevel,
   StudentLearningOverview,
 } from '../../types/learning'
+import { MASTERY_LABELS } from '../../types/learning'
 import type { CourseMember, CourseSummary } from '../../types/user'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
@@ -47,7 +50,14 @@ export function LearningInsightsPanel({
 }) {
   const [days, setDays] = useState(30)
   const [student, setStudent] = useState<StudentLearningOverview | null>(null)
+  const [conceptStates, setConceptStates] = useState<ConceptState[]>([])
   const [teacher, setTeacher] = useState<CourseLearningOverview | null>(null)
+  const [conceptStats, setConceptStats] = useState<Record<string, {
+    levels: Record<string, number>
+    evidence_count: number
+    student_count: number
+  }> | null>(null)
+  const [coverage, setCoverage] = useState<{ enrolled: number; withEvidence: number } | null>(null)
   const [assessments, setAssessments] = useState<AssessmentRecord[]>([])
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
@@ -71,14 +81,26 @@ export function LearningInsightsPanel({
     setError(null)
     try {
       if (isOwner) {
-        const [overview, list] = await Promise.all([
+        const [overview, list, statsRes, evidenceRes] = await Promise.all([
           api.courseLearningOverview(course.id, days),
           api.listAssessments(course.id),
+          api.analyticsCourseConceptStats(course.id).catch(() => null),
+          api.analyticsCourseEvidence(course.id).catch(() => null),
         ])
         setTeacher(overview)
         setAssessments(list.assessments)
+        setConceptStats(statsRes?.concepts ?? null)
+        setCoverage({
+          enrolled: overview.member_count ?? 0,
+          withEvidence: evidenceRes?.student_count ?? 0,
+        })
       } else {
-        setStudent(await api.myLearningOverview({ days, course_id: course.id }))
+        const [overview, states] = await Promise.all([
+          api.myLearningOverview({ days, course_id: course.id }),
+          api.analyticsMyConceptStates(course.id).catch(() => [] as ConceptState[]),
+        ])
+        setStudent(overview)
+        setConceptStates(states)
       }
     } catch (err) {
       setError(errorText(err, '学情加载失败'))
@@ -97,7 +119,12 @@ export function LearningInsightsPanel({
     try {
       await useClassroomStore
         .getState()
-        .startConversation(['mia'], `${course.name} · 课程问答`, course.id)
+        .startConversation(
+          ['mia'],
+          isOwner ? `${course.name} · 课程学情分析` : `${course.name} · 个人学情分析`,
+          course.id,
+          isOwner ? '课程学情分析' : '个人学情分析',
+        )
       navigate('/discussions')
     } catch (err) {
       setError(errorText(err, '课程问答创建失败'))
@@ -287,6 +314,36 @@ export function LearningInsightsPanel({
               </p>
             ) : null}
 
+            <section className="rounded-lg border border-border p-3">
+              <h4 className="text-sm font-medium">知识点掌握地图</h4>
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                状态来自独立作答与多次证据综合判定，不因一次错误或一次正确下结论。
+              </p>
+              {conceptStates.length === 0 ? (
+                <p className="mt-2 text-xs text-muted-foreground">暂无足够证据形成知识点状态。</p>
+              ) : (
+                <ul className="mt-2 space-y-2">
+                  {conceptStates.map((cs, idx) => {
+                    const level = (cs.mastery_level in MASTERY_LABELS ? cs.mastery_level : 'not_assessed') as MasteryLevel
+                    const reason = cs.state_reason?.why as string | undefined
+                    return (
+                      <li key={cs.knowledge_point_id ?? `point-${idx}`} className="rounded border border-border px-3 py-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-medium">知识点 {cs.knowledge_point_id?.slice(0, 8) ?? '未匹配'}</span>
+                          <Badge variant={level === 'proficient' ? 'success' : level === 'needs_support' ? 'danger' : level === 'developing' ? 'info' : level === 'emerging' ? 'warning' : 'neutral'}>
+                            {MASTERY_LABELS[level]}
+                          </Badge>
+                        </div>
+                        <p className="mt-1 text-[11px] text-muted-foreground">
+                          {reason ?? '判定依据未记录'} · {cs.evidence_count} 条证据 · 独立 {cs.independent_count} 次
+                        </p>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+            </section>
+
             <div className="grid gap-4 lg:grid-cols-2">
               <section className="space-y-2">
                 <h4 className="text-sm font-medium">反复出现的疑问</h4>
@@ -441,6 +498,64 @@ export function LearningInsightsPanel({
                 {teacher.message ?? '数据不足，暂不展示统计。'}
               </p>
             ) : null}
+
+            <div className="flex justify-end">
+              <Button size="sm" variant="outline" onClick={() => void startCourseChat()} disabled={startingChat}>
+                <MessageSquare className="mr-1 h-3.5 w-3.5" />和 Mia 讨论课程学情
+              </Button>
+            </div>
+
+            {coverage ? (
+              <section className="rounded-lg border border-border p-3 text-xs">
+                <h4 className="text-sm font-medium">数据覆盖率</h4>
+                <p className="mt-1 text-muted-foreground">
+                  课程成员 {coverage.enrolled} 人 · 有足够证据可分析 {coverage.withEvidence} 人
+                  {coverage.enrolled > 0
+                    ? ` · 覆盖率 ${Math.round((coverage.withEvidence / coverage.enrolled) * 100)}%`
+                    : ''}
+                </p>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  未产生足够证据的学生不计入掌握/不掌握比例，也不被判定为学习困难。
+                </p>
+              </section>
+            ) : null}
+
+            <section className="rounded-lg border border-border p-3">
+              <h4 className="text-sm font-medium">知识点掌握分布（基于真实证据）</h4>
+              <p className="mt-1 text-[11px] text-muted-foreground">每行一个知识点，按五值状态统计人数；证据不足者单列不计入比例。</p>
+              {!conceptStats || Object.keys(conceptStats).length === 0 ? (
+                <p className="mt-2 text-xs text-muted-foreground">暂无足够证据形成知识点状态分布。</p>
+              ) : (
+                <div className="mt-2 overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="border-b border-border text-left text-muted-foreground">
+                        <th className="py-1.5 pr-3">知识点</th>
+                        <th className="py-1.5 pr-3">掌握较好</th>
+                        <th className="py-1.5 pr-3">正在形成</th>
+                        <th className="py-1.5 pr-3">初步接触</th>
+                        <th className="py-1.5 pr-3">需要支持</th>
+                        <th className="py-1.5 pr-3">暂无法判断</th>
+                        <th className="py-1.5">证据</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {Object.entries(conceptStats).map(([pid, s]) => (
+                        <tr key={pid} className="border-b border-border/60">
+                          <td className="py-1.5 pr-3 font-mono">{pid.slice(0, 10)}</td>
+                          <td className="py-1.5 pr-3">{s.levels?.proficient ?? 0}</td>
+                          <td className="py-1.5 pr-3">{s.levels?.developing ?? 0}</td>
+                          <td className="py-1.5 pr-3">{s.levels?.emerging ?? 0}</td>
+                          <td className="py-1.5 pr-3">{s.levels?.needs_support ?? 0}</td>
+                          <td className="py-1.5 pr-3">{s.levels?.not_assessed ?? 0}</td>
+                          <td className="py-1.5">{s.evidence_count}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
 
             <div className="grid gap-4 lg:grid-cols-2">
               <section className="space-y-2">

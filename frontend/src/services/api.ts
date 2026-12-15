@@ -45,8 +45,12 @@ import type {
 import type {
   AssessmentRecord,
   AssessmentResultRecord,
+  CourseEvidenceBundle,
   CourseLearningOverview,
+  CrossCourseAnalytics,
   LearningEventItem,
+  LearningTrend,
+  ConceptState,
   StudentAssessmentItem,
   StudentLearningOverview,
 } from '../types/learning'
@@ -619,6 +623,43 @@ export const api = {
   assessmentResults: (assessmentId: string) =>
     request<{ assessment: AssessmentRecord; results: AssessmentResultRecord[] }>(
       `/api/assessments/${assessmentId}/results`,
+    ),
+
+  // ---------- 统一学情数据底座（第二/三轮） ----------
+  analyticsMyEvidence: (courseId: string, days = 180) =>
+    request<CourseEvidenceBundle>(
+      `/api/learning-analytics/me/evidence?course_id=${encodeURIComponent(courseId)}&days=${days}`,
+    ),
+  analyticsMyConceptStates: (courseId: string) =>
+    request<ConceptState[]>(
+      `/api/learning-analytics/me/concept-states?course_id=${encodeURIComponent(courseId)}`,
+    ),
+  analyticsMyAllCourses: () =>
+    request<CrossCourseAnalytics>('/api/learning-analytics/me/all-courses'),
+  analyticsMyTrends: (courseId: string, limit = 20) =>
+    request<LearningTrend>(
+      `/api/learning-analytics/me/trends?course_id=${encodeURIComponent(courseId)}&limit=${limit}`,
+    ),
+
+  // ---------- 教师端统一学情（第五轮） ----------
+  analyticsCourseConceptStats: (courseId: string) =>
+    request<{
+      course_id: string
+      concepts: Record<string, {
+        levels: Record<string, number>
+        evidence_count: number
+        student_count: number
+      }>
+    }>(`/api/learning-analytics/courses/${encodeURIComponent(courseId)}/concept-stats`),
+  analyticsCourseEvidence: (courseId: string) =>
+    request<{
+      course_id: string
+      student_count: number
+      students: Record<string, CourseEvidenceBundle>
+    }>(`/api/learning-analytics/courses/${encodeURIComponent(courseId)}/evidence`),
+  analyticsCourseTrends: (courseId: string, limit = 20) =>
+    request<LearningTrend>(
+      `/api/learning-analytics/courses/${encodeURIComponent(courseId)}/trends?limit=${limit}`,
     ),
 
   listExperiences: (agentId: string, status?: string) => {

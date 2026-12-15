@@ -1,0 +1,23 @@
+agents:
+  - id: alex
+    name: Alex
+    role: teacher
+    official_teaching_scores: true
+  - id: mia
+    name: Mia
+    role: assistant
+    official_teaching_scores: true
+  - id: ethan
+    name: Ethan
+    role: student
+    official_teaching_scores: false
+
+adapter:
+  mode: backend_registry_direct
+  use_real_system_prompt: true
+  use_real_runtime_model: true
+  tool_loop_enabled: false
+  memory_retrieval_enabled: false
+  production_db_writes: false
+  response_source: app.model.registry.model_registry.complete
+  prompt_source: app.agents.registry.AgentRegistry.system_prompt

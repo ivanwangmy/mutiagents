@@ -16,6 +16,7 @@ from app.db.session import SessionLocal, get_session
 from app.events import TERMINAL_EVENT_TYPES, TERMINAL_TASK_STATUSES, event_broker
 from app.memory.experience import experience_manager
 from app.models import (
+    ClassroomParticipant,
     Conversation,
     Course,
     CourseMember,
@@ -142,6 +143,112 @@ def _guard_design_conversation(
         )
 
 
+async def _is_active_course_member(
+    session: AsyncSession, course_id: str, user_id: str
+) -> bool:
+    """用户是否为课程在籍成员（未退课）。"""
+    row = (
+        await session.execute(
+            select(CourseMember.id).where(
+                CourseMember.course_id == course_id,
+                CourseMember.user_id == user_id,
+                CourseMember.left_at.is_(None),
+            )
+        )
+    ).scalar_one_or_none()
+    return row is not None
+
+
+async def _is_classroom_participant(
+    session: AsyncSession, classroom_session_id: str, user_id: str
+) -> bool:
+    """用户是否为课堂参与者（含已退出但属于该课堂的历史记录）。"""
+    row = (
+        await session.execute(
+            select(ClassroomParticipant.id).where(
+                ClassroomParticipant.classroom_session_id == classroom_session_id,
+                ClassroomParticipant.user_id == user_id,
+            )
+        )
+    ).scalar_one_or_none()
+    return row is not None
+
+
+async def _guard_visibility(
+    conversation: Conversation,
+    optional_session: AuthenticatedSession | None,
+    session: AsyncSession,
+) -> None:
+    """会话可见性服务端鉴权（fail-closed）。
+
+    核心原则：任何会话读取端点都不得仅凭会话 ID 放行；必须服务端校验当前
+    登录用户与会话的归属/课程关系。visibility 语义：
+      - private：仅创建者本人可访问；教师角色不自动获得访问权。
+      - course：课程公共讨论，仅创建者、课程负责教师、在籍课程成员可访问。
+      - classroom：课堂讨论，仅创建者、课程负责教师、在籍课程成员、
+        该课堂参与者可访问。
+      - NULL（历史 purpose=chat 会话）：fail-closed，一律按 private 处理，
+        不得沿用旧的“默认开放”行为（防止历史私人讨论被任意持 ID 者读取）。
+      - 其它未知取值：fail-closed，一律拒绝。
+    未登录用户在所有情况下均被拒绝（401）。
+    """
+    user = optional_session.user if optional_session else None
+    if user is None:
+        raise HTTPException(status_code=401, detail="需要登录才能访问该会话")
+
+    user_id = user.id
+    visibility = conversation.visibility
+    created_by = conversation.created_by
+
+    # NULL 历史会话按 private 处理；private 与未知取值均仅创建者可见。
+    effective = visibility if visibility is not None else "private"
+    if effective in {"private", "course", "classroom"}:
+        if created_by is not None and user_id == created_by:
+            return
+    # 未知取值落到下方 fail-closed。
+
+    if effective == "course" and conversation.course_id:
+        course = await session.get(Course, conversation.course_id)
+        if course is not None and course.deleted_at is None:
+            if course.teacher_id == user_id or await _is_active_course_member(
+                session, course.id, user_id
+            ):
+                return
+        raise HTTPException(status_code=403, detail="无权访问该课程讨论")
+
+    if effective == "classroom" and conversation.course_id:
+        course = await session.get(Course, conversation.course_id)
+        permitted = False
+        if course is not None and course.deleted_at is None:
+            permitted = course.teacher_id == user_id or await _is_active_course_member(
+                session, course.id, user_id
+            )
+        if not permitted and conversation.classroom_session_id:
+            permitted = await _is_classroom_participant(
+                session, conversation.classroom_session_id, user_id
+            )
+        if permitted:
+            return
+        raise HTTPException(status_code=403, detail="无权访问该课堂讨论")
+
+    if effective == "private":
+        raise HTTPException(status_code=403, detail="该讨论为私人讨论，仅创建者可访问")
+
+    # visibility 为未知取值：fail-closed。
+    raise HTTPException(status_code=403, detail="无法确定该会话可见性，已拒绝访问")
+
+
+def _infer_visibility(conversation: Conversation) -> str:
+    """创建时推断可见性：课堂>课程>私人；design 归私人。"""
+    if conversation.purpose == "design":
+        return "private"
+    if conversation.classroom_session_id:
+        return "classroom"
+    if conversation.course_id:
+        return "course"
+    return "private"
+
+
 @router.post("", response_model=ConversationSummary, status_code=201)
 async def create_conversation(
     payload: ConversationCreate,
@@ -157,10 +264,13 @@ async def create_conversation(
     # 记录创建者，供各 Agent 按当前用户权限检索课程知识；未登录时保持空。
     if optional_session is not None:
         conversation.created_by = optional_session.user.id
-        await session.commit()
-        # commit 会使 ORM 对象属性过期；_summary 随后会同步序列化（model_validate），
-        # 必须先刷新以避免在非 greenlet 上下文中触发懒加载（MissingGreenlet）。
-        await session.refresh(conversation)
+    # 第二轮：写入可见性。课堂会话由 classroom_service 创建时已带 classroom_session_id，
+    # 这里对所有新建会话统一推断，确保私人自由讨论默认 private。
+    conversation.visibility = _infer_visibility(conversation)
+    await session.commit()
+    # commit 会使 ORM 对象属性过期；_summary 随后会同步序列化（model_validate），
+    # 必须先刷新以避免在非 greenlet 上下文中触发懒加载（MissingGreenlet）。
+    await session.refresh(conversation)
     await event_broker.emit(
         "conversation_started",
         conversation_id=conversation.id,
@@ -182,12 +292,16 @@ async def list_conversations(
     conversations = await conversation_service.list_conversations(
         session, created_by=user_id if mine else None
     )
-    visible = [
-        conversation
-        for conversation in conversations
-        if conversation.purpose != "design"
-        or (user_id is not None and conversation.created_by == user_id)
-    ]
+    # 列表端点与详情端点使用同一套服务端鉴权：逐条按可见性判定，
+    # 不可见会话直接跳过（而非抛错中断整页），NULL 历史会话同样 fail-closed。
+    visible: list[Conversation] = []
+    for conversation in conversations:
+        try:
+            _guard_design_conversation(conversation, optional_session)
+            await _guard_visibility(conversation, optional_session, session)
+        except HTTPException:
+            continue
+        visible.append(conversation)
     return [await _summary(session, c) for c in visible]
 
 
@@ -201,6 +315,7 @@ async def get_conversation(
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(conversation, optional_session)
+    await _guard_visibility(conversation, optional_session, session)
     messages = await conversation_service.list_messages(session, conversation_id)
     active = await session.execute(
         select(TaskExecution.id)
@@ -251,6 +366,7 @@ async def conversation_events(
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(conversation, ctx)
+    await _guard_visibility(conversation, ctx, session)
 
     if task_id is not None:
         task = await session.get(TaskExecution, task_id)
@@ -347,6 +463,7 @@ async def update_conversation(
     if existing is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(existing, optional_session)
+    await _guard_visibility(existing, optional_session, session)
     try:
         conversation = await conversation_service.update_conversation(
             session, conversation_id, payload
@@ -368,6 +485,7 @@ async def delete_conversation(
     if existing is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(existing, optional_session)
+    await _guard_visibility(existing, optional_session, session)
     deleted = await conversation_service.delete_conversation(session, conversation_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="对话不存在")
@@ -385,6 +503,7 @@ async def list_messages(
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(conversation, optional_session)
+    await _guard_visibility(conversation, optional_session, session)
     messages = await conversation_service.list_messages(session, conversation_id, limit=limit, before=before)
     return [conversation_service.to_message_out(message) for message in messages]
 
@@ -400,6 +519,7 @@ async def send_message(
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(conversation, optional_session)
+    await _guard_visibility(conversation, optional_session, session)
     await classroom_service.assert_can_post(
         session, conversation, optional_session.user if optional_session else None
     )
@@ -442,6 +562,7 @@ async def submit_feedback(
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(conversation, optional_session)
+    await _guard_visibility(conversation, optional_session, session)
 
     agent_id = payload.agent_id
     if payload.message_id:
@@ -501,6 +622,7 @@ async def send_message_stream(
     if conversation is None:
         raise HTTPException(status_code=404, detail="对话不存在")
     _guard_design_conversation(conversation, optional_session)
+    await _guard_visibility(conversation, optional_session, session)
     await classroom_service.assert_can_post(
         session, conversation, optional_session.user if optional_session else None
     )

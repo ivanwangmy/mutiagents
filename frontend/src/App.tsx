@@ -7,6 +7,7 @@ import {
   matchCourseId,
   matchDesignRoute,
   matchInsightsRoute,
+  matchLearningRoute,
   matchPresentationRoute,
   matchSessionRoute,
   navigate,
@@ -20,6 +21,7 @@ import { CourseDetailPage } from './pages/CourseDetailPage'
 import { CourseInsightsPage } from './pages/CourseInsightsPage'
 import { CoursesPage } from './pages/CoursesPage'
 import { LoginPage } from './pages/LoginPage'
+import { StudentLearningPage } from './pages/StudentLearningPage'
 import { PasswordGatePage } from './pages/PasswordGatePage'
 import { PresentationReaderPage } from './pages/PresentationReaderPage'
 import { ProfilePage } from './pages/ProfilePage'
@@ -84,6 +86,10 @@ export default function App() {
   const insightsRoute = matchInsightsRoute(pathname)
   if (insightsRoute) {
     return <CourseInsightsPage key={insightsRoute.courseId} courseId={insightsRoute.courseId} />
+  }
+
+  if (matchLearningRoute(pathname) && user.role === 'student') {
+    return <StudentLearningPage />
   }
 
   const courseId = matchCourseId(pathname)

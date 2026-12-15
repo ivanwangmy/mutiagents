@@ -22,6 +22,13 @@ from app.models.learning import (
     LearningAccessLog,
     LearningEvent,
 )
+from app.models.learning_analytics import (
+    AnalyticsSnapshot,
+    EvidenceConceptLink,
+    LearningRecommendation,
+    MessageLearningContext,
+    StudentConceptState,
+)
 from app.models.memory import AgentExperience, AgentMemory, UserFeedback
 from app.models.organization import College, Major, School, User
 from app.models.resource import Presentation, RenderJob, Slide, StoredFile
@@ -71,6 +78,11 @@ __all__ = [
     "AgentMemory",
     "AgentExperience",
     "UserFeedback",
+    "AnalyticsSnapshot",
+    "EvidenceConceptLink",
+    "LearningRecommendation",
+    "MessageLearningContext",
+    "StudentConceptState",
     "Presentation",
     "RenderJob",
     "School",

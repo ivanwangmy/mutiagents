@@ -49,6 +49,11 @@ class Conversation(Base, TimestampMixin):
     )
     # 自由讨论主题（如「个人学情分析」「课程知识讨论」）；课堂对话与旧会话可为空。
     topic: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    # 可见性（第二轮）：private / course / classroom。NULL（历史会话）按 private 处理。
+    # 服务端所有会话读取端点必须据此过滤，防止私人自由讨论默认暴露给教师。
+    visibility: Mapped[str | None] = mapped_column(
+        String(16), nullable=True, index=True
+    )
 
 
 class ConversationParticipant(Base):

@@ -147,3 +147,79 @@ export const EVENT_TYPE_LABELS: Record<string, string> = {
   homework_result: '作业结果',
   member_joined: '加入课程',
 }
+
+// ---------- 统一学情数据底座（第二/三轮） ----------
+export type MasteryLevel =
+  | 'not_assessed'
+  | 'emerging'
+  | 'developing'
+  | 'proficient'
+  | 'needs_support'
+
+export interface ConceptState {
+  knowledge_point_id: string | null
+  mastery_level: MasteryLevel
+  confidence: number
+  evidence_count: number
+  positive_count: number
+  negative_count: number
+  independent_count: number
+  last_analyzed_at: string | null
+  state_reason: Record<string, unknown>
+}
+
+export interface AnalyticsSnapshot {
+  id: string
+  scope: 'student' | 'course'
+  course_id: string
+  student_id: string | null
+  conclusion: string | null
+  evidence_ids: string[]
+  concept_ids: string[]
+  student_count: number
+  evidence_count: number
+  coverage_rate: number
+  main_error_types: string[]
+  source_classrooms: string[]
+  source_activities: string[]
+  generated_at: string | null
+  analysis_version: string | null
+  prompt_version: string | null
+  model_version: string | null
+  data_insufficient: boolean
+}
+
+export interface LearningTrend {
+  scope: 'student' | 'course'
+  course_id: string
+  data_insufficient: boolean
+  snapshots: AnalyticsSnapshot[]
+}
+
+export interface CourseEvidenceBundle {
+  student_id: string
+  course_id: string
+  items: Record<string, unknown>[]
+  total: number
+  data_insufficient?: boolean
+  [key: string]: unknown
+}
+
+export interface CrossCourseAnalytics {
+  student_id: string
+  course_count: number
+  courses: Record<string, {
+    items: Record<string, unknown>[]
+    total: number
+    data_insufficient?: boolean
+    [key: string]: unknown
+  }>
+}
+
+export const MASTERY_LABELS: Record<MasteryLevel, string> = {
+  not_assessed: '暂无法判断',
+  emerging: '初步接触',
+  developing: '正在形成',
+  proficient: '掌握较好',
+  needs_support: '需要支持',
+}

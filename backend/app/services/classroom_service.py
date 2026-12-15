@@ -142,6 +142,7 @@ async def get_or_create_session_conversation(
         course_id=session.course_id,
         classroom_session_id=session.id,
         created_by=session.teacher_id,
+        visibility="classroom",  # 第二轮：课堂对话明确标记，教师与学生可回看。
     )
     db.add(conversation)
     await db.flush()

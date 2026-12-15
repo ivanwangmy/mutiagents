@@ -124,6 +124,16 @@ class KnowledgeEvidence(Base):
     confidence: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     source_table: Mapped[str] = mapped_column(String(32), nullable=False)
     source_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    # 第二轮扩展：三类证据分层与来源归因（均 nullable，历史行保持兼容）。
+    evidence_layer: Mapped[str | None] = mapped_column(String(16), nullable=True)  # behavior/process/outcome
+    learning_signal: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    evidence_quality: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    source_type: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    analysis_version: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    assistance_context: Mapped[str | None] = mapped_column(String(16), nullable=True)  # independent/after_hint/paraphrased/agent_generated
+    source_message_id: Mapped[str | None] = mapped_column(
+        ForeignKey("messages.id", ondelete="SET NULL"), nullable=True
+    )
     occurred_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
     )

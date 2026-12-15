@@ -38,3 +38,7 @@ Thumbs.db
 *.log
 logs/
 .tmp/
+
+# Benchmark 生成物（源码保留，运行产物不入库）
+benchmarks/results/
+benchmarks/upstream/

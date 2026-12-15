@@ -11,6 +11,8 @@ from app.api.routes import (
     experiences,
     knowledge,
     learning,
+    learning_analytics,
+    learning_extraction,
     memories,
     presentations,
     system,
@@ -35,6 +37,8 @@ api_router.include_router(presentations.router)
 api_router.include_router(classroom.router)
 api_router.include_router(learning.router)
 api_router.include_router(learning.admin_router)
+api_router.include_router(learning_analytics.router)
+api_router.include_router(learning_extraction.router)
 api_router.include_router(agents.router)
 api_router.include_router(memories.router)
 api_router.include_router(experiences.router)

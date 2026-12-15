@@ -1,0 +1,53 @@
+seed: 20261214
+phase2_sample_limit: 5
+smoke_sample_limit: 1
+full_run_requires_cost_approval: true
+
+upstream:
+  mrbench: upstream/mrbench
+  mathtutorbench: upstream/mathtutorbench
+
+mrbench:
+  dataset: MRBench/MRBench_V1.json
+  supported_mode: generation_only
+  official_auto_scoring: false
+  dimensions:
+    - Mistake_Identification
+    - Mistake_Location
+    - Revealing_of_the_Answer
+    - Providing_Guidance
+    - Actionability
+    - Coherence
+    - Tutor_Tone
+    - Humanlikeness
+
+mathtutorbench:
+  local_configs:
+    - pedagogy_following.yaml
+    - pedagogy_following_hard.yaml
+    - scaffolding_generation.yaml
+    - scaffolding_generation_hard.yaml
+  unavailable_configs:
+    - mistake_correction.yaml
+    - mistake_location.yaml
+    - student_solution_correctness.yaml
+    - problem_solving.yaml
+    - socratic_questioning.yaml
+  reward_model:
+    status: not_run
+    reason: 需要 GPU 与 HuggingFace 模型下载，且本轮未获高成本运行授权
+
+ethan:
+  cases: datasets/ethan_role_cases.jsonl
+  categories:
+    - Student Perspective
+    - Question Quality
+    - Critical Thinking
+    - Knowledge Exploration
+    - Role Consistency
+  min_cases_per_category: 10
+
+results:
+  raw: results/raw
+  processed: results/processed
+  reports: results/reports

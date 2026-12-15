@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
+  BarChart3,
   BookOpen,
   Bot,
   ChevronDown,
@@ -48,6 +49,14 @@ function navItems(role: UserRole): NavItem[] {
   ]
   if (role === 'platform_admin') {
     return [{ label: '管理后台', path: '/admin', icon: <ShieldCheck /> }, ...items]
+  }
+  if (role === 'student') {
+    // 第四轮：学生个人跨课程整体学情入口。
+    return [
+      { label: '首页', path: '/', icon: <LayoutDashboard /> },
+      { label: '整体学情', path: '/learning', icon: <BarChart3 /> },
+      ...items,
+    ]
   }
   return [{ label: '首页', path: '/', icon: <LayoutDashboard /> }, ...items]
 }

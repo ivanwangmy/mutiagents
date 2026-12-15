@@ -46,3 +46,7 @@ export function matchInsightsRoute(pathname: string): { courseId: string } | nul
   const matched = /^\/courses\/([^/]+)\/insights$/.exec(pathname)
   return matched ? { courseId: matched[1] } : null
 }
+
+export function matchLearningRoute(pathname: string): boolean {
+  return pathname === '/learning'
+}
