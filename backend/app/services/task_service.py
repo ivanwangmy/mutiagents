@@ -3,9 +3,11 @@ from __future__ import annotations
 import asyncio
 import json
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.discussion import DiscussionRunner
 from app.agents.executor import AgentExecutor
@@ -41,6 +43,16 @@ executor = AgentExecutor()
 _running: dict[str, asyncio.Task] = {}
 
 
+@asynccontextmanager
+async def _session_scope(db: AsyncSession | None = None) -> AsyncIterator[AsyncSession]:
+    """允许调用方传入已有 session；缺省时保持原有 SessionLocal 行为。"""
+    if db is not None:
+        yield db
+        return
+    async with SessionLocal() as session:
+        yield session
+
+
 class TaskConflictError(RuntimeError):
     pass
 
@@ -49,6 +61,7 @@ async def create_task_and_message(
     conversation: Conversation,
     content: str,
     context_user_id: str | None = None,
+    db: AsyncSession | None = None,
 ) -> tuple[TaskExecution, Message]:
     """创建用户消息与任务记录，支持 1–3 个 Agent 参与者。
 
@@ -58,7 +71,7 @@ async def create_task_and_message(
     if not 1 <= len(agent_ids) <= 3:
         raise TaskConflictError("参与者数量必须在 1 到 3 之间")
 
-    async with SessionLocal() as session:
+    async with _session_scope(db) as session:
         user_message = Message(
             conversation_id=conversation.id,
             sender_type="user",
@@ -106,10 +119,16 @@ async def create_task_and_message(
         return task, user_message
 
 
-def start_task(task_id: str, resume: bool = False) -> None:
+def start_task(
+    task_id: str,
+    resume: bool = False,
+    explicit_classroom_context: dict | None = None,
+) -> None:
     if task_id in _running:
         return
-    task = asyncio.create_task(run_task(task_id, resume=resume))
+    task = asyncio.create_task(
+        run_task(task_id, resume=resume, explicit_classroom_context=explicit_classroom_context)
+    )
     _running[task_id] = task
     task.add_done_callback(lambda _t: _running.pop(task_id, None))
 
@@ -140,13 +159,20 @@ async def _load_task(session, task_id: str) -> TaskExecution | None:
     return await session.get(TaskExecution, task_id)
 
 
-async def run_task(task_id: str, resume: bool = False) -> None:
+async def run_task(
+    task_id: str, resume: bool = False, explicit_classroom_context: dict | None = None
+) -> None:
     from app.model.diagnostics import capture_model_calls
     from app.core.knowledge_trace import capture_knowledge_calls
 
     with capture_model_calls() as attempts, capture_knowledge_calls() as knowledge:
         try:
-            await _run_task_with_diagnostics(task_id, resume)
+            if explicit_classroom_context is None:
+                await _run_task_with_diagnostics(task_id, resume)
+            else:
+                await _run_task_with_diagnostics(
+                    task_id, resume, explicit_classroom_context=explicit_classroom_context
+                )
         finally:
             if attempts or knowledge.calls:
                 try:
@@ -169,7 +195,9 @@ async def run_task(task_id: str, resume: bool = False) -> None:
                                    task_id, len(attempts), type(exc).__name__)
 
 
-async def _run_task_with_diagnostics(task_id: str, resume: bool = False) -> None:
+async def _run_task_with_diagnostics(
+    task_id: str, resume: bool = False, explicit_classroom_context: dict | None = None
+) -> None:
     multi: (
         tuple[
             str,
@@ -213,7 +241,9 @@ async def _run_task_with_diagnostics(task_id: str, resume: bool = False) -> None
         classroom_ctx: ClassroomContext | None = None
         ctx_block: str | None = None
         ctx_pages: set[int] | None = None
-        if conversation.classroom_session_id:
+        if explicit_classroom_context:
+            classroom_ctx = ClassroomContext.from_dict(explicit_classroom_context)
+        elif conversation.classroom_session_id:
             if resume and task.classroom_context:
                 classroom_ctx = ClassroomContext.from_dict(task.classroom_context)
             else:
@@ -223,12 +253,12 @@ async def _run_task_with_diagnostics(task_id: str, resume: bool = False) -> None
                     question,
                     viewer_user_id=task.context_user_id,
                 )
-            if classroom_ctx is not None:
-                if not (resume and task.classroom_context):
-                    task.classroom_context = classroom_ctx.to_dict()
-                    await session.commit()
-                ctx_block = render_context_block(classroom_ctx)
-                ctx_pages = set(classroom_ctx.available_pages)
+        if classroom_ctx is not None:
+            if explicit_classroom_context or not (resume and task.classroom_context):
+                task.classroom_context = classroom_ctx.to_dict()
+                await session.commit()
+            ctx_block = render_context_block(classroom_ctx)
+            ctx_pages = set(classroom_ctx.available_pages)
         elif conversation.purpose == "design" and conversation.course_id:
             # 课程设计讨论：注入真实课程事实与教师模式约束，不做课件页码门控。
             design_ctx = await build_course_design_context(session, conversation)

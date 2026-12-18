@@ -1,5 +1,6 @@
 from app.models.agent import Agent, AgentConfigModel, AgentSkill, AgentToolPermission
 from app.models.auth import SystemBootstrapState, UserSession
+from app.models.benchmark import BenchmarkEnvironment
 from app.models.classroom import ClassroomEvent, ClassroomParticipant, ClassroomSession
 from app.models.conversation import Conversation, ConversationParticipant, Message
 from app.models.course import Course, CourseInvitation, CourseMember
@@ -49,6 +50,7 @@ __all__ = [
     "AgentToolPermission",
     "Assessment",
     "AssessmentResult",
+    "BenchmarkEnvironment",
     "ClassroomParticipant",
     "ClassroomSession",
     "ClassroomEvent",

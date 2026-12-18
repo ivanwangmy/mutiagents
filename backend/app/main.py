@@ -14,6 +14,7 @@ from app.core.logging import get_logger, setup_logging
 from app.db.session import SessionLocal, init_db
 from app.events import event_broker
 from app.memory.runtime import memory_runtime
+from app.security.benchmark_guard import validate_benchmark_database_url
 from app.security.sessions import cleanup_sessions
 from app.services.bootstrap import initialize_admin_from_env
 from app.skills.registry import skills_registry
@@ -41,6 +42,14 @@ async def _session_cleanup_loop() -> None:
 async def lifespan(_app: FastAPI):
     setup_logging()
     settings.ensure_data_dir()
+    if settings.benchmark_eval_mode:
+        benchmark_target = validate_benchmark_database_url()
+        logger.info(
+            "Benchmark 模式已启用；数据库实例=%s 名称=%s 标记=%s",
+            benchmark_target.instance,
+            benchmark_target.name,
+            benchmark_target.marker,
+        )
     registry.load()
     skills_registry.load()
     await init_db()

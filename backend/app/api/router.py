@@ -5,6 +5,7 @@ from app.api.routes import (
     admin_curriculum,
     agents,
     auth,
+    benchmark_eval,
     classroom,
     conversations,
     courses,
@@ -23,6 +24,7 @@ from app.api.routes import (
 )
 
 api_router = APIRouter(prefix="/api")
+api_router.include_router(benchmark_eval.router)
 api_router.include_router(system.router)
 api_router.include_router(auth.router)
 api_router.include_router(admin.router)

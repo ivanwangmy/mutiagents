@@ -220,6 +220,8 @@ def classroom_env(tmp_path: Path, monkeypatch) -> Iterator[dict]:
             yield session
 
     app.dependency_overrides[original_get_session] = override
+    # SSE 回放使用模块级 SessionLocal 单独开会话，需与依赖注入指向同一测试库。
+    monkeypatch.setattr("app.api.routes.classroom.SessionLocal", session_factory)
     client = TestClient(app)
     try:
         yield {"client": client, "session_factory": session_factory, **ids}
@@ -528,15 +530,20 @@ def test_sse_stream_receives_slide_change(classroom_env: dict) -> None:
         stop = threading.Event()
 
         def reader() -> None:
-            with student.stream(
-                "GET", f"/api/classroom-sessions/{sid}/events"
-            ) as resp:
-                assert resp.status_code == 200
-                for line in resp.iter_lines():
-                    if line:
-                        lines.append(line)
-                    if stop.is_set():
-                        break
+            try:
+                with student.stream(
+                    "GET", f"/api/classroom-sessions/{sid}/events"
+                ) as resp:
+                    assert resp.status_code == 200
+                    for line in resp.iter_lines():
+                        if line:
+                            lines.append(line)
+                        if stop.is_set():
+                            break
+            except Exception:
+                # stop 后测试客户端关闭流会触发 ClosedResourceError；此时视为正常收尾。
+                if not stop.is_set():
+                    raise
 
         t = threading.Thread(target=reader, daemon=True)
         t.start()

@@ -20,6 +20,10 @@ class Settings(BaseSettings):
     )
 
     app_env: str = "development"
+    # Benchmark 专用评测模式：默认关闭；仅允许在独立测试环境显式启用。
+    benchmark_eval_mode: bool = False
+    benchmark_env_marker: str = "BENCH-EVAL-LOCAL"
+    benchmark_db_root: str = "./data/benchmark_eval"
     app_name: str = "AI 智播课堂"
     app_host: str = "127.0.0.1"
     app_port: int = 8000
@@ -192,6 +196,13 @@ class Settings(BaseSettings):
     @property
     def presentation_render_work_root_path(self) -> Path:
         path = Path(self.presentation_render_work_root)
+        if not path.is_absolute():
+            path = (BACKEND_DIR / path).resolve()
+        return path
+
+    @property
+    def benchmark_db_root_path(self) -> Path:
+        path = Path(self.benchmark_db_root)
         if not path.is_absolute():
             path = (BACKEND_DIR / path).resolve()
         return path
